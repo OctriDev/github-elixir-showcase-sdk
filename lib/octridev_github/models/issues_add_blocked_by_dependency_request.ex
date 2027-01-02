@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddBlockedByDependencyRequest do
   @moduledoc """
-  The issues add blocked by dependency request object of the API.
-
   ## Fields
 
     * `:issue_id` - The id of the issue that blocks the current issue

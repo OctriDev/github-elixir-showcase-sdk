@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesUpdateCollaboratorForOrgRequest do
   @moduledoc """
-  The copilot spaces update collaborator for org request object of the API.
-
   ## Fields
 
     * `:role` - The new role to grant to the collaborator. Use `no_access` to remove the

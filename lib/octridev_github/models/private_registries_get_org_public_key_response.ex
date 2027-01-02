@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PrivateRegistriesGetOrgPublicKeyResponse do
   @moduledoc """
-  The private registries get org public key response object of the API.
-
   ## Fields
 
     * `:key_id` - The identifier for the key.

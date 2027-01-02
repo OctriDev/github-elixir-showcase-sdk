@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReviewCustomGatesStateRequired do
   @moduledoc """
-  The review custom gates state required object of the API.
-
   ## Fields
 
     * `:environment_name` - The name of the environment to approve or reject.

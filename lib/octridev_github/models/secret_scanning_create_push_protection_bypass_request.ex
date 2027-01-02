@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SecretScanningCreatePushProtectionBypassRequest do
-  @moduledoc """
-  The secret scanning create push protection bypass request object of the API.
-
-  ## Fields
-
-    * `:reason`
-    * `:placeholder_id`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SecretScanningPushProtectionBypassReason
 

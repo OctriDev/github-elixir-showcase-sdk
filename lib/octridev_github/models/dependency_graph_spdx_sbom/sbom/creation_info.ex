@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphSpdxSbom.Sbom.CreationInfo do
   @moduledoc """
-  The creation info object of the API.
-
   ## Fields
 
     * `:created` - The date and time the SPDX document was created.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotGetCopilotCloudAgentConfigurationResponse do
   @moduledoc """
-  The copilot get copilot cloud agent configuration response object of the API.
-
   ## Fields
 
     * `:mcp_configuration` - The user-supplied MCP server configuration for the repository, as a

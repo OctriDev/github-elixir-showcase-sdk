@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationSuspend do
-  @moduledoc """
-  installation suspend event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repositories`
-    * `:repository`
-    * `:requester`
-    * `:sender`
-  """
+  @moduledoc "installation suspend event"
 
   alias OctridevGithub.Internal.Codec
 

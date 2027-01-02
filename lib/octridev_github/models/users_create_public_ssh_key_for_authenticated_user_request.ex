@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersCreatePublicSshKeyForAuthenticatedUserRequest do
   @moduledoc """
-  The users create public ssh key for authenticated user request object of the API.
-
   ## Fields
 
     * `:title` - A descriptive name for the new key.

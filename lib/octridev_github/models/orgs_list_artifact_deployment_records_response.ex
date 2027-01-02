@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsListArtifactDeploymentRecordsResponse do
   @moduledoc """
-  The orgs list artifact deployment records response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of deployment records for this digest and organization

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksCreateRequest.ActionsItem do
   @moduledoc """
-  The actions item object of the API.
-
   ## Fields
 
     * `:label` - The text to be displayed on a button in the web UI. The maximum size is

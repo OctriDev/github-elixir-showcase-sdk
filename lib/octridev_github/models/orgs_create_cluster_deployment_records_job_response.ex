@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateClusterDeploymentRecordsJobResponse do
   @moduledoc """
-  The orgs create cluster deployment records job response object of the API.
-
   ## Fields
 
     * `:job_id` - The ID of the created job.

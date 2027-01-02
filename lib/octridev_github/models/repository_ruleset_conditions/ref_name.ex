@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRulesetConditions.RefName do
   @moduledoc """
-  The ref name object of the API.
-
   ## Fields
 
     * `:include` - Array of ref names or patterns to include. One of these patterns must

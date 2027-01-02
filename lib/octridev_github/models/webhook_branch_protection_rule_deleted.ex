@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookBranchProtectionRuleDeleted do
-  @moduledoc """
-  branch protection rule deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:rule`
-    * `:sender`
-  """
+  @moduledoc "branch protection rule deleted event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsReviewPatGrantRequestRequest do
   @moduledoc """
-  The orgs review pat grant request request object of the API.
-
   ## Fields
 
     * `:action` - Action to apply to the request.

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRubygemsMetadata.VersionInfo do
-  @moduledoc """
-  The version info object of the API.
-
-  ## Fields
-
-    * `:version`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecretScanningAlertUnassigned do
-  @moduledoc """
-  secret_scanning_alert unassigned event
-
-  ## Fields
-
-    * `:action`
-    * `:alert`
-    * `:assignee`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "secret_scanning_alert unassigned event"
 
   alias OctridevGithub.Internal.Codec
 

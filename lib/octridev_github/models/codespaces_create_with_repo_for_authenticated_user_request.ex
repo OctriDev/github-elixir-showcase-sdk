@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateWithRepoForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces create with repo for authenticated user request object of the API.
-
   ## Fields
 
     * `:ref` - Git ref (typically a branch name) for this codespace

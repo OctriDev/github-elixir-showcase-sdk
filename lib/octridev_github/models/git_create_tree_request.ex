@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateTreeRequest do
   @moduledoc """
-  The git create tree request object of the API.
-
   ## Fields
 
     * `:tree` - Objects (of `path`, `mode`, `type`, and `sha`) specifying a tree

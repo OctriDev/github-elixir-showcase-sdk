@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Event.Repo do
-  @moduledoc """
-  The repo object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

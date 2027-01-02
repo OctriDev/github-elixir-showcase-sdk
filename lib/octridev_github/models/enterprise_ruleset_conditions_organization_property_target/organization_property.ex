@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationPropertyTarget.OrganizationProperty do
   @moduledoc """
-  The organization property object of the API.
-
   ## Fields
 
     * `:include` - The organization properties and values to include. All of these

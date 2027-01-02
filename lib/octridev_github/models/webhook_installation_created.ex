@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationCreated do
-  @moduledoc """
-  installation created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repositories`
-    * `:repository`
-    * `:requester`
-    * `:sender`
-  """
+  @moduledoc "installation created event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestReview.Links.PullRequest do
-  @moduledoc """
-  The pull request object of the API.
-
-  ## Fields
-
-    * `:href`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

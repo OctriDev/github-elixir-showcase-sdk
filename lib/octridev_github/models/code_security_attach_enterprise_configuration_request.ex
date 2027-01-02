@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecurityAttachEnterpriseConfigurationRequest do
   @moduledoc """
-  The code security attach enterprise configuration request object of the API.
-
   ## Fields
 
     * `:scope` - The type of repositories to attach the configuration to.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsWorkflowAccessToRepository do
   @moduledoc """
-  The actions workflow access to repository object of the API.
-
   ## Fields
 
     * `:access_level` - Defines the level of access that workflows outside of the repository

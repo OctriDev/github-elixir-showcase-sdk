@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateInOrgRequest do
   @moduledoc """
-  The repos create in org request object of the API.
-
   ## Fields
 
     * `:name` - The name of the repository.

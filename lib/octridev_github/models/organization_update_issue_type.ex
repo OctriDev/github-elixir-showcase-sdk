@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationUpdateIssueType do
   @moduledoc """
-  The organization update issue type object of the API.
-
   ## Fields
 
     * `:name` - Name of the issue type.

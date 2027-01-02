@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMilestoneOpened do
-  @moduledoc """
-  milestone opened event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:milestone`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "milestone opened event"
 
   alias OctridevGithub.Internal.Codec
 

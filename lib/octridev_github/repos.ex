@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Repos do
   @moduledoc "Interact with GitHub Repos."
 
-  alias OctridevGithub.{Client, Error, Upload}
+  alias OctridevGithub.{Client, Error, PageStream, Upload}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -140,6 +140,7 @@ defmodule OctridevGithub.Repos do
     RuleSuite,
     ServiceUnavailable,
     ShortBranch,
+    SimpleCommitStatus,
     SimpleUser,
     Status,
     StatusCheckPolicy,
@@ -151,6 +152,8 @@ defmodule OctridevGithub.Repos do
     ViewTraffic,
     WebhookConfig
   }
+
+  alias OctridevGithub.Models.Commit.ParentsItem
 
   @typedoc "Options of `list_for_org/3`."
   @type list_for_org_options :: [
@@ -212,6 +215,21 @@ defmodule OctridevGithub.Repos do
   @spec list_for_org!(Client.t(), String.t(), list_for_org_options()) :: [MinimalRepository.t()]
   def list_for_org!(%Client{} = client, org, opts \\ []) do
     client |> list_for_org(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_org/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_for_org_stream!(Client.t(), String.t(), list_for_org_options()) :: PageStream.t(MinimalRepository.t())
+  def list_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_for_org(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -319,6 +337,22 @@ defmodule OctridevGithub.Repos do
   @spec get_org_rulesets!(Client.t(), String.t(), get_org_rulesets_options()) :: [RepositoryRuleset.t()]
   def get_org_rulesets!(%Client{} = client, org, opts \\ []) do
     client |> get_org_rulesets(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_org_rulesets/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_org_rulesets_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec get_org_rulesets_stream!(Client.t(), String.t(), get_org_rulesets_options()) ::
+          PageStream.t(RepositoryRuleset.t())
+  def get_org_rulesets_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&get_org_rulesets(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -484,6 +518,23 @@ defmodule OctridevGithub.Repos do
         ]
   def get_org_rule_suites!(%Client{} = client, org, opts \\ []) do
     client |> get_org_rule_suites(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_org_rule_suites/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_org_rule_suites_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec get_org_rule_suites_stream!(Client.t(), String.t(), get_org_rule_suites_options()) ::
+          PageStream.t(ReposGetOrgRuleSuitesResponseItem.t())
+  def get_org_rule_suites_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&get_org_rule_suites(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `get_org_rule_suite/4`."
@@ -1433,6 +1484,22 @@ defmodule OctridevGithub.Repos do
   @spec list_branches!(Client.t(), String.t(), String.t(), list_branches_options()) :: [ShortBranch.t()]
   def list_branches!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_branches(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_branches/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_branches_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_branches_stream!(Client.t(), String.t(), String.t(), list_branches_options()) ::
+          PageStream.t(ShortBranch.t())
+  def list_branches_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_branches(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -3793,6 +3860,23 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_collaborators/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_collaborators_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_collaborators_stream!(Client.t(), String.t(), String.t(), list_collaborators_options()) ::
+          PageStream.t(Collaborator.t())
+  def list_collaborators_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_collaborators(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   For organization-owned repositories, the list of collaborators includes
   outside collaborators, organization members that are direct collaborators,
   organization members with access through team memberships, organization
@@ -4143,6 +4227,27 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_commit_comments_for_repo/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_commit_comments_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_commit_comments_for_repo_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_commit_comments_for_repo_options()
+        ) :: PageStream.t(CommitComment.t())
+  def list_commit_comments_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_commit_comments_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Gets a specified commit comment.
 
   This endpoint supports the following custom media types. For more information,
@@ -4415,6 +4520,21 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_commits/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_commits_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_commits_stream!(Client.t(), String.t(), String.t(), list_commits_options()) :: PageStream.t(Commit.t())
+  def list_commits_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_commits(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Protected branches are available in public repositories with GitHub Free and
   GitHub Free for organizations, and in public and private repositories with
   GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
@@ -4536,6 +4656,35 @@ defmodule OctridevGithub.Repos do
           [CommitComment.t()]
   def list_comments_for_commit!(%Client{} = client, owner, repo, commit_sha, opts \\ []) do
     client |> list_comments_for_commit(owner, repo, commit_sha, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_comments_for_commit/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_comments_for_commit_stream!(
+        "octocat",
+        "Hello-World",
+        "commit_sha"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_comments_for_commit_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          list_comments_for_commit_options()
+        ) :: PageStream.t(CommitComment.t())
+  def list_comments_for_commit_stream!(%Client{} = client, owner, repo, commit_sha, opts \\ []) do
+    PageStream.new(&list_comments_for_commit(client, owner, repo, commit_sha, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -4701,6 +4850,35 @@ defmodule OctridevGithub.Repos do
     client |> list_pull_requests_associated_with_commit(owner, repo, commit_sha, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_pull_requests_associated_with_commit/5` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_pull_requests_associated_with_commit_stream!(
+        "octocat",
+        "Hello-World",
+        "commit_sha"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_pull_requests_associated_with_commit_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          list_pull_requests_associated_with_commit_options()
+        ) :: PageStream.t(PullRequestSimple.t())
+  def list_pull_requests_associated_with_commit_stream!(%Client{} = client, owner, repo, commit_sha, opts \\ []) do
+    PageStream.new(&list_pull_requests_associated_with_commit(client, owner, repo, commit_sha, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `get_commit/5`."
   @type get_commit_options :: [page: integer(), per_page: integer(), request_options: Client.request_options()]
 
@@ -4815,6 +4993,22 @@ defmodule OctridevGithub.Repos do
     client |> get_commit(owner, repo, ref, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `get_commit/5` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_commit_stream!("octocat", "Hello-World", "ref")
+      |> Enum.take(100)
+  """
+  @spec get_commit_stream!(Client.t(), String.t(), String.t(), String.t(), get_commit_options()) ::
+          PageStream.t(ParentsItem.t())
+  def get_commit_stream!(%Client{} = client, owner, repo, ref, opts \\ []) do
+    PageStream.new(&get_commit(client, owner, repo, ref, &1), opts, items: [:parents], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `get_combined_status_for_ref/5`."
   @type get_combined_status_for_ref_options :: [
           per_page: integer(),
@@ -4891,6 +5085,31 @@ defmodule OctridevGithub.Repos do
     client |> get_combined_status_for_ref(owner, repo, ref, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `get_combined_status_for_ref/5` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_combined_status_for_ref_stream!("octocat", "Hello-World", "ref")
+      |> Enum.take(100)
+  """
+  @spec get_combined_status_for_ref_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          get_combined_status_for_ref_options()
+        ) :: PageStream.t(SimpleCommitStatus.t())
+  def get_combined_status_for_ref_stream!(%Client{} = client, owner, repo, ref, opts \\ []) do
+    PageStream.new(&get_combined_status_for_ref(client, owner, repo, ref, &1), opts,
+      items: [:statuses],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_commit_statuses_for_ref/5`."
   @type list_commit_statuses_for_ref_options :: [
           per_page: integer(),
@@ -4964,6 +5183,35 @@ defmodule OctridevGithub.Repos do
         ) :: [Status.t()]
   def list_commit_statuses_for_ref!(%Client{} = client, owner, repo, ref, opts \\ []) do
     client |> list_commit_statuses_for_ref(owner, repo, ref, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_commit_statuses_for_ref/5` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_commit_statuses_for_ref_stream!(
+        "octocat",
+        "Hello-World",
+        "ref"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_commit_statuses_for_ref_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          list_commit_statuses_for_ref_options()
+        ) :: PageStream.t(Status.t())
+  def list_commit_statuses_for_ref_stream!(%Client{} = client, owner, repo, ref, opts \\ []) do
+    PageStream.new(&list_commit_statuses_for_ref(client, owner, repo, ref, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -5142,6 +5390,25 @@ defmodule OctridevGithub.Repos do
           CommitComparison.t()
   def compare_commits!(%Client{} = client, owner, repo, basehead, opts \\ []) do
     client |> compare_commits(owner, repo, basehead, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `compare_commits/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.compare_commits_stream!("octocat", "Hello-World", "basehead")
+      |> Enum.take(100)
+  """
+  @spec compare_commits_stream!(Client.t(), String.t(), String.t(), String.t(), compare_commits_options()) ::
+          PageStream.t(Commit.t())
+  def compare_commits_stream!(%Client{} = client, owner, repo, basehead, opts \\ []) do
+    PageStream.new(&compare_commits(client, owner, repo, basehead, &1), opts,
+      items: [:commits],
+      next: {:page, :page, []}
+    )
   end
 
   @typedoc "Options of `get_content/5`."
@@ -5456,6 +5723,23 @@ defmodule OctridevGithub.Repos do
     client |> list_contributors(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_contributors/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_contributors_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_contributors_stream!(Client.t(), String.t(), String.t(), list_contributors_options()) ::
+          PageStream.t(Contributor.t())
+  def list_contributors_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_contributors(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_deployments/4`."
   @type list_deployments_options :: [
           sha: String.t(),
@@ -5517,6 +5801,22 @@ defmodule OctridevGithub.Repos do
   @spec list_deployments!(Client.t(), String.t(), String.t(), list_deployments_options()) :: [Deployment.t()]
   def list_deployments!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_deployments(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_deployments/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_deployments_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_deployments_stream!(Client.t(), String.t(), String.t(), list_deployments_options()) ::
+          PageStream.t(Deployment.t())
+  def list_deployments_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_deployments(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -5784,6 +6084,31 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_deployment_statuses/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_deployment_statuses_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_deployment_statuses_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_deployment_statuses_options()
+        ) :: PageStream.t(DeploymentStatus.t())
+  def list_deployment_statuses_stream!(%Client{} = client, owner, repo, deployment_id, opts \\ []) do
+    PageStream.new(&list_deployment_statuses(client, owner, repo, deployment_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Users with `push` access can create deployment statuses for a given
   deployment.
 
@@ -6012,6 +6337,26 @@ defmodule OctridevGithub.Repos do
           ReposGetAllEnvironmentsResponse.t()
   def get_all_environments!(%Client{} = client, owner, repo, opts \\ []) do
     client |> get_all_environments(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_all_environments/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_all_environments_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_all_environments_stream!(Client.t(), String.t(), String.t(), get_all_environments_options()) ::
+          PageStream.t(Environment.t())
+  def get_all_environments_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_all_environments(client, owner, repo, &1), opts,
+      items: [:environments],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -6244,6 +6589,35 @@ defmodule OctridevGithub.Repos do
         ) :: ReposListDeploymentBranchPoliciesResponse.t()
   def list_deployment_branch_policies!(%Client{} = client, owner, repo, environment_name, opts \\ []) do
     client |> list_deployment_branch_policies(owner, repo, environment_name, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_deployment_branch_policies/5` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_deployment_branch_policies_stream!(
+        "octocat",
+        "Hello-World",
+        "Example Name"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_deployment_branch_policies_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          list_deployment_branch_policies_options()
+        ) :: PageStream.t(DeploymentBranchPolicy.t())
+  def list_deployment_branch_policies_stream!(%Client{} = client, owner, repo, environment_name, opts \\ []) do
+    PageStream.new(&list_deployment_branch_policies(client, owner, repo, environment_name, &1), opts,
+      items: [:branch_policies],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -6971,6 +7345,22 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_forks/4` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_forks_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_forks_stream!(Client.t(), String.t(), String.t(), list_forks_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_forks_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_forks(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Create a fork for the authenticated user.
 
   > [!NOTE] > Forking a Repository happens asynchronously. You may have to wait
@@ -7107,6 +7497,21 @@ defmodule OctridevGithub.Repos do
   @spec list_webhooks!(Client.t(), String.t(), String.t(), list_webhooks_options()) :: [Hook.t()]
   def list_webhooks!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_webhooks(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_webhooks/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_webhooks_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_webhooks_stream!(Client.t(), String.t(), String.t(), list_webhooks_options()) :: PageStream.t(Hook.t())
+  def list_webhooks_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_webhooks(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -7785,6 +8190,22 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_invitations/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_invitations_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_invitations_stream!(Client.t(), String.t(), String.t(), list_invitations_options()) ::
+          PageStream.t(RepositoryInvitation.t())
+  def list_invitations_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_invitations(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Updates the permissions on a repository invitation. Supply `permissions` to
   set the invitee's access level; accepted values are read, write, maintain,
   triage, and admin. A 200 response returns the updated invitation, including
@@ -7953,6 +8374,22 @@ defmodule OctridevGithub.Repos do
   @spec list_deploy_keys!(Client.t(), String.t(), String.t(), list_deploy_keys_options()) :: [DeployKey.t()]
   def list_deploy_keys!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_deploy_keys(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_deploy_keys/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_deploy_keys_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_deploy_keys_stream!(Client.t(), String.t(), String.t(), list_deploy_keys_options()) ::
+          PageStream.t(DeployKey.t())
+  def list_deploy_keys_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_deploy_keys(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -8456,6 +8893,23 @@ defmodule OctridevGithub.Repos do
   @spec list_pages_builds!(Client.t(), String.t(), String.t(), list_pages_builds_options()) :: [PageBuild.t()]
   def list_pages_builds!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_pages_builds(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_pages_builds/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_pages_builds_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_pages_builds_stream!(Client.t(), String.t(), String.t(), list_pages_builds_options()) ::
+          PageStream.t(PageBuild.t())
+  def list_pages_builds_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_pages_builds(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -9182,6 +9636,21 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_releases/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_releases_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_releases_stream!(Client.t(), String.t(), String.t(), list_releases_options()) :: PageStream.t(Release.t())
+  def list_releases_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_releases(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Users with push access to the repository can create a release.
 
   > [!NOTE] > If the commit identified by `target_commitish` (or, when
@@ -9731,6 +10200,23 @@ defmodule OctridevGithub.Repos do
     client |> list_release_assets(owner, repo, release_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_release_assets/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_release_assets_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_release_assets_stream!(Client.t(), String.t(), String.t(), integer(), list_release_assets_options()) ::
+          PageStream.t(ReleaseAsset.t())
+  def list_release_assets_stream!(%Client{} = client, owner, repo, release_id, opts \\ []) do
+    PageStream.new(&list_release_assets(client, owner, repo, release_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `upload_release_asset/7`."
   @type upload_release_asset_options :: [label: String.t(), request_options: Client.request_options()]
 
@@ -9902,6 +10388,22 @@ defmodule OctridevGithub.Repos do
     client |> get_branch_rules(owner, repo, branch, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `get_branch_rules/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_branch_rules_stream!("octocat", "Hello-World", "branch")
+      |> Enum.take(100)
+  """
+  @spec get_branch_rules_stream!(Client.t(), String.t(), String.t(), String.t(), get_branch_rules_options()) ::
+          PageStream.t(RepositoryRuleDetailed.t())
+  def get_branch_rules_stream!(%Client{} = client, owner, repo, branch, opts \\ []) do
+    PageStream.new(&get_branch_rules(client, owner, repo, branch, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `get_repo_rulesets/4`."
   @type get_repo_rulesets_options :: [
           per_page: integer(),
@@ -9964,6 +10466,23 @@ defmodule OctridevGithub.Repos do
   @spec get_repo_rulesets!(Client.t(), String.t(), String.t(), get_repo_rulesets_options()) :: [RepositoryRuleset.t()]
   def get_repo_rulesets!(%Client{} = client, owner, repo, opts \\ []) do
     client |> get_repo_rulesets(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_repo_rulesets/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_repo_rulesets_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_repo_rulesets_stream!(Client.t(), String.t(), String.t(), get_repo_rulesets_options()) ::
+          PageStream.t(RepositoryRuleset.t())
+  def get_repo_rulesets_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_repo_rulesets(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -10129,6 +10648,23 @@ defmodule OctridevGithub.Repos do
         ]
   def get_repo_rule_suites!(%Client{} = client, owner, repo, opts \\ []) do
     client |> get_repo_rule_suites(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_repo_rule_suites/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_repo_rule_suites_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_repo_rule_suites_stream!(Client.t(), String.t(), String.t(), get_repo_rule_suites_options()) ::
+          PageStream.t(ReposGetOrgRuleSuitesResponseItem.t())
+  def get_repo_rule_suites_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_repo_rule_suites(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `get_repo_rule_suite/5`."
@@ -10405,6 +10941,31 @@ defmodule OctridevGithub.Repos do
           [RulesetVersion.t()]
   def get_repo_ruleset_history!(%Client{} = client, owner, repo, ruleset_id, opts \\ []) do
     client |> get_repo_ruleset_history(owner, repo, ruleset_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_repo_ruleset_history/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_repo_ruleset_history_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec get_repo_ruleset_history_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          get_repo_ruleset_history_options()
+        ) :: PageStream.t(RulesetVersion.t())
+  def get_repo_ruleset_history_stream!(%Client{} = client, owner, repo, ruleset_id, opts \\ []) do
+    PageStream.new(&get_repo_ruleset_history(client, owner, repo, ruleset_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -10754,6 +11315,21 @@ defmodule OctridevGithub.Repos do
   end
 
   @doc """
+  The items of `list_tags/4` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_tags_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_tags_stream!(Client.t(), String.t(), String.t(), list_tags_options()) :: PageStream.t(Tag.t())
+  def list_tags_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_tags(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Returns a redirect to a tar archive for a repository. Use `ref` to select a
   branch, tag, or commit; if you omit it, the repository's default branch is
   used. Follow the redirect or use its `Location` header to make a second GET
@@ -10849,6 +11425,21 @@ defmodule OctridevGithub.Repos do
     client |> list_teams(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_teams/4` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_teams_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_teams_stream!(Client.t(), String.t(), String.t(), list_teams_options()) :: PageStream.t(Team.t())
+  def list_teams_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_teams(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `get_all_topics/4`."
   @type get_all_topics_options :: [page: integer(), per_page: integer(), request_options: Client.request_options()]
 
@@ -10893,6 +11484,21 @@ defmodule OctridevGithub.Repos do
   @spec get_all_topics!(Client.t(), String.t(), String.t(), get_all_topics_options()) :: Topic.t()
   def get_all_topics!(%Client{} = client, owner, repo, opts \\ []) do
     client |> get_all_topics(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_all_topics/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.get_all_topics_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_all_topics_stream!(Client.t(), String.t(), String.t(), get_all_topics_options()) :: PageStream.t(String.t())
+  def get_all_topics_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_all_topics(client, owner, repo, &1), opts, items: [:names], next: {:page, :page, []})
   end
 
   @doc """
@@ -11406,6 +12012,21 @@ defmodule OctridevGithub.Repos do
     client |> list_public(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public/2` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_public_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_public_stream!(Client.t(), list_public_options()) :: PageStream.t(MinimalRepository.t())
+  def list_public_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_public(client, &1), opts, items: [], next: {:cursor, :since, [last_item: [:id]]})
+  end
+
   @typedoc "Options of `list_for_authenticated_user/2`."
   @type list_for_authenticated_user_options :: [
           visibility: :all | :public | :private | String.t(),
@@ -11496,6 +12117,23 @@ defmodule OctridevGithub.Repos do
   @spec list_for_authenticated_user!(Client.t(), list_for_authenticated_user_options()) :: [Repository.t()]
   def list_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(Repository.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -11595,6 +12233,23 @@ defmodule OctridevGithub.Repos do
         ]
   def list_invitations_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_invitations_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_invitations_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_invitations_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_invitations_for_authenticated_user_stream!(Client.t(), list_invitations_for_authenticated_user_options()) ::
+          PageStream.t(RepositoryInvitation.t())
+  def list_invitations_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_invitations_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -11725,5 +12380,20 @@ defmodule OctridevGithub.Repos do
   @spec list_for_user!(Client.t(), String.t(), list_for_user_options()) :: [MinimalRepository.t()]
   def list_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_user/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Repos.list_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_for_user_stream!(Client.t(), String.t(), list_for_user_options()) :: PageStream.t(MinimalRepository.t())
+  def list_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 end

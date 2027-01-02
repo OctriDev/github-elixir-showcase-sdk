@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestStacksCreateRequest do
   @moduledoc """
-  The pull request stacks create request object of the API.
-
   ## Fields
 
     * `:pull_requests` - An ordered list of pull request numbers forming the stack from bottom to

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.HostedComputeCreateNetworkConfigurationForOrgRequest do
   @moduledoc """
-  The hosted compute create network configuration for org request object of the API.
-
   ## Fields
 
     * `:name` - Name of the network configuration. Must be between 1 and 100 characters

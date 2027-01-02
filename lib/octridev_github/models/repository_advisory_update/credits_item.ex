@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisoryUpdate.CreditsItem do
   @moduledoc """
-  The credits item object of the API.
-
   ## Fields
 
     * `:login` - The username of the user credited.

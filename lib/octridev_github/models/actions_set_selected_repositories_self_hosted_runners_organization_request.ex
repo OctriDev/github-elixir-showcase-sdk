@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequest do
   @moduledoc """
-  The actions set selected repositories self hosted runners organization request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - IDs of repositories that can use repository-level self-hosted runners

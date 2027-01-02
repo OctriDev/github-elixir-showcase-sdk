@@ -2,24 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage.PackageVersion.Release do
-  @moduledoc """
-  The release object of the API.
-
-  ## Fields
-
-    * `:author`
-    * `:created_at`
-    * `:draft`
-    * `:html_url`
-    * `:id`
-    * `:name`
-    * `:prerelease`
-    * `:published_at`
-    * `:tag_name`
-    * `:target_commitish`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage.PackageVersion.Release.Author
 

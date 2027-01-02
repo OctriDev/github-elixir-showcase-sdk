@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesCreateRequest do
   @moduledoc """
-  The issues create request object of the API.
-
   ## Fields
 
     * `:title` - The title of the issue.

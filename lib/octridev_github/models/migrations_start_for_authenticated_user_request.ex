@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsStartForAuthenticatedUserRequest do
   @moduledoc """
-  The migrations start for authenticated user request object of the API.
-
   ## Fields
 
     * `:lock_repositories` - Lock the repositories being migrated at the start of the migration

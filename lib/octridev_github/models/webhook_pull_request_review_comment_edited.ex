@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewCommentEdited do
-  @moduledoc """
-  pull_request_review_comment edited event
-
-  ## Fields
-
-    * `:action`
-    * `:changes`
-    * `:comment`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:pull_request`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "pull_request_review_comment edited event"
 
   alias OctridevGithub.Internal.Codec
 

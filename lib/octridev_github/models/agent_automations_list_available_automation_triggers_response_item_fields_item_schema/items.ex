@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema.Items do
   @moduledoc """
-  The items object of the API.
-
   ## Fields
 
     * `:type`

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleRequiredLinearHistory do
-  @moduledoc """
-  Prevent merge commits from being pushed to matching refs.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Prevent merge commits from being pushed to matching refs."
 
   alias OctridevGithub.Internal.Codec
 

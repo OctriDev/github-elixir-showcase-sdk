@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CvssSeverities do
-  @moduledoc """
-  The cvss severities object of the API.
-
-  ## Fields
-
-    * `:cvss_v3`
-    * `:cvss_v4`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CvssSeverities.{CvssV3, CvssV4}
 

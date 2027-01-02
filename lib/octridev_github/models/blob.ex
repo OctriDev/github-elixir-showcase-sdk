@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Blob do
-  @moduledoc """
-  Blob
-
-  ## Fields
-
-    * `:content`
-    * `:encoding`
-    * `:url`
-    * `:sha`
-    * `:size`
-    * `:node_id`
-    * `:highlighted_content`
-  """
+  @moduledoc "Blob"
 
   alias OctridevGithub.Internal.Codec
 

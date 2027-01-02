@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposRemoveAppAccessRestrictionsRequest do
   @moduledoc """
-  The repos remove app access restrictions request object of the API.
-
   ## Fields
 
     * `:apps` - The GitHub Apps that have push access to this branch. Use the slugified

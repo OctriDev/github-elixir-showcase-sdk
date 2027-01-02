@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookWorkflowRunCompleted.WorkflowRun.PullRequestsItem.Head.Repo do
-  @moduledoc """
-  Repo Ref
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:url`
-  """
+  @moduledoc "Repo Ref"
 
   alias OctridevGithub.Internal.Codec
 

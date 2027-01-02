@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.StatusCheckPolicy do
-  @moduledoc """
-  Status Check Policy
-
-  ## Fields
-
-    * `:url`
-    * `:strict`
-    * `:contexts`
-    * `:checks`
-    * `:contexts_url`
-  """
+  @moduledoc "Status Check Policy"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.StatusCheckPolicy.ChecksItem

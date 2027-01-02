@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksChanges8 do
-  @moduledoc """
-  The webhooks changes8 object of the API.
-
-  ## Fields
-
-    * `:tier`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhooksChanges8.Tier
 

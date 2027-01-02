@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookReleaseUnpublished do
-  @moduledoc """
-  release unpublished event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:release`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "release unpublished event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryRulesetEdited.Changes.Rules.UpdatedItem.Changes.Pattern do
-  @moduledoc """
-  The pattern object of the API.
-
-  ## Fields
-
-    * `:from`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

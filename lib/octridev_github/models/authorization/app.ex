@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Authorization.App do
-  @moduledoc """
-  The app object of the API.
-
-  ## Fields
-
-    * `:client_id`
-    * `:name`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

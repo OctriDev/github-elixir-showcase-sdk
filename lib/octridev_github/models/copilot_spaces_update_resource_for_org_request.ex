@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesUpdateResourceForOrgRequest do
   @moduledoc """
-  The copilot spaces update resource for org request object of the API.
-
   ## Fields
 
     * `:metadata` - Updated resource-specific metadata.

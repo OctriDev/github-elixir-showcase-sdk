@@ -5,12 +5,6 @@ defmodule OctridevGithub.Models.PersonalAccessTokenRequest.PermissionsResult do
   @moduledoc """
   Permissions requested, categorized by type of permission. This field
   incorporates `permissions_added` and `permissions_upgraded`.
-
-  ## Fields
-
-    * `:organization`
-    * `:repository`
-    * `:other`
   """
 
   alias OctridevGithub.Internal.Codec

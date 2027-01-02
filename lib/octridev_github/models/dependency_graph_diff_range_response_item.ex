@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphDiffRangeResponseItem do
   @moduledoc """
-  The dependency graph diff range response item object of the API.
-
   ## Fields
 
     * `:change_type`

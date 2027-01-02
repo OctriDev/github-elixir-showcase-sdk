@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Orgs do
   @moduledoc "Interact with organizations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -20,6 +20,7 @@ defmodule OctridevGithub.Orgs do
     HookDelivery,
     HookDeliveryItem,
     ImmutableReleasesOrganizationSettings,
+    Installation,
     IssueField,
     IssueType,
     MinimalRepository,
@@ -129,6 +130,21 @@ defmodule OctridevGithub.Orgs do
   @spec list!(Client.t(), list_options()) :: [OrganizationSimple.t()]
   def list!(%Client{} = client, opts \\ []) do
     client |> list(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list/2` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), list_options()) :: PageStream.t(OrganizationSimple.t())
+  def list_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list(client, &1), opts, items: [], next: {:cursor, :since, [last_item: [:id]]})
   end
 
   @doc """
@@ -1106,6 +1122,22 @@ defmodule OctridevGithub.Orgs do
   end
 
   @doc """
+  The items of `list_blocked_users/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_blocked_users_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_blocked_users_stream!(Client.t(), String.t(), list_blocked_users_options()) :: PageStream.t(SimpleUser.t())
+  def list_blocked_users_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_blocked_users(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Returns a 204 if the given user is blocked by the given organization. Returns
   a 404 if the organization is not blocking the user, or if the user account has
   been identified as spam by GitHub.
@@ -1246,6 +1278,23 @@ defmodule OctridevGithub.Orgs do
     client |> list_failed_invitations(org, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_failed_invitations/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_failed_invitations_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_failed_invitations_stream!(Client.t(), String.t(), list_failed_invitations_options()) ::
+          PageStream.t(OrganizationInvitation.t())
+  def list_failed_invitations_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_failed_invitations(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_webhooks/3`."
   @type list_webhooks_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -1291,6 +1340,21 @@ defmodule OctridevGithub.Orgs do
   @spec list_webhooks!(Client.t(), String.t(), list_webhooks_options()) :: [OrgHook.t()]
   def list_webhooks!(%Client{} = client, org, opts \\ []) do
     client |> list_webhooks(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_webhooks/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_webhooks_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_webhooks_stream!(Client.t(), String.t(), list_webhooks_options()) :: PageStream.t(OrgHook.t())
+  def list_webhooks_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_webhooks(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1923,6 +1987,44 @@ defmodule OctridevGithub.Orgs do
     client |> api_insights_get_route_stats_by_actor(org, actor_type, actor_id, min_timestamp, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `api_insights_get_route_stats_by_actor/6` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.api_insights_get_route_stats_by_actor_stream!(
+        "org",
+        :installation,
+        1,
+        "2024-01-01T00:00:00Z"
+      )
+      |> Enum.take(100)
+  """
+  @spec api_insights_get_route_stats_by_actor_stream!(
+          Client.t(),
+          String.t(),
+          :installation | :classic_pat | :fine_grained_pat | :oauth_app | :github_app_user_to_server | String.t(),
+          integer(),
+          String.t(),
+          api_insights_get_route_stats_by_actor_options()
+        ) :: PageStream.t(ApiInsightsGetRouteStatsByActorResponseItem.t())
+  def api_insights_get_route_stats_by_actor_stream!(
+        %Client{} = client,
+        org,
+        actor_type,
+        actor_id,
+        min_timestamp,
+        opts \\ []
+      ) do
+    PageStream.new(&api_insights_get_route_stats_by_actor(client, org, actor_type, actor_id, min_timestamp, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `api_insights_get_subject_stats/4`."
   @type api_insights_get_subject_stats_options :: [
           max_timestamp: String.t(),
@@ -2021,6 +2123,30 @@ defmodule OctridevGithub.Orgs do
           [ApiInsightsGetSubjectStatsResponseItem.t()]
   def api_insights_get_subject_stats!(%Client{} = client, org, min_timestamp, opts \\ []) do
     client |> api_insights_get_subject_stats(org, min_timestamp, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `api_insights_get_subject_stats/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.api_insights_get_subject_stats_stream!("org", "2024-01-01T00:00:00Z")
+      |> Enum.take(100)
+  """
+  @spec api_insights_get_subject_stats_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          api_insights_get_subject_stats_options()
+        ) :: PageStream.t(ApiInsightsGetSubjectStatsResponseItem.t())
+  def api_insights_get_subject_stats_stream!(%Client{} = client, org, min_timestamp, opts \\ []) do
+    PageStream.new(&api_insights_get_subject_stats(client, org, min_timestamp, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @typedoc "Options of `api_insights_get_summary_stats/4`."
@@ -2627,6 +2753,35 @@ defmodule OctridevGithub.Orgs do
     client |> api_insights_get_user_stats(org, user_id, min_timestamp, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `api_insights_get_user_stats/5` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.api_insights_get_user_stats_stream!(
+        "org",
+        "user-1",
+        "2024-01-01T00:00:00Z"
+      )
+      |> Enum.take(100)
+  """
+  @spec api_insights_get_user_stats_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          String.t(),
+          api_insights_get_user_stats_options()
+        ) :: PageStream.t(ApiInsightsGetUserStatsResponseItem.t())
+  def api_insights_get_user_stats_stream!(%Client{} = client, org, user_id, min_timestamp, opts \\ []) do
+    PageStream.new(&api_insights_get_user_stats(client, org, user_id, min_timestamp, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_app_installations/3`."
   @type list_app_installations_options :: [
           per_page: integer(),
@@ -2679,6 +2834,23 @@ defmodule OctridevGithub.Orgs do
           OrgsListAppInstallationsResponse.t()
   def list_app_installations!(%Client{} = client, org, opts \\ []) do
     client |> list_app_installations(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_app_installations/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_app_installations_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_app_installations_stream!(Client.t(), String.t(), list_app_installations_options()) ::
+          PageStream.t(Installation.t())
+  def list_app_installations_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_app_installations(client, org, &1), opts, items: [:installations], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_pending_invitations/3`."
@@ -2738,6 +2910,23 @@ defmodule OctridevGithub.Orgs do
         ]
   def list_pending_invitations!(%Client{} = client, org, opts \\ []) do
     client |> list_pending_invitations(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_pending_invitations/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_pending_invitations_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_pending_invitations_stream!(Client.t(), String.t(), list_pending_invitations_options()) ::
+          PageStream.t(OrganizationInvitation.t())
+  def list_pending_invitations_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_pending_invitations(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -2881,6 +3070,23 @@ defmodule OctridevGithub.Orgs do
   @spec list_invitation_teams!(Client.t(), String.t(), integer(), list_invitation_teams_options()) :: [Team.t()]
   def list_invitation_teams!(%Client{} = client, org, invitation_id, opts \\ []) do
     client |> list_invitation_teams(org, invitation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_invitation_teams/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_invitation_teams_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_invitation_teams_stream!(Client.t(), String.t(), integer(), list_invitation_teams_options()) ::
+          PageStream.t(Team.t())
+  def list_invitation_teams_stream!(%Client{} = client, org, invitation_id, opts \\ []) do
+    PageStream.new(&list_invitation_teams(client, org, invitation_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -3305,6 +3511,21 @@ defmodule OctridevGithub.Orgs do
   @spec list_members!(Client.t(), String.t(), list_members_options()) :: [SimpleUser.t()]
   def list_members!(%Client{} = client, org, opts \\ []) do
     client |> list_members(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_members/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_members_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_members_stream!(Client.t(), String.t(), list_members_options()) :: PageStream.t(SimpleUser.t())
+  def list_members_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_members(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -3898,6 +4119,23 @@ defmodule OctridevGithub.Orgs do
     client |> list_org_role_teams(org, role_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_org_role_teams/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_org_role_teams_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_org_role_teams_stream!(Client.t(), String.t(), integer(), list_org_role_teams_options()) ::
+          PageStream.t(TeamRoleAssignment.t())
+  def list_org_role_teams_stream!(%Client{} = client, org, role_id, opts \\ []) do
+    PageStream.new(&list_org_role_teams(client, org, role_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_org_role_users/4`."
   @type list_org_role_users_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -3949,6 +4187,23 @@ defmodule OctridevGithub.Orgs do
         ]
   def list_org_role_users!(%Client{} = client, org, role_id, opts \\ []) do
     client |> list_org_role_users(org, role_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_role_users/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_org_role_users_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_org_role_users_stream!(Client.t(), String.t(), integer(), list_org_role_users_options()) ::
+          PageStream.t(UserRoleAssignment.t())
+  def list_org_role_users_stream!(%Client{} = client, org, role_id, opts \\ []) do
+    PageStream.new(&list_org_role_users(client, org, role_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_outside_collaborators/3`."
@@ -4004,6 +4259,23 @@ defmodule OctridevGithub.Orgs do
   @spec list_outside_collaborators!(Client.t(), String.t(), list_outside_collaborators_options()) :: [SimpleUser.t()]
   def list_outside_collaborators!(%Client{} = client, org, opts \\ []) do
     client |> list_outside_collaborators(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_outside_collaborators/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_outside_collaborators_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_outside_collaborators_stream!(Client.t(), String.t(), list_outside_collaborators_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_outside_collaborators_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_outside_collaborators(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -4204,6 +4476,23 @@ defmodule OctridevGithub.Orgs do
   end
 
   @doc """
+  The items of `list_pat_grant_requests/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_pat_grant_requests_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_pat_grant_requests_stream!(Client.t(), String.t(), list_pat_grant_requests_options()) ::
+          PageStream.t(OrganizationProgrammaticAccessGrantRequest.t())
+  def list_pat_grant_requests_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_pat_grant_requests(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Approves or denies multiple pending requests to access organization resources
   via a fine-grained personal access token.
 
@@ -4379,6 +4668,30 @@ defmodule OctridevGithub.Orgs do
     client |> list_pat_grant_request_repositories(org, pat_request_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_pat_grant_request_repositories/4` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_pat_grant_request_repositories_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_pat_grant_request_repositories_stream!(
+          Client.t(),
+          String.t(),
+          integer(),
+          list_pat_grant_request_repositories_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_pat_grant_request_repositories_stream!(%Client{} = client, org, pat_request_id, opts \\ []) do
+    PageStream.new(&list_pat_grant_request_repositories(client, org, pat_request_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_pat_grants/3`."
   @type list_pat_grants_options :: [
           per_page: integer(),
@@ -4471,6 +4784,22 @@ defmodule OctridevGithub.Orgs do
   @spec list_pat_grants!(Client.t(), String.t(), list_pat_grants_options()) :: [OrganizationProgrammaticAccessGrant.t()]
   def list_pat_grants!(%Client{} = client, org, opts \\ []) do
     client |> list_pat_grants(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_pat_grants/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_pat_grants_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_pat_grants_stream!(Client.t(), String.t(), list_pat_grants_options()) ::
+          PageStream.t(OrganizationProgrammaticAccessGrant.t())
+  def list_pat_grants_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_pat_grants(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -4625,6 +4954,23 @@ defmodule OctridevGithub.Orgs do
         ]
   def list_pat_grant_repositories!(%Client{} = client, org, pat_id, opts \\ []) do
     client |> list_pat_grant_repositories(org, pat_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_pat_grant_repositories/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_pat_grant_repositories_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_pat_grant_repositories_stream!(Client.t(), String.t(), integer(), list_pat_grant_repositories_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_pat_grant_repositories_stream!(%Client{} = client, org, pat_id, opts \\ []) do
+    PageStream.new(&list_pat_grant_repositories(client, org, pat_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -5462,6 +5808,29 @@ defmodule OctridevGithub.Orgs do
   end
 
   @doc """
+  The items of `custom_properties_for_repos_get_organization_values/3` across
+  every page, fetched as they are read. Takes the same arguments, and raises an
+  error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.custom_properties_for_repos_get_organization_values_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec custom_properties_for_repos_get_organization_values_stream!(
+          Client.t(),
+          String.t(),
+          custom_properties_for_repos_get_organization_values_options()
+        ) :: PageStream.t(OrgRepoCustomPropertyValues.t())
+  def custom_properties_for_repos_get_organization_values_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&custom_properties_for_repos_get_organization_values(client, org, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Create new or update existing custom property values for repositories in a
   batch that belong to an organization. Each target repository will have its
   custom property values updated to match the values provided in the request.
@@ -5574,6 +5943,23 @@ defmodule OctridevGithub.Orgs do
   @spec list_public_members!(Client.t(), String.t(), list_public_members_options()) :: [SimpleUser.t()]
   def list_public_members!(%Client{} = client, org, opts \\ []) do
     client |> list_public_members(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_public_members/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_public_members_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_public_members_stream!(Client.t(), String.t(), list_public_members_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_public_members_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_public_members(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -5746,6 +6132,23 @@ defmodule OctridevGithub.Orgs do
         ]
   def get_org_ruleset_history!(%Client{} = client, org, ruleset_id, opts \\ []) do
     client |> get_org_ruleset_history(org, ruleset_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_org_ruleset_history/4` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.get_org_ruleset_history_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec get_org_ruleset_history_stream!(Client.t(), String.t(), integer(), get_org_ruleset_history_options()) ::
+          PageStream.t(RulesetVersion.t())
+  def get_org_ruleset_history_stream!(%Client{} = client, org, ruleset_id, opts \\ []) do
+    PageStream.new(&get_org_ruleset_history(client, org, ruleset_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -6033,6 +6436,29 @@ defmodule OctridevGithub.Orgs do
         ) :: OrgsGetImmutableReleasesSettingsRepositoriesResponse.t()
   def get_immutable_releases_settings_repositories!(%Client{} = client, org, opts \\ []) do
     client |> get_immutable_releases_settings_repositories(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_immutable_releases_settings_repositories/3` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.get_immutable_releases_settings_repositories_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec get_immutable_releases_settings_repositories_stream!(
+          Client.t(),
+          String.t(),
+          get_immutable_releases_settings_repositories_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def get_immutable_releases_settings_repositories_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&get_immutable_releases_settings_repositories(client, org, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -6389,6 +6815,23 @@ defmodule OctridevGithub.Orgs do
   end
 
   @doc """
+  The items of `list_memberships_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_memberships_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_memberships_for_authenticated_user_stream!(Client.t(), list_memberships_for_authenticated_user_options()) ::
+          PageStream.t(OrgMembership.t())
+  def list_memberships_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_memberships_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   If the authenticated user is an active or pending member of the organization,
   this endpoint will return the user's membership. If the authenticated user is
   not affiliated with the organization, a `404` is returned. This endpoint will
@@ -6530,6 +6973,23 @@ defmodule OctridevGithub.Orgs do
     client |> list_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(OrganizationSimple.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_for_user/3`."
   @type list_for_user_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -6578,5 +7038,20 @@ defmodule OctridevGithub.Orgs do
   @spec list_for_user!(Client.t(), String.t(), list_for_user_options()) :: [OrganizationSimple.t()]
   def list_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_user/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Orgs.list_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_for_user_stream!(Client.t(), String.t(), list_for_user_options()) :: PageStream.t(OrganizationSimple.t())
+  def list_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 end

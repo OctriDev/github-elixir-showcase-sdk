@@ -8,11 +8,6 @@ defmodule OctridevGithub.Models.RateLimitOverview do
   Requests without authentication use the requesting IP address. API requests
   routed through either an API hostname or a web hostname can count against the
   same applicable limit.
-
-  ## Fields
-
-    * `:resources`
-    * `:rate`
   """
 
   alias OctridevGithub.Internal.Codec

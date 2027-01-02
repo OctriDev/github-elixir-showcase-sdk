@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueDependenciesSummary do
-  @moduledoc """
-  Issue Dependencies Summary
-
-  ## Fields
-
-    * `:blocked_by`
-    * `:blocking`
-    * `:total_blocked_by`
-    * `:total_blocking`
-  """
+  @moduledoc "Issue Dependencies Summary"
 
   alias OctridevGithub.Internal.Codec
 

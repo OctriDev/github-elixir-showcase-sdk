@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequest do
   @moduledoc """
-  The copilot add organizations to enterprise coding agent policy request object of the API.
-
   ## Fields
 
     * `:organizations` - List of organization logins within the enterprise to enable Copilot

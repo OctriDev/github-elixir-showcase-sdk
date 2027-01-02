@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateAutolinkRequest do
   @moduledoc """
-  The repos create autolink request object of the API.
-
   ## Fields
 
     * `:key_prefix` - This prefix appended by certain characters will generate a link any time

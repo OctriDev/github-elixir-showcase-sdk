@@ -2,26 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentFile do
-  @moduledoc """
-  Content File
-
-  ## Fields
-
-    * `:type`
-    * `:encoding`
-    * `:size`
-    * `:name`
-    * `:path`
-    * `:content`
-    * `:sha`
-    * `:url`
-    * `:git_url`
-    * `:html_url`
-    * `:download_url`
-    * `:links`
-    * `:target`
-    * `:submodule_git_url`
-  """
+  @moduledoc "Content File"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ContentFile.Links

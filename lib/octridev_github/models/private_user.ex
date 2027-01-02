@@ -2,55 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PrivateUser do
-  @moduledoc """
-  Private User
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:user_view_type`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:name`
-    * `:company`
-    * `:blog`
-    * `:location`
-    * `:email`
-    * `:notification_email`
-    * `:hireable`
-    * `:bio`
-    * `:twitter_username`
-    * `:public_repos`
-    * `:public_gists`
-    * `:followers`
-    * `:following`
-    * `:created_at`
-    * `:updated_at`
-    * `:private_gists`
-    * `:total_private_repos`
-    * `:owned_private_repos`
-    * `:disk_usage`
-    * `:collaborators`
-    * `:two_factor_authentication`
-    * `:plan`
-    * `:business_plus`
-    * `:ldap_dn`
-  """
+  @moduledoc "Private User"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PrivateUser.Plan

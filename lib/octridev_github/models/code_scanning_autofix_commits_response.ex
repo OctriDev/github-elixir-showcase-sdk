@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAutofixCommitsResponse do
   @moduledoc """
-  The code scanning autofix commits response object of the API.
-
   ## Fields
 
     * `:target_ref` - The Git reference of target branch for the commit. For more information,

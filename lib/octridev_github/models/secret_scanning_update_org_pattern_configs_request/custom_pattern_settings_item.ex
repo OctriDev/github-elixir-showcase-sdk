@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningUpdateOrgPatternConfigsRequest.CustomPatternSettingsItem do
   @moduledoc """
-  The custom pattern settings item object of the API.
-
   ## Fields
 
     * `:token_type` - The ID of the pattern to configure.

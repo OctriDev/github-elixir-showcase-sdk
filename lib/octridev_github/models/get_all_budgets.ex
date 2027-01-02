@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GetAllBudgets do
   @moduledoc """
-  The get all budgets object of the API.
-
   ## Fields
 
     * `:budgets` - Array of budget objects for the enterprise

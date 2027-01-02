@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateOrUpdateEnvironmentRequest.ReviewersItem do
   @moduledoc """
-  The reviewers item object of the API.
-
   ## Fields
 
     * `:type`

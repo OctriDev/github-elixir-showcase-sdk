@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationUpdateIssueField do
   @moduledoc """
-  The organization update issue field object of the API.
-
   ## Fields
 
     * `:name` - Name of the issue field.

@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryRenamed do
-  @moduledoc """
-  repository renamed event
-
-  ## Fields
-
-    * `:action`
-    * `:changes`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "repository renamed event"
 
   alias OctridevGithub.Internal.Codec
 

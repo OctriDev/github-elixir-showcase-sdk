@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateStatusCheckProtectionRequest.ChecksItem do
   @moduledoc """
-  The checks item object of the API.
-
   ## Fields
 
     * `:context` - The name of the required check

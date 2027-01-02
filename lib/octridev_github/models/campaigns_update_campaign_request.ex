@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CampaignsUpdateCampaignRequest do
   @moduledoc """
-  The campaigns update campaign request object of the API.
-
   ## Fields
 
     * `:name` - The name of the campaign

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookGollum.PagesItem do
   @moduledoc """
-  The pages item object of the API.
-
   ## Fields
 
     * `:action` - The action that was performed on the page. Can be `created` or `edited`.

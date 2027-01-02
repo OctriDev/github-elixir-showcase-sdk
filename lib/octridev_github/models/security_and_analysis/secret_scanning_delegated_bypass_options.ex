@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecurityAndAnalysis.SecretScanningDelegatedBypassOptions do
   @moduledoc """
-  The secret scanning delegated bypass options object of the API.
-
   ## Fields
 
     * `:reviewers` - The bypass reviewers for secret scanning delegated bypass

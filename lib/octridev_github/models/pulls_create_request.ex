@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsCreateRequest do
   @moduledoc """
-  The pulls create request object of the API.
-
   ## Fields
 
     * `:title` - The title of the new pull request. Required unless `issue` is specified.

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsPolicyOrgConditions.ItemWithRepositoryProperty do
-  @moduledoc """
-  The item with repository property object of the API.
-
-  ## Fields
-
-    * `:repository_property`
-    * `:workflow_path`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsPolicyWorkflowPathCondition.WorkflowPath
   alias OctridevGithub.Models.RepositoryRulesetConditionsRepositoryPropertyTarget.RepositoryProperty

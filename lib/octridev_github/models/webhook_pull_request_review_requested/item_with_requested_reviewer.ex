@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewRequested.ItemWithRequestedReviewer do
   @moduledoc """
-  The item with requested reviewer object of the API.
-
   ## Fields
 
     * `:action`

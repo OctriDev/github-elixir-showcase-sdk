@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CheckSuitePreference.Preferences.AutoTriggerChecksItem do
-  @moduledoc """
-  The auto trigger checks item object of the API.
-
-  ## Fields
-
-    * `:app_id`
-    * `:setting`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

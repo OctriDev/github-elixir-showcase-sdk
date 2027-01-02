@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Campaigns do
   @moduledoc "Endpoints to manage campaigns via the REST API."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -77,6 +77,23 @@ defmodule OctridevGithub.Campaigns do
   @spec list_org_campaigns!(Client.t(), String.t(), list_org_campaigns_options()) :: [CampaignSummary.t()]
   def list_org_campaigns!(%Client{} = client, org, opts \\ []) do
     client |> list_org_campaigns(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_campaigns/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Campaigns.list_org_campaigns_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_campaigns_stream!(Client.t(), String.t(), list_org_campaigns_options()) ::
+          PageStream.t(CampaignSummary.t())
+  def list_org_campaigns_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_campaigns(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """

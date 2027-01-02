@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Packages do
   @moduledoc "Manage packages for authenticated users and organizations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
   alias OctridevGithub.Models.{BasicError, Package, PackageVersion}
 
@@ -130,6 +130,30 @@ defmodule OctridevGithub.Packages do
         ) :: [Package.t()]
   def list_packages_for_organization!(%Client{} = client, org, package_type, opts \\ []) do
     client |> list_packages_for_organization(org, package_type, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_packages_for_organization/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Packages.list_packages_for_organization_stream!("org", :npm)
+      |> Enum.take(100)
+  """
+  @spec list_packages_for_organization_stream!(
+          Client.t(),
+          String.t(),
+          :npm | :maven | :rubygems | :docker | :nuget | :container | String.t(),
+          list_packages_for_organization_options()
+        ) :: PageStream.t(Package.t())
+  def list_packages_for_organization_stream!(%Client{} = client, org, package_type, opts \\ []) do
+    PageStream.new(&list_packages_for_organization(client, org, package_type, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -437,6 +461,43 @@ defmodule OctridevGithub.Packages do
     client
     |> get_all_package_versions_for_package_owned_by_org(org, package_type, package_name, opts)
     |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_all_package_versions_for_package_owned_by_org/5` across
+  every page, fetched as they are read. Takes the same arguments, and raises an
+  error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Packages.get_all_package_versions_for_package_owned_by_org_stream!(
+        "org",
+        :npm,
+        "Example Name"
+      )
+      |> Enum.take(100)
+  """
+  @spec get_all_package_versions_for_package_owned_by_org_stream!(
+          Client.t(),
+          String.t(),
+          :npm | :maven | :rubygems | :docker | :nuget | :container | String.t(),
+          String.t(),
+          get_all_package_versions_for_package_owned_by_org_options()
+        ) :: PageStream.t(PackageVersion.t())
+  def get_all_package_versions_for_package_owned_by_org_stream!(
+        %Client{} = client,
+        org,
+        package_type,
+        package_name,
+        opts \\ []
+      ) do
+    PageStream.new(
+      &get_all_package_versions_for_package_owned_by_org(client, org, package_type, package_name, &1),
+      opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -838,6 +899,29 @@ defmodule OctridevGithub.Packages do
   end
 
   @doc """
+  The items of `list_packages_for_authenticated_user/3` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Packages.list_packages_for_authenticated_user_stream!(:npm)
+      |> Enum.take(100)
+  """
+  @spec list_packages_for_authenticated_user_stream!(
+          Client.t(),
+          :npm | :maven | :rubygems | :docker | :nuget | :container | String.t(),
+          list_packages_for_authenticated_user_options()
+        ) :: PageStream.t(Package.t())
+  def list_packages_for_authenticated_user_stream!(%Client{} = client, package_type, opts \\ []) do
+    PageStream.new(&list_packages_for_authenticated_user(client, package_type, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Gets a specific package for a package owned by the authenticated user.
 
   OAuth app tokens and personal access tokens (classic) need the `read:packages`
@@ -1128,6 +1212,41 @@ defmodule OctridevGithub.Packages do
     client
     |> get_all_package_versions_for_package_owned_by_authenticated_user(package_type, package_name, opts)
     |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of
+  `get_all_package_versions_for_package_owned_by_authenticated_user/4` across
+  every page, fetched as they are read. Takes the same arguments, and raises an
+  error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Packages.get_all_package_versions_for_package_owned_by_authenticated_user_stream!(
+        :npm,
+        "Example Name"
+      )
+      |> Enum.take(100)
+  """
+  @spec get_all_package_versions_for_package_owned_by_authenticated_user_stream!(
+          Client.t(),
+          :npm | :maven | :rubygems | :docker | :nuget | :container | String.t(),
+          String.t(),
+          get_all_package_versions_for_package_owned_by_authenticated_user_options()
+        ) :: PageStream.t(PackageVersion.t())
+  def get_all_package_versions_for_package_owned_by_authenticated_user_stream!(
+        %Client{} = client,
+        package_type,
+        package_name,
+        opts \\ []
+      ) do
+    PageStream.new(
+      &get_all_package_versions_for_package_owned_by_authenticated_user(client, package_type, package_name, &1),
+      opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -1513,6 +1632,30 @@ defmodule OctridevGithub.Packages do
         ) :: [Package.t()]
   def list_packages_for_user!(%Client{} = client, username, package_type, opts \\ []) do
     client |> list_packages_for_user(username, package_type, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_packages_for_user/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Packages.list_packages_for_user_stream!("Example Name", :npm)
+      |> Enum.take(100)
+  """
+  @spec list_packages_for_user_stream!(
+          Client.t(),
+          String.t(),
+          :npm | :maven | :rubygems | :docker | :nuget | :container | String.t(),
+          list_packages_for_user_options()
+        ) :: PageStream.t(Package.t())
+  def list_packages_for_user_stream!(%Client{} = client, username, package_type, opts \\ []) do
+    PageStream.new(&list_packages_for_user(client, username, package_type, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

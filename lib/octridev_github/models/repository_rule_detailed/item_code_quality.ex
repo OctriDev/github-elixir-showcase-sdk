@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCodeQuality do
   @moduledoc """
-  The item code quality object of the API.
-
   ## Fields
 
     * `:type`

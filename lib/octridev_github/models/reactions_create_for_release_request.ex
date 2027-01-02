@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReactionsCreateForReleaseRequest do
   @moduledoc """
-  The reactions create for release request object of the API.
-
   ## Fields
 
     * `:content` - The [reaction

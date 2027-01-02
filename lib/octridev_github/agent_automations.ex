@@ -4,7 +4,7 @@
 defmodule OctridevGithub.AgentAutomations do
   @moduledoc "Endpoints to manage and interact with agent automations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -48,6 +48,9 @@ defmodule OctridevGithub.AgentAutomations do
     AgentAutomationsListRepoAutomationsResponse,
     AgentAutomationsListRepoAutomationsUnauthorizedError
   }
+
+  alias OctridevGithub.Models.AgentAutomationsListAutomationTasksResponse.TasksItem
+  alias OctridevGithub.Models.AgentAutomationsListRepoAutomationsResponse.AutomationsItem
 
   @typedoc "Options of `list_automations/2`."
   @type list_automations_options :: [
@@ -121,6 +124,22 @@ defmodule OctridevGithub.AgentAutomations do
   @spec list_automations!(Client.t(), list_automations_options()) :: [AgentAutomationsListAutomationsResponseItem.t()]
   def list_automations!(%Client{} = client, opts \\ []) do
     client |> list_automations(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_automations/2` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.AgentAutomations.list_automations_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_automations_stream!(Client.t(), list_automations_options()) ::
+          PageStream.t(AgentAutomationsListAutomationsResponseItem.t())
+  def list_automations_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_automations(client, &1), opts, items: [], next: {:page, :page, [limit: :per_page]})
   end
 
   @doc """
@@ -370,6 +389,23 @@ defmodule OctridevGithub.AgentAutomations do
     client |> list_automation_tasks(automation_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_automation_tasks/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.AgentAutomations.list_automation_tasks_stream!("automation-1")
+      |> Enum.take(100)
+  """
+  @spec list_automation_tasks_stream!(Client.t(), String.t(), list_automation_tasks_options()) ::
+          PageStream.t(TasksItem.t())
+  def list_automation_tasks_stream!(%Client{} = client, automation_id, opts \\ []) do
+    PageStream.new(&list_automation_tasks(client, automation_id, &1), opts, items: [:tasks], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_repo_automations/4`."
   @type list_repo_automations_options :: [
           page: integer(),
@@ -451,6 +487,26 @@ defmodule OctridevGithub.AgentAutomations do
           AgentAutomationsListRepoAutomationsResponse.t()
   def list_repo_automations!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_automations(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_automations/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.AgentAutomations.list_repo_automations_stream!("owner", "repo")
+      |> Enum.take(100)
+  """
+  @spec list_repo_automations_stream!(Client.t(), String.t(), String.t(), list_repo_automations_options()) ::
+          PageStream.t(AutomationsItem.t())
+  def list_repo_automations_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_automations(client, owner, repo, &1), opts,
+      items: [:automations],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

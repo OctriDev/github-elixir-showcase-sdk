@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddFieldForUserRequestWithDataTypeText do
   @moduledoc """
-  The projects add field for user request with data type text object of the API.
-
   ## Fields
 
     * `:name` - The name of the field.

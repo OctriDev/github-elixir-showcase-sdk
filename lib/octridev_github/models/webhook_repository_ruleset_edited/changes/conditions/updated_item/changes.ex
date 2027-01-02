@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryRulesetEdited.Changes.Conditions.UpdatedItem.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:condition_type`
-    * `:target`
-    * `:include`
-    * `:exclude`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.WebhookRepositoryRulesetEdited.Changes.Conditions.UpdatedItem.Changes.{

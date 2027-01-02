@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSponsorshipCancelled do
-  @moduledoc """
-  sponsorship cancelled event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:sponsorship`
-  """
+  @moduledoc "sponsorship cancelled event"
 
   alias OctridevGithub.Internal.Codec
 

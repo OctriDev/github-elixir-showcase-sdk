@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CreateBudget.Budget do
   @moduledoc """
-  The budget object of the API.
-
   ## Fields
 
     * `:id` - ID of the budget.

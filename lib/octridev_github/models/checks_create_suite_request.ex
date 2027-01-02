@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksCreateSuiteRequest do
   @moduledoc """
-  The checks create suite request object of the API.
-
   ## Fields
 
     * `:head_sha` - The sha of the head commit.

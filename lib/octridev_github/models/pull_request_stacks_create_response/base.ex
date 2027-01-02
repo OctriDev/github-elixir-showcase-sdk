@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStacksCreateResponse.Base do
-  @moduledoc """
-  The base object of the API.
-
-  ## Fields
-
-    * `:ref`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsSetMembershipForUserRequest do
   @moduledoc """
-  The orgs set membership for user request object of the API.
-
   ## Fields
 
     * `:role` - The role to give the user in the organization. Can be one of: * `admin`

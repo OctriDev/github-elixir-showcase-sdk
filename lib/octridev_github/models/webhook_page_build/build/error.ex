@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPageBuild.Build.Error do
-  @moduledoc """
-  The error object of the API.
-
-  ## Fields
-
-    * `:message`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

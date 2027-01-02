@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMergeGroupDestroyed do
   @moduledoc """
-  The webhook merge group destroyed object of the API.
-
   ## Fields
 
     * `:action`

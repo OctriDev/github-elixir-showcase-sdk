@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitRef.Object do
   @moduledoc """
-  The object object of the API.
-
   ## Fields
 
     * `:type`

@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsPolicyEnterpriseConditions.OrganizationIdAndRepositoryName do
-  @moduledoc """
-  Conditions to target organizations by id and repositories by name
-
-  ## Fields
-
-    * `:organization_id`
-    * `:repository_name`
-    * `:workflow_path`
-  """
+  @moduledoc "Conditions to target organizations by id and repositories by name"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsPolicyWorkflowPathCondition.WorkflowPath

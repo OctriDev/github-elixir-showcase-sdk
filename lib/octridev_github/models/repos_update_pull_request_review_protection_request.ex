@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdatePullRequestReviewProtectionRequest do
   @moduledoc """
-  The repos update pull request review protection request object of the API.
-
   ## Fields
 
     * `:dismissal_restrictions` - Specify which users, teams, and apps can dismiss pull request reviews.

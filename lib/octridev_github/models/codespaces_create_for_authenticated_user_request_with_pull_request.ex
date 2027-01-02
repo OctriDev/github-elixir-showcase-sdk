@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateForAuthenticatedUserRequestWithPullRequest do
   @moduledoc """
-  The codespaces create for authenticated user request with pull request object of the API.
-
   ## Fields
 
     * `:pull_request` - Pull request number for this codespace

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsScopeTokenRequest do
   @moduledoc """
-  The apps scope token request object of the API.
-
   ## Fields
 
     * `:access_token` - The access token used to authenticate to the GitHub API.

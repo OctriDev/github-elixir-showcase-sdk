@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesCreateLabelRequest do
   @moduledoc """
-  The issues create label request object of the API.
-
   ## Fields
 
     * `:name` - The name of the label. Emoji can be added to label names, using either

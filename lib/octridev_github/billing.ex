@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Billing do
   @moduledoc "Monitor charges and usage from Actions and Packages."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -19,6 +19,7 @@ defmodule OctridevGithub.Billing do
     BillingUsageReportUser,
     BillingUsageSummaryReportOrg,
     BillingUsageSummaryReportUser,
+    Budget,
     CreateBudget,
     DeleteBudget,
     GetAllBudgets,
@@ -167,6 +168,22 @@ defmodule OctridevGithub.Billing do
   @spec get_all_budgets_org!(Client.t(), String.t(), get_all_budgets_org_options()) :: GetAllBudgets.t()
   def get_all_budgets_org!(%Client{} = client, org, opts \\ []) do
     client |> get_all_budgets_org(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_all_budgets_org/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Billing.get_all_budgets_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec get_all_budgets_org_stream!(Client.t(), String.t(), get_all_budgets_org_options()) :: PageStream.t(Budget.t())
+  def get_all_budgets_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&get_all_budgets_org(client, org, &1), opts, items: [:budgets], next: {:page, :page, []})
   end
 
   @doc """

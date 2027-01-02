@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PrivateRegistriesCreateOrgPrivateRegistryRequest do
   @moduledoc """
-  The private registries create org private registry request object of the API.
-
   ## Fields
 
     * `:registry_type` - The registry type.

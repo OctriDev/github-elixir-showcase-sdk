@@ -2,32 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchRestrictionPolicy.UsersItem do
-  @moduledoc """
-  The users item object of the API.
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:user_view_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

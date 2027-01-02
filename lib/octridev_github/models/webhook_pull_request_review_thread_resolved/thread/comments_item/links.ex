@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewThreadResolved.Thread.CommentsItem.Links do
   @moduledoc """
-  The links object of the API.
-
   ## Fields
 
     * `:html` - Link

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRulesetConditionsRepositoryNameTarget do
-  @moduledoc """
-  Parameters for a repository name condition
-
-  ## Fields
-
-    * `:repository_name`
-  """
+  @moduledoc "Parameters for a repository name condition"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRulesetConditionsRepositoryNameTarget.RepositoryName

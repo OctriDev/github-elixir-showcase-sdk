@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsCreateFromManifestResponse do
   @moduledoc """
-  The apps create from manifest response object of the API.
-
   ## Fields
 
     * `:id` - Unique identifier of the GitHub app

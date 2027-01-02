@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookCodeScanningAlertClosedByUser.Alert.Rule do
   @moduledoc """
-  The rule object of the API.
-
   ## Fields
 
     * `:description` - A short description of the rule used to detect the alert.

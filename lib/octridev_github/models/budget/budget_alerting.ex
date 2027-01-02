@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Budget.BudgetAlerting do
   @moduledoc """
-  The budget alerting object of the API.
-
   ## Fields
 
     * `:will_alert` - Whether alerts are enabled for this budget. Ignored for user-scope as

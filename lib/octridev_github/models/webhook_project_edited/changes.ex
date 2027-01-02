@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectEdited.Changes do
-  @moduledoc """
-  The changes to the project if the action was `edited`.
-
-  ## Fields
-
-    * `:body`
-    * `:name`
-  """
+  @moduledoc "The changes to the project if the action was `edited`."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectEdited.Changes.{Body, Name}

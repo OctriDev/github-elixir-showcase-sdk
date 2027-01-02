@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgsCreateArtifactStorageRecordResponse do
-  @moduledoc """
-  The orgs create artifact storage record response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:storage_records`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.OrgsCreateArtifactStorageRecordResponse.StorageRecordsItem
 

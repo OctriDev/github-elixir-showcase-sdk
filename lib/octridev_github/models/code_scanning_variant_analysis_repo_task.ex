@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningVariantAnalysisRepoTask do
   @moduledoc """
-  The code scanning variant analysis repo task object of the API.
-
   ## Fields
 
     * `:repository`

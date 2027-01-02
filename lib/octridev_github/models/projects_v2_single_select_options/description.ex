@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProjectsV2SingleSelectOptions.Description do
-  @moduledoc """
-  The description of the option, in raw text and HTML formats.
-
-  ## Fields
-
-    * `:raw`
-    * `:html`
-  """
+  @moduledoc "The description of the option, in raw text and HTML formats."
 
   alias OctridevGithub.Internal.Codec
 

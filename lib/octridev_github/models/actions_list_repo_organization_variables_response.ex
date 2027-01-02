@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListRepoOrganizationVariablesResponse do
-  @moduledoc """
-  The actions list repo organization variables response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:variables`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsVariable
 

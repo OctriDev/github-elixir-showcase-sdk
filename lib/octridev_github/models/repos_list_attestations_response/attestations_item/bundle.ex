@@ -6,12 +6,6 @@ defmodule OctridevGithub.Models.ReposListAttestationsResponse.AttestationsItem.B
   The attestation's Sigstore Bundle. Refer to the [Sigstore Bundle
   Specification](https://github.com/sigstore/protobuf-specs/blob/main/protos/sigstore_bundle.proto)
   for more information.
-
-  ## Fields
-
-    * `:media_type`
-    * `:verification_material`
-    * `:dsse_envelope`
   """
 
   alias OctridevGithub.Internal.Codec

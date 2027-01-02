@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCommitterEmailPattern do
   @moduledoc """
-  The item committer email pattern object of the API.
-
   ## Fields
 
     * `:type`

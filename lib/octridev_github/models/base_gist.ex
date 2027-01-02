@@ -2,33 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BaseGist do
-  @moduledoc """
-  Base Gist
-
-  ## Fields
-
-    * `:url`
-    * `:forks_url`
-    * `:commits_url`
-    * `:id`
-    * `:node_id`
-    * `:git_pull_url`
-    * `:git_push_url`
-    * `:html_url`
-    * `:files`
-    * `:public`
-    * `:created_at`
-    * `:updated_at`
-    * `:description`
-    * `:comments`
-    * `:comments_enabled`
-    * `:user`
-    * `:comments_url`
-    * `:owner`
-    * `:truncated`
-    * `:forks`
-    * `:history`
-  """
+  @moduledoc "Base Gist"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.BaseGist.FilesValue

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsCreateSelfHostedRunnerGroupForOrgRequest do
   @moduledoc """
-  The actions create self hosted runner group for org request object of the API.
-
   ## Fields
 
     * `:name` - Name of the runner group.

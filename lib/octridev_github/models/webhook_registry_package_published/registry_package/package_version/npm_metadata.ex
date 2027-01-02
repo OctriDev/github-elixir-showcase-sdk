@@ -2,50 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackagePublished.RegistryPackage.PackageVersion.NpmMetadata do
-  @moduledoc """
-  The npm metadata object of the API.
-
-  ## Fields
-
-    * `:name`
-    * `:version`
-    * `:npm_user`
-    * `:author`
-    * `:bugs`
-    * `:dependencies`
-    * `:dev_dependencies`
-    * `:peer_dependencies`
-    * `:optional_dependencies`
-    * `:description`
-    * `:dist`
-    * `:git_head`
-    * `:homepage`
-    * `:license`
-    * `:main`
-    * `:repository`
-    * `:scripts`
-    * `:id`
-    * `:node_version`
-    * `:npm_version`
-    * `:has_shrinkwrap`
-    * `:maintainers`
-    * `:contributors`
-    * `:engines`
-    * `:keywords`
-    * `:files`
-    * `:bin`
-    * `:man`
-    * `:directories`
-    * `:os`
-    * `:cpu`
-    * `:readme`
-    * `:installation_command`
-    * `:release_id`
-    * `:commit_oid`
-    * `:published_via_actions`
-    * `:deleted_by_id`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.{

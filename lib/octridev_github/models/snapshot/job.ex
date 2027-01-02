@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Snapshot.Job do
   @moduledoc """
-  The job object of the API.
-
   ## Fields
 
     * `:id` - The external ID of the job.

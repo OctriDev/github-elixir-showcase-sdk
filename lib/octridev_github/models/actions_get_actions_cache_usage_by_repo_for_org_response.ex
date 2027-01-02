@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsGetActionsCacheUsageByRepoForOrgResponse do
-  @moduledoc """
-  The actions get actions cache usage by repo for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:repository_cache_usages`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsCacheUsageByRepository
 

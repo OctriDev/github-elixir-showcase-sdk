@@ -5,13 +5,6 @@ defmodule OctridevGithub.Models.CodeScanningVariantAnalysis.SkippedRepositories 
   @moduledoc """
   Information about repositories that were skipped from processing. This
   information is only available to the user that initiated the variant analysis.
-
-  ## Fields
-
-    * `:access_mismatch_repos`
-    * `:not_found_repos`
-    * `:no_codeql_db_repos`
-    * `:over_limit_repos`
   """
 
   alias OctridevGithub.Internal.Codec

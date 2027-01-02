@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDeployKeyDeleted do
-  @moduledoc """
-  deploy_key deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:key`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "deploy_key deleted event"
 
   alias OctridevGithub.Internal.Codec
 

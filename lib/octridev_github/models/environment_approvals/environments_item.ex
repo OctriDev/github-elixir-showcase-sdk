@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EnvironmentApprovals.EnvironmentsItem do
   @moduledoc """
-  The environments item object of the API.
-
   ## Fields
 
     * `:id` - The id of the environment.

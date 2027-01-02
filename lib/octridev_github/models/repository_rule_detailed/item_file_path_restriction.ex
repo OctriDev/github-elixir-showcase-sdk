@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemFilePathRestriction do
   @moduledoc """
-  The item file path restriction object of the API.
-
   ## Fields
 
     * `:type`

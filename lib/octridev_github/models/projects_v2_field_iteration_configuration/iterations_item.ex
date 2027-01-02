@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsV2FieldIterationConfiguration.IterationsItem do
   @moduledoc """
-  The iterations item object of the API.
-
   ## Fields
 
     * `:title` - The title of the iteration.

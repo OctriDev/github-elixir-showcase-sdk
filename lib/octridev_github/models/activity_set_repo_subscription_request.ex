@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActivitySetRepoSubscriptionRequest do
   @moduledoc """
-  The activity set repo subscription request object of the API.
-
   ## Fields
 
     * `:subscribed` - Determines if notifications should be received from this repository.

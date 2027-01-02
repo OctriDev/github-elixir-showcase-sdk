@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProtectedBranch.EnforceAdmins do
-  @moduledoc """
-  The enforce admins object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:enabled`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddFieldForUserRequestSingleSelect do
   @moduledoc """
-  The projects add field for user request single select object of the API.
-
   ## Fields
 
     * `:name` - The name of the field.

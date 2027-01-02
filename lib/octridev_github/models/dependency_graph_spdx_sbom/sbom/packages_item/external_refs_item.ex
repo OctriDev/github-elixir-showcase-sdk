@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphSpdxSbom.Sbom.PackagesItem.ExternalRefsItem do
   @moduledoc """
-  The external refs item object of the API.
-
   ## Fields
 
     * `:reference_category` - The category of reference to an external resource this reference refers

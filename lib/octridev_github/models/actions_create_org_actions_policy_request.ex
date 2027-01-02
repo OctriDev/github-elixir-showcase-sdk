@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsCreateOrgActionsPolicyRequest do
   @moduledoc """
-  The actions create org actions policy request object of the API.
-
   ## Fields
 
     * `:name` - The name of the policy.

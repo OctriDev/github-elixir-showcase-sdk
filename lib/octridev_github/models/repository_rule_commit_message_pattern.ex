@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleCommitMessagePattern do
-  @moduledoc """
-  Parameters to be used for the commit_message_pattern rule
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Parameters to be used for the commit_message_pattern rule"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleCommitMessagePattern.Parameters

@@ -2,50 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationTargetRenamed.Account do
-  @moduledoc """
-  The account object of the API.
-
-  ## Fields
-
-    * `:archived_at`
-    * `:avatar_url`
-    * `:created_at`
-    * `:description`
-    * `:events_url`
-    * `:followers`
-    * `:followers_url`
-    * `:following`
-    * `:following_url`
-    * `:gists_url`
-    * `:gravatar_id`
-    * `:has_organization_projects`
-    * `:has_repository_projects`
-    * `:hooks_url`
-    * `:html_url`
-    * `:id`
-    * `:is_verified`
-    * `:issues_url`
-    * `:login`
-    * `:members_url`
-    * `:name`
-    * `:node_id`
-    * `:organizations_url`
-    * `:public_gists`
-    * `:public_members_url`
-    * `:public_repos`
-    * `:received_events_url`
-    * `:repos_url`
-    * `:site_admin`
-    * `:slug`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:type`
-    * `:updated_at`
-    * `:url`
-    * `:website_url`
-    * `:user_view_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

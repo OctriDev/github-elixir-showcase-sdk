@@ -2,28 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TopicSearchResultItem do
-  @moduledoc """
-  Topic Search Result Item
-
-  ## Fields
-
-    * `:name`
-    * `:display_name`
-    * `:short_description`
-    * `:description`
-    * `:created_by`
-    * `:released`
-    * `:created_at`
-    * `:updated_at`
-    * `:featured`
-    * `:curated`
-    * `:score`
-    * `:repository_count`
-    * `:logo_url`
-    * `:text_matches`
-    * `:related`
-    * `:aliases`
-  """
+  @moduledoc "Topic Search Result Item"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeSearchResultItem.TextMatchesItem

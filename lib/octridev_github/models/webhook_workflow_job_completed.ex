@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookWorkflowJobCompleted do
-  @moduledoc """
-  workflow_job completed event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:workflow_job`
-    * `:deployment`
-  """
+  @moduledoc "workflow_job completed event"
 
   alias OctridevGithub.Internal.Codec
 

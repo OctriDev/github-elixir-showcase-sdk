@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateClusterDeploymentRecordsJobRequest do
   @moduledoc """
-  The orgs create cluster deployment records job request object of the API.
-
   ## Fields
 
     * `:logical_environment` - The stage of the deployment.

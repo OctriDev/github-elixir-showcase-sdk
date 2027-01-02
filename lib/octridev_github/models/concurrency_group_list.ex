@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ConcurrencyGroupList do
-  @moduledoc """
-  A list of active concurrency groups for a repository.
-
-  ## Fields
-
-    * `:total_count`
-    * `:concurrency_groups`
-  """
+  @moduledoc "A list of active concurrency groups for a repository."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ConcurrencyGroupList.ConcurrencyGroupsItem

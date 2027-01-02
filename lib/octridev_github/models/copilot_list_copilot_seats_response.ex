@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotListCopilotSeatsResponse do
   @moduledoc """
-  The copilot list copilot seats response object of the API.
-
   ## Fields
 
     * `:total_seats` - Total number of Copilot seats for the organization currently being

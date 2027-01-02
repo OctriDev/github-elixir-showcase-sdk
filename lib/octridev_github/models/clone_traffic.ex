@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CloneTraffic do
-  @moduledoc """
-  Clone Traffic
-
-  ## Fields
-
-    * `:count`
-    * `:uniques`
-    * `:clones`
-  """
+  @moduledoc "Clone Traffic"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Traffic

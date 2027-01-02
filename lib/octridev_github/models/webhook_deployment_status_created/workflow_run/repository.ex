@@ -2,59 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDeploymentStatusCreated.WorkflowRun.Repository do
-  @moduledoc """
-  The repository object of the API.
-
-  ## Fields
-
-    * `:archive_url`
-    * `:assignees_url`
-    * `:blobs_url`
-    * `:branches_url`
-    * `:collaborators_url`
-    * `:comments_url`
-    * `:commits_url`
-    * `:compare_url`
-    * `:contents_url`
-    * `:contributors_url`
-    * `:deployments_url`
-    * `:description`
-    * `:downloads_url`
-    * `:events_url`
-    * `:fork`
-    * `:forks_url`
-    * `:full_name`
-    * `:git_commits_url`
-    * `:git_refs_url`
-    * `:git_tags_url`
-    * `:hooks_url`
-    * `:html_url`
-    * `:id`
-    * `:issue_comment_url`
-    * `:issue_events_url`
-    * `:issues_url`
-    * `:keys_url`
-    * `:labels_url`
-    * `:languages_url`
-    * `:merges_url`
-    * `:milestones_url`
-    * `:name`
-    * `:node_id`
-    * `:notifications_url`
-    * `:owner`
-    * `:private`
-    * `:pulls_url`
-    * `:releases_url`
-    * `:stargazers_url`
-    * `:statuses_url`
-    * `:subscribers_url`
-    * `:subscription_url`
-    * `:tags_url`
-    * `:teams_url`
-    * `:trees_url`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookDeploymentStatusCreated.WorkflowRun.Repository.Owner
 

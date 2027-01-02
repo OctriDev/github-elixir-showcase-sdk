@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleCodeQuality.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:severity` - The lowest severity level at which code quality reviews need to be

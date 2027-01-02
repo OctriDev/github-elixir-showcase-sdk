@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WorkflowUsage.Billable do
-  @moduledoc """
-  The billable object of the API.
-
-  ## Fields
-
-    * `:ubuntu`
-    * `:macos`
-    * `:windows`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WorkflowUsage.Billable.{MACOS, UBUNTU, WINDOWS}
 

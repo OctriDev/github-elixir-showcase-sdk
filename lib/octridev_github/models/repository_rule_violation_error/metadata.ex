@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleViolationError.Metadata do
-  @moduledoc """
-  The metadata object of the API.
-
-  ## Fields
-
-    * `:secret_scanning`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleViolationError.Metadata.SecretScanning
 

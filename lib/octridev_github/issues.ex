@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Issues do
   @moduledoc "Interact with GitHub Issues."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -174,6 +174,21 @@ defmodule OctridevGithub.Issues do
     client |> list(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list/2` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), list_options()) :: PageStream.t(Issue.t())
+  def list_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_for_org/3`."
   @type list_for_org_options :: [
           filter: :assigned | :created | :mentioned | :subscribed | :repos | :all | String.t(),
@@ -283,6 +298,21 @@ defmodule OctridevGithub.Issues do
     client |> list_for_org(org, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_for_org/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_for_org_stream!(Client.t(), String.t(), list_for_org_options()) :: PageStream.t(Issue.t())
+  def list_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_for_org(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_assignees/4`."
   @type list_assignees_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -328,6 +358,22 @@ defmodule OctridevGithub.Issues do
   @spec list_assignees!(Client.t(), String.t(), String.t(), list_assignees_options()) :: [SimpleUser.t()]
   def list_assignees!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_assignees(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_assignees/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_assignees_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_assignees_stream!(Client.t(), String.t(), String.t(), list_assignees_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_assignees_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_assignees(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -518,6 +564,21 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_for_repo/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_for_repo_stream!(Client.t(), String.t(), String.t(), list_for_repo_options()) :: PageStream.t(Issue.t())
+  def list_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates an issue in a repository. Provide a `title`; you can also include a
   body, labels, assignees, milestone, issue type, parent issue, or issue field
   values. Creating an issue triggers notifications, and creating content too
@@ -689,6 +750,23 @@ defmodule OctridevGithub.Issues do
         ]
   def list_comments_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_comments_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_comments_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_comments_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_comments_for_repo_stream!(Client.t(), String.t(), String.t(), list_comments_for_repo_options()) ::
+          PageStream.t(IssueComment.t())
+  def list_comments_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_comments_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -996,6 +1074,23 @@ defmodule OctridevGithub.Issues do
   @spec list_events_for_repo!(Client.t(), String.t(), String.t(), list_events_for_repo_options()) :: [IssueEvent.t()]
   def list_events_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_events_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_events_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_events_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_events_for_repo_stream!(Client.t(), String.t(), String.t(), list_events_for_repo_options()) ::
+          PageStream.t(IssueEvent.t())
+  def list_events_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_events_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1456,6 +1551,22 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_comments/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_comments_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_comments_stream!(Client.t(), String.t(), String.t(), integer(), list_comments_options()) ::
+          PageStream.t(IssueComment.t())
+  def list_comments_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_comments(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates a comment on an issue or pull request in a repository. Provide the
   comment contents in `body`; creating a comment triggers notifications, and
   creating content too quickly may result in secondary rate limiting. The
@@ -1621,6 +1732,31 @@ defmodule OctridevGithub.Issues do
         ) :: [Issue.t()]
   def list_dependencies_blocked_by!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
     client |> list_dependencies_blocked_by(owner, repo, issue_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_dependencies_blocked_by/5` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_dependencies_blocked_by_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_dependencies_blocked_by_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_dependencies_blocked_by_options()
+        ) :: PageStream.t(Issue.t())
+  def list_dependencies_blocked_by_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_dependencies_blocked_by(client, owner, repo, issue_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -1850,6 +1986,31 @@ defmodule OctridevGithub.Issues do
     client |> list_dependencies_blocking(owner, repo, issue_number, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_dependencies_blocking/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_dependencies_blocking_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_dependencies_blocking_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_dependencies_blocking_options()
+        ) :: PageStream.t(Issue.t())
+  def list_dependencies_blocking_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_dependencies_blocking(client, owner, repo, issue_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_events/5`."
   @type list_events_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -1901,6 +2062,22 @@ defmodule OctridevGithub.Issues do
   @spec list_events!(Client.t(), String.t(), String.t(), integer(), list_events_options()) :: [IssueEventForIssue.t()]
   def list_events!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
     client |> list_events(owner, repo, issue_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_events/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_events_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_events_stream!(Client.t(), String.t(), String.t(), integer(), list_events_options()) ::
+          PageStream.t(IssueEventForIssue.t())
+  def list_events_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_events(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_issue_field_values_for_issue/5`."
@@ -1980,6 +2157,35 @@ defmodule OctridevGithub.Issues do
         ) :: [IssueFieldValue.t()]
   def list_issue_field_values_for_issue!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
     client |> list_issue_field_values_for_issue(owner, repo, issue_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_issue_field_values_for_issue/5` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_issue_field_values_for_issue_stream!(
+        "octocat",
+        "Hello-World",
+        1
+      )
+      |> Enum.take(100)
+  """
+  @spec list_issue_field_values_for_issue_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_issue_field_values_for_issue_options()
+        ) :: PageStream.t(IssueFieldValue.t())
+  def list_issue_field_values_for_issue_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_issue_field_values_for_issue(client, owner, repo, issue_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -2270,6 +2476,26 @@ defmodule OctridevGithub.Issues do
         ]
   def list_labels_on_issue!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
     client |> list_labels_on_issue(owner, repo, issue_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_labels_on_issue/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_labels_on_issue_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_labels_on_issue_stream!(Client.t(), String.t(), String.t(), integer(), list_labels_on_issue_options()) ::
+          PageStream.t(Label.t())
+  def list_labels_on_issue_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_labels_on_issue(client, owner, repo, issue_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -2713,6 +2939,22 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_relates_to/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_relates_to_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_relates_to_stream!(Client.t(), String.t(), String.t(), integer(), list_relates_to_options()) ::
+          PageStream.t(Issue.t())
+  def list_relates_to_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_relates_to(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Adds a relationship marking one issue as related to another issue in a
   repository. Identify the issue with `owner`, `repo`, and `issue_number`, and
   provide the related issue's `issue_id` in the request body. Creating content
@@ -2991,6 +3233,22 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_sub_issues/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_sub_issues_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_sub_issues_stream!(Client.t(), String.t(), String.t(), integer(), list_sub_issues_options()) ::
+          PageStream.t(Issue.t())
+  def list_sub_issues_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_sub_issues(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Adds an existing issue as a sub-issue of a parent issue in a repository.
   Provide the sub-issue's `sub_issue_id`; it must belong to the same repository
   owner as the parent, and `replace_parent` transfers it from its current parent
@@ -3202,6 +3460,22 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_suggestions/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_suggestions_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_suggestions_stream!(Client.t(), String.t(), String.t(), integer(), list_suggestions_options()) ::
+          PageStream.t(IssueSuggestion.t())
+  def list_suggestions_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_suggestions(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Approves a pending suggestion on an issue. Applies the proposed change
   (creating the corresponding timeline event), transitions the suggestion to
   `approved`, and dismisses any competing pending suggestions for the same
@@ -3358,6 +3632,31 @@ defmodule OctridevGithub.Issues do
     client |> list_events_for_timeline(owner, repo, issue_number, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_events_for_timeline/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_events_for_timeline_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_events_for_timeline_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_events_for_timeline_options()
+        ) :: PageStream.t(TimelineIssueEvents.t())
+  def list_events_for_timeline_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_events_for_timeline(client, owner, repo, issue_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_labels_for_repo/4`."
   @type list_labels_for_repo_options :: [
           per_page: integer(),
@@ -3408,6 +3707,23 @@ defmodule OctridevGithub.Issues do
   @spec list_labels_for_repo!(Client.t(), String.t(), String.t(), list_labels_for_repo_options()) :: [Label.t()]
   def list_labels_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_labels_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_labels_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_labels_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_labels_for_repo_stream!(Client.t(), String.t(), String.t(), list_labels_for_repo_options()) ::
+          PageStream.t(Label.t())
+  def list_labels_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_labels_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -3655,6 +3971,22 @@ defmodule OctridevGithub.Issues do
   end
 
   @doc """
+  The items of `list_milestones/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_milestones_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_milestones_stream!(Client.t(), String.t(), String.t(), list_milestones_options()) ::
+          PageStream.t(Milestone.t())
+  def list_milestones_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_milestones(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates a milestone in a repository. Provide a `title` and optionally set its
   `state`, `description`, and `due_on` date. A 201 response returns the created
   milestone with its generated identifier and milestone details.
@@ -3891,6 +4223,31 @@ defmodule OctridevGithub.Issues do
     client |> list_labels_for_milestone(owner, repo, milestone_number, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_labels_for_milestone/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_labels_for_milestone_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_labels_for_milestone_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_labels_for_milestone_options()
+        ) :: PageStream.t(Label.t())
+  def list_labels_for_milestone_stream!(%Client{} = client, owner, repo, milestone_number, opts \\ []) do
+    PageStream.new(&list_labels_for_milestone(client, owner, repo, milestone_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_for_authenticated_user/2`."
   @type list_for_authenticated_user_options :: [
           filter: :assigned | :created | :mentioned | :subscribed | :repos | :all | String.t(),
@@ -3981,5 +4338,22 @@ defmodule OctridevGithub.Issues do
   @spec list_for_authenticated_user!(Client.t(), list_for_authenticated_user_options()) :: [Issue.t()]
   def list_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Issues.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(Issue.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 end

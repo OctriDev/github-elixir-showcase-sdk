@@ -2,41 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PagesHealthCheck.Domain do
-  @moduledoc """
-  The domain object of the API.
-
-  ## Fields
-
-    * `:host`
-    * `:uri`
-    * `:nameservers`
-    * `:dns_resolves`
-    * `:is_proxied`
-    * `:is_cloudflare_ip`
-    * `:is_fastly_ip`
-    * `:is_old_ip_address`
-    * `:is_a_record`
-    * `:has_cname_record`
-    * `:has_mx_records_present`
-    * `:is_valid_domain`
-    * `:is_apex_domain`
-    * `:should_be_a_record`
-    * `:is_cname_to_github_user_domain`
-    * `:is_cname_to_pages_dot_github_dot_com`
-    * `:is_cname_to_fastly`
-    * `:is_pointed_to_github_pages_ip`
-    * `:is_non_github_pages_ip_present`
-    * `:is_pages_domain`
-    * `:is_served_by_pages`
-    * `:is_valid`
-    * `:reason`
-    * `:responds_to_https`
-    * `:enforces_https`
-    * `:https_error`
-    * `:is_https_eligible`
-    * `:caa_error`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

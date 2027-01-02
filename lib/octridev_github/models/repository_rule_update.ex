@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleUpdate do
-  @moduledoc """
-  Only allow users with bypass permission to update matching refs.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Only allow users with bypass permission to update matching refs."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleUpdate.Parameters

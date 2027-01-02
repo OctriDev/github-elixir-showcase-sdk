@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookIssuesOpened.Changes do
   @moduledoc """
-  The changes object of the API.
-
   ## Fields
 
     * `:old_issue` - The [issue](https://docs.github.com/rest/issues/issues#get-an-issue)

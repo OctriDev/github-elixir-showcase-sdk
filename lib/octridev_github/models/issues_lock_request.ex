@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesLockRequest do
   @moduledoc """
-  The issues lock request object of the API.
-
   ## Fields
 
     * `:lock_reason` - The reason for locking the issue or pull request conversation. Lock will

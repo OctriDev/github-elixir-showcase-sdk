@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CampaignSummary.AlertStats do
   @moduledoc """
-  The alert stats object of the API.
-
   ## Fields
 
     * `:open_count` - The number of open alerts

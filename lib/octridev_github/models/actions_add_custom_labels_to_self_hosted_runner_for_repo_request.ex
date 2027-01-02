@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsAddCustomLabelsToSelfHostedRunnerForRepoRequest do
   @moduledoc """
-  The actions add custom labels to self hosted runner for repo request object of the API.
-
   ## Fields
 
     * `:labels` - The names of the custom labels to add to the runner.

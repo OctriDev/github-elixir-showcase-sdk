@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMemberEdited.Changes.Permission do
-  @moduledoc """
-  The permission object of the API.
-
-  ## Fields
-
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse do
   @moduledoc """
-  The code security set configuration as default for enterprise response object of the API.
-
   ## Fields
 
     * `:default_for_new_repos` - Specifies which types of repository this security configuration is

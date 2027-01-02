@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Apps do
   @moduledoc "Information for integrations and installations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, Models, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -355,6 +355,28 @@ defmodule OctridevGithub.Apps do
     client |> list_installation_requests_for_authenticated_app(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_installation_requests_for_authenticated_app/2` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_installation_requests_for_authenticated_app_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_installation_requests_for_authenticated_app_stream!(
+          Client.t(),
+          list_installation_requests_for_authenticated_app_options()
+        ) :: PageStream.t(IntegrationInstallationRequest.t())
+  def list_installation_requests_for_authenticated_app_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_installation_requests_for_authenticated_app(client, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_installations/2`."
   @type list_installations_options :: [
           per_page: integer(),
@@ -410,6 +432,22 @@ defmodule OctridevGithub.Apps do
   @spec list_installations!(Client.t(), list_installations_options()) :: [Installation.t()]
   def list_installations!(%Client{} = client, opts \\ []) do
     client |> list_installations(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_installations/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_installations_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_installations_stream!(Client.t(), list_installations_options()) :: PageStream.t(Installation.t())
+  def list_installations_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_installations(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -950,6 +988,26 @@ defmodule OctridevGithub.Apps do
   end
 
   @doc """
+  The items of `list_repos_accessible_to_installation/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_repos_accessible_to_installation_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_repos_accessible_to_installation_stream!(Client.t(), list_repos_accessible_to_installation_options()) ::
+          PageStream.t(Models.AppsListReposAccessibleToInstallationResponse.RepositoriesItem.t())
+  def list_repos_accessible_to_installation_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_repos_accessible_to_installation(client, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Revokes the installation token you're using to authenticate as an installation
   and access this endpoint.
 
@@ -1066,6 +1124,21 @@ defmodule OctridevGithub.Apps do
     client |> list_plans(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_plans/2` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_plans_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_plans_stream!(Client.t(), list_plans_options()) :: PageStream.t(MarketplaceListingPlan.t())
+  def list_plans_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_plans(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_accounts_for_plan/3`."
   @type list_accounts_for_plan_options :: [
           sort: :created | :updated | String.t(),
@@ -1129,6 +1202,23 @@ defmodule OctridevGithub.Apps do
   @spec list_accounts_for_plan!(Client.t(), integer(), list_accounts_for_plan_options()) :: [MarketplacePurchase.t()]
   def list_accounts_for_plan!(%Client{} = client, plan_id, opts \\ []) do
     client |> list_accounts_for_plan(plan_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_accounts_for_plan/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_accounts_for_plan_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_accounts_for_plan_stream!(Client.t(), integer(), list_accounts_for_plan_options()) ::
+          PageStream.t(MarketplacePurchase.t())
+  def list_accounts_for_plan_stream!(%Client{} = client, plan_id, opts \\ []) do
+    PageStream.new(&list_accounts_for_plan(client, plan_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1218,6 +1308,22 @@ defmodule OctridevGithub.Apps do
     client |> list_plans_stubbed(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_plans_stubbed/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_plans_stubbed_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_plans_stubbed_stream!(Client.t(), list_plans_stubbed_options()) :: PageStream.t(MarketplaceListingPlan.t())
+  def list_plans_stubbed_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_plans_stubbed(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_accounts_for_plan_stubbed/3`."
   @type list_accounts_for_plan_stubbed_options :: [
           sort: :created | :updated | String.t(),
@@ -1283,6 +1389,23 @@ defmodule OctridevGithub.Apps do
         ]
   def list_accounts_for_plan_stubbed!(%Client{} = client, plan_id, opts \\ []) do
     client |> list_accounts_for_plan_stubbed(plan_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_accounts_for_plan_stubbed/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_accounts_for_plan_stubbed_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_accounts_for_plan_stubbed_stream!(Client.t(), integer(), list_accounts_for_plan_stubbed_options()) ::
+          PageStream.t(MarketplacePurchase.t())
+  def list_accounts_for_plan_stubbed_stream!(%Client{} = client, plan_id, opts \\ []) do
+    PageStream.new(&list_accounts_for_plan_stubbed(client, plan_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1413,6 +1536,28 @@ defmodule OctridevGithub.Apps do
     client |> list_installations_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_installations_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_installations_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_installations_for_authenticated_user_stream!(
+          Client.t(),
+          list_installations_for_authenticated_user_options()
+        ) :: PageStream.t(Installation.t())
+  def list_installations_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_installations_for_authenticated_user(client, &1), opts,
+      items: [:installations],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_installation_repos_for_authenticated_user/3`."
   @type list_installation_repos_for_authenticated_user_options :: [
           per_page: integer(),
@@ -1480,6 +1625,29 @@ defmodule OctridevGithub.Apps do
         ) :: AppsListInstallationReposForAuthenticatedUserResponse.t()
   def list_installation_repos_for_authenticated_user!(%Client{} = client, installation_id, opts \\ []) do
     client |> list_installation_repos_for_authenticated_user(installation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_installation_repos_for_authenticated_user/3` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_installation_repos_for_authenticated_user_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_installation_repos_for_authenticated_user_stream!(
+          Client.t(),
+          integer(),
+          list_installation_repos_for_authenticated_user_options()
+        ) :: PageStream.t(Models.AppsListInstallationReposForAuthenticatedUserResponse.RepositoriesItem.t())
+  def list_installation_repos_for_authenticated_user_stream!(%Client{} = client, installation_id, opts \\ []) do
+    PageStream.new(&list_installation_repos_for_authenticated_user(client, installation_id, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -1629,6 +1797,25 @@ defmodule OctridevGithub.Apps do
     client |> list_subscriptions_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_subscriptions_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_subscriptions_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_subscriptions_for_authenticated_user_stream!(
+          Client.t(),
+          list_subscriptions_for_authenticated_user_options()
+        ) :: PageStream.t(UserMarketplacePurchase.t())
+  def list_subscriptions_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_subscriptions_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_subscriptions_for_authenticated_user_stubbed/2`."
   @type list_subscriptions_for_authenticated_user_stubbed_options :: [
           per_page: integer(),
@@ -1679,6 +1866,28 @@ defmodule OctridevGithub.Apps do
         ) :: [UserMarketplacePurchase.t()]
   def list_subscriptions_for_authenticated_user_stubbed!(%Client{} = client, opts \\ []) do
     client |> list_subscriptions_for_authenticated_user_stubbed(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_subscriptions_for_authenticated_user_stubbed/2` across
+  every page, fetched as they are read. Takes the same arguments, and raises an
+  error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Apps.list_subscriptions_for_authenticated_user_stubbed_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_subscriptions_for_authenticated_user_stubbed_stream!(
+          Client.t(),
+          list_subscriptions_for_authenticated_user_stubbed_options()
+        ) :: PageStream.t(UserMarketplacePurchase.t())
+  def list_subscriptions_for_authenticated_user_stubbed_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_subscriptions_for_authenticated_user_stubbed(client, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

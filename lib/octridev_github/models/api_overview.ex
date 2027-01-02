@@ -2,30 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiOverview do
-  @moduledoc """
-  Api Overview
-
-  ## Fields
-
-    * `:verifiable_password_authentication`
-    * `:ssh_key_fingerprints`
-    * `:ssh_keys`
-    * `:hooks`
-    * `:github_enterprise_importer`
-    * `:web`
-    * `:api`
-    * `:git`
-    * `:packages`
-    * `:pages`
-    * `:importer`
-    * `:actions`
-    * `:actions_macos`
-    * `:codespaces`
-    * `:dependabot`
-    * `:copilot`
-    * `:commit_signing_keys`
-    * `:domains`
-  """
+  @moduledoc "Api Overview"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ApiOverview.{Domains, SshKeyFingerprints}

@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryAdvisoryReported do
-  @moduledoc """
-  Repository advisory reported event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:repository_advisory`
-    * `:sender`
-  """
+  @moduledoc "Repository advisory reported event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateUsingTemplateRequest do
   @moduledoc """
-  The repos create using template request object of the API.
-
   ## Fields
 
     * `:owner` - The organization or person who will own the new repository. To create a

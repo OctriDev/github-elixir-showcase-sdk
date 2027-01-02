@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookSponsorshipEdited.Changes.PrivacyLevel do
   @moduledoc """
-  The privacy level object of the API.
-
   ## Fields
 
     * `:from` - The `edited` event types include the details about the change when

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationPropertyTarget do
-  @moduledoc """
-  Parameters for a organization property condition
-
-  ## Fields
-
-    * `:organization_property`
-  """
+  @moduledoc "Parameters for a organization property condition"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationPropertyTarget.OrganizationProperty

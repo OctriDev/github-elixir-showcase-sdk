@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCommit.Tree do
   @moduledoc """
-  The tree object of the API.
-
   ## Fields
 
     * `:sha` - SHA for the commit

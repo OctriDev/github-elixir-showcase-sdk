@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsGetAutomationResponse.Triggers.DiscussionComment do
   @moduledoc """
-  The discussion comment object of the API.
-
   ## Fields
 
     * `:comment_types` - Top-level discussion comments and replies to match. Omit to match both.

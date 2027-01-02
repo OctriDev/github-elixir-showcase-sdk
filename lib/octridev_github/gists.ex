@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Gists do
   @moduledoc "View, modify your gists."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -65,6 +65,21 @@ defmodule OctridevGithub.Gists do
   @spec list!(Client.t(), list_options()) :: [BaseGist.t()]
   def list!(%Client{} = client, opts \\ []) do
     client |> list(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list/2` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), list_options()) :: PageStream.t(BaseGist.t())
+  def list_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -161,6 +176,21 @@ defmodule OctridevGithub.Gists do
     client |> list_public(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public/2` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_public_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_public_stream!(Client.t(), list_public_options()) :: PageStream.t(BaseGist.t())
+  def list_public_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_public(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_starred/2`."
   @type list_starred_options :: [
           since: DateTime.t() | String.t(),
@@ -207,6 +237,21 @@ defmodule OctridevGithub.Gists do
   @spec list_starred!(Client.t(), list_starred_options()) :: [BaseGist.t()]
   def list_starred!(%Client{} = client, opts \\ []) do
     client |> list_starred(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_starred/2` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_starred_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_starred_stream!(Client.t(), list_starred_options()) :: PageStream.t(BaseGist.t())
+  def list_starred_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_starred(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -372,6 +417,21 @@ defmodule OctridevGithub.Gists do
   @spec list_comments!(Client.t(), String.t(), list_comments_options()) :: [GistComment.t()]
   def list_comments!(%Client{} = client, gist_id, opts \\ []) do
     client |> list_comments(gist_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_comments/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_comments_stream!("gist-1")
+      |> Enum.take(100)
+  """
+  @spec list_comments_stream!(Client.t(), String.t(), list_comments_options()) :: PageStream.t(GistComment.t())
+  def list_comments_stream!(%Client{} = client, gist_id, opts \\ []) do
+    PageStream.new(&list_comments(client, gist_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -596,6 +656,21 @@ defmodule OctridevGithub.Gists do
     client |> list_commits(gist_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_commits/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_commits_stream!("gist-1")
+      |> Enum.take(100)
+  """
+  @spec list_commits_stream!(Client.t(), String.t(), list_commits_options()) :: PageStream.t(GistCommit.t())
+  def list_commits_stream!(%Client{} = client, gist_id, opts \\ []) do
+    PageStream.new(&list_commits(client, gist_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_forks/3`."
   @type list_forks_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -636,6 +711,21 @@ defmodule OctridevGithub.Gists do
   @spec list_forks!(Client.t(), String.t(), list_forks_options()) :: [GistSimple.t()]
   def list_forks!(%Client{} = client, gist_id, opts \\ []) do
     client |> list_forks(gist_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_forks/3` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_forks_stream!("gist-1")
+      |> Enum.take(100)
+  """
+  @spec list_forks_stream!(Client.t(), String.t(), list_forks_options()) :: PageStream.t(GistSimple.t())
+  def list_forks_stream!(%Client{} = client, gist_id, opts \\ []) do
+    PageStream.new(&list_forks(client, gist_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -849,5 +939,20 @@ defmodule OctridevGithub.Gists do
   @spec list_for_user!(Client.t(), String.t(), list_for_user_options()) :: [BaseGist.t()]
   def list_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_user/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Gists.list_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_for_user_stream!(Client.t(), String.t(), list_for_user_options()) :: PageStream.t(BaseGist.t())
+  def list_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 end

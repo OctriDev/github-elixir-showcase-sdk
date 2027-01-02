@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingUpdateBudgetOrgRequest do
   @moduledoc """
-  The billing update budget org request object of the API.
-
   ## Fields
 
     * `:budget_amount` - The budget amount in whole dollars. For license-based products, this

@@ -13,7 +13,7 @@ Add `:octridev_github` to the dependencies in `mix.exs`, then run `mix deps.get`
 ```elixir
 def deps do
   [
-    {:octridev_github, "~> 1.1"}
+    {:octridev_github, github: "OctriDev/github-elixir-showcase-sdk"}
   ]
 end
 ```
@@ -23,7 +23,7 @@ end
 The example calls `OctridevGithub.Repos.get` (GET `/repos/{owner}/{repo}`) with example values for its required arguments.
 
 ```elixir
-client = OctridevGithub.new()
+client = OctridevGithub.new(bearer_auth: System.fetch_env!("GITHUB_TOKEN"))
 
 {:ok, full_repository} = OctridevGithub.Repos.get(client, "octocat", "Hello-World")
 IO.inspect(full_repository)
@@ -122,19 +122,35 @@ end
 | `OctridevGithub.NetworkError` | The connection failed. |
 | `OctridevGithub.AuthError` | A function that gives the credential returned an error. |
 
+## Pagination
+
+A paginated function has a `_stream!` variant that returns every item. Pages are fetched as you read them, and it works with `Enum` and `Stream`.
+
+```elixir
+client
+|> OctridevGithub.AgentAutomations.list_automations_stream!()
+|> Stream.take(500)
+|> Enum.to_list()
+```
+
+Use `OctridevGithub.PageStream.pages/1` on it to read whole pages.
+
 ## Authentication
 
 Pass the credential your account uses. A token can also be a function without arguments, which is called before each request.
 
 | Option | Value |
 | --- | --- |
-| `:bearer` | The bearer token, or a function that returns the current one |
+| `:bearer_auth` | The bearer token, or a function that returns the current one |
+
+A client that is given no credential at all reads `GITHUB_TOKEN` from the environment when it is made.
 
 ## Configuration
 
 ```elixir
 client =
   OctridevGithub.new(
+    bearer_auth: System.fetch_env!("GITHUB_TOKEN"),
     timeout: 10_000,
     retry: [max_attempts: 5]
   )
@@ -145,7 +161,7 @@ OctridevGithub.Repos.get(client, "octocat", "Hello-World", request_options: [tim
 
 * Requests go to `https://api.github.com`. Change it with `:base_url`.
 * An attempt may take 30 seconds.
-* A failed request is tried up to 3 times, on connection errors and on the statuses 408, 425, 429, 500, 502, 503, 504. A `POST` or `PATCH` is repeated only on 429 and 503, when the API did not process it.
+* A failed request is tried up to 3 times, on connection errors and on the statuses 408, 425, 429, 500, 502, 503, 504. A `POST` or `PATCH` is repeated only on 429 and 503, when the API did not process it. A `Retry-After` header is waited for up to 60 seconds; when the API asks for more, the error comes at once.
 * `POST` and `PATCH` requests carry an `Idempotency-Key` header, the same one on every attempt.
 
 `OctridevGithub.Client` lists every option, with middleware and custom HTTP clients.
@@ -179,8 +195,32 @@ end)
 
 Every call emits `[:octridev_github, :request, :start]`, `:stop` and `:exception` events through [`:telemetry`](https://hexdocs.pm/telemetry). The metadata has the operation, method, path template, status and number of attempts, and the `error` of a call that failed.
 
+## Command-line client
+
+The package also holds `octridev-github-cli`, with a command for each operation. Install it with Mix, which puts it in `~/.mix/escripts`:
+
+```sh
+mix escript.install hex octridev_github
+export OCTRIDEV_GITHUB_AUTH='{"bearerAuth":"..."}'
+octridev-github-cli --help
+octridev-github-cli meta-root
+octridev-github-cli agent-automations-list-automations --all-pages | head
+```
+
+Flags have the types of the API. An object is JSON, a list is a flag given several times, `null` clears a field that may be null, and `-` reads a file or a JSON value from standard input. Results go to standard output as JSON, and the items of a stream or of every page as they arrive, one a line. Problems go to standard error.
+
+| Exit status | Meaning |
+| --- | --- |
+| 0 | The call succeeded. |
+| 1 | The API refused the call, or could not be reached. |
+| 2 | The command was not used right. Nothing was sent. |
+
+`OCTRIDEV_GITHUB_BASE_URL` sends the commands to another server. `octridev-github-cli --help` lists the variables a credential can come from. From a checkout, `mix escript.build` writes the tool to the current folder. Using the package as a library never starts it.
+
 ## Links
 
+* [Source](https://github.com/OctriDev/github-elixir-showcase-sdk)
+* [Issues](https://github.com/OctriDev/github-elixir-showcase-sdk/issues)
 * [API documentation](https://docs.github.com/rest/)
 * [Support](https://support.github.com/contact?tags=dotcom-rest-api)
 * [Terms of service](https://docs.github.com/articles/github-terms-of-service)

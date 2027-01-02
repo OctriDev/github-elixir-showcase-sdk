@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Tag do
-  @moduledoc """
-  Tag
-
-  ## Fields
-
-    * `:name`
-    * `:commit`
-    * `:zipball_url`
-    * `:tarball_url`
-    * `:node_id`
-  """
+  @moduledoc "Tag"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Tag.Commit

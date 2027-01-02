@@ -2,31 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDeploymentCreated.WorkflowRun.Repository.Owner do
-  @moduledoc """
-  The owner object of the API.
-
-  ## Fields
-
-    * `:avatar_url`
-    * `:events_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:gravatar_id`
-    * `:html_url`
-    * `:id`
-    * `:login`
-    * `:node_id`
-    * `:organizations_url`
-    * `:received_events_url`
-    * `:repos_url`
-    * `:site_admin`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:type`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

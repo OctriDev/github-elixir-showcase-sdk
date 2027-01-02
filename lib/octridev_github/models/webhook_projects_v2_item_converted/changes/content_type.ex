@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ItemConverted.Changes.ContentType do
-  @moduledoc """
-  The content type object of the API.
-
-  ## Fields
-
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

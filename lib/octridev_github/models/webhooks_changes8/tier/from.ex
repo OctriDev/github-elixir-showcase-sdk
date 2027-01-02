@@ -6,18 +6,6 @@ defmodule OctridevGithub.Models.WebhooksChanges8.Tier.From do
   The `tier_changed` and `pending_tier_change` will include the original tier
   before the change or pending change. For more information, see the pending
   tier change payload.
-
-  ## Fields
-
-    * `:created_at`
-    * `:description`
-    * `:is_custom_ammount`
-    * `:is_custom_amount`
-    * `:is_one_time`
-    * `:monthly_price_in_cents`
-    * `:monthly_price_in_dollars`
-    * `:name`
-    * `:node_id`
   """
 
   alias OctridevGithub.Internal.Codec

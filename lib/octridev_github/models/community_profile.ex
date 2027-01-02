@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommunityProfile do
-  @moduledoc """
-  Community Profile
-
-  ## Fields
-
-    * `:health_percentage`
-    * `:description`
-    * `:documentation`
-    * `:files`
-    * `:updated_at`
-    * `:content_reports_enabled`
-  """
+  @moduledoc "Community Profile"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CommunityProfile.Files

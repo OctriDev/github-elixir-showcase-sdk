@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesPreFlightWithRepoForAuthenticatedUserResponse do
-  @moduledoc """
-  The codespaces pre flight with repo for authenticated user response object of the API.
-
-  ## Fields
-
-    * `:billable_owner`
-    * `:defaults`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodespacesPreFlightWithRepoForAuthenticatedUserResponse.Defaults
   alias OctridevGithub.Models.SimpleUser

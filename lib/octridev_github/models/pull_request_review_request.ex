@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestReviewRequest do
-  @moduledoc """
-  Pull Request Review Request
-
-  ## Fields
-
-    * `:users`
-    * `:teams`
-  """
+  @moduledoc "Pull Request Review Request"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{SimpleUser, Team}

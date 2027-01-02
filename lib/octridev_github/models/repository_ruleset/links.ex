@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleset.Links do
-  @moduledoc """
-  The links object of the API.
-
-  ## Fields
-
-    * `:self`
-    * `:html`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleset.Links.{Html, Self}
 

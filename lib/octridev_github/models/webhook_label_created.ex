@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookLabelCreated do
-  @moduledoc """
-  label created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:label`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "label created event"
 
   alias OctridevGithub.Internal.Codec
 

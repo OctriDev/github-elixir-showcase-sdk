@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningVariantAnalysisSkippedRepoGroup do
   @moduledoc """
-  The code scanning variant analysis skipped repo group object of the API.
-
   ## Fields
 
     * `:repository_count` - The total number of repositories that were skipped for this reason.

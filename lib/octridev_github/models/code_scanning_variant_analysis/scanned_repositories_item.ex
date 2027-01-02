@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningVariantAnalysis.ScannedRepositoriesItem do
   @moduledoc """
-  The scanned repositories item object of the API.
-
   ## Fields
 
     * `:repository`

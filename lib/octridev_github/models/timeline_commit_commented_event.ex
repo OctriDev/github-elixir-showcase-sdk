@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TimelineCommitCommentedEvent do
-  @moduledoc """
-  Timeline Commit Commented Event
-
-  ## Fields
-
-    * `:event`
-    * `:node_id`
-    * `:commit_id`
-    * `:comments`
-  """
+  @moduledoc "Timeline Commit Commented Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CommitComment

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningAlertWithMetadata.MetadataItem do
   @moduledoc """
-  The metadata item object of the API.
-
   ## Fields
 
     * `:key` - The metadata key.

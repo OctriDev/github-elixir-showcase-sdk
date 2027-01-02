@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsGetRepoActionsPoliciesResponse do
   @moduledoc """
-  The actions get repo actions policies response object of the API.
-
   ## Fields
 
     * `:total_count` - The total number of Actions policies.

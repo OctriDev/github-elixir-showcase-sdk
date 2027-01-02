@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRequested.ReviewersItem do
   @moduledoc """
-  The reviewers item object of the API.
-
   ## Fields
 
     * `:reviewer` - User

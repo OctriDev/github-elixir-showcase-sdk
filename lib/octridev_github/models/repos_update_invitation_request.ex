@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateInvitationRequest do
   @moduledoc """
-  The repos update invitation request object of the API.
-
   ## Fields
 
     * `:permissions` - The permissions that the associated user will have on the repository.

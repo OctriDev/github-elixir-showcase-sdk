@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrganizationProgrammaticAccessGrantRequest.Permissions do
-  @moduledoc """
-  Permissions requested, categorized by type of permission.
-
-  ## Fields
-
-    * `:organization`
-    * `:repository`
-    * `:other`
-  """
+  @moduledoc "Permissions requested, categorized by type of permission."
 
   alias OctridevGithub.Internal.Codec
 

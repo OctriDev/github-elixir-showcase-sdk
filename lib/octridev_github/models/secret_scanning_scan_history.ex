@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SecretScanningScanHistory do
-  @moduledoc """
-  The secret scanning scan history object of the API.
-
-  ## Fields
-
-    * `:incremental_scans`
-    * `:pattern_update_scans`
-    * `:backfill_scans`
-    * `:custom_pattern_backfill_scans`
-    * `:generic_secrets_backfill_scans`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SecretScanningScan
   alias OctridevGithub.Models.SecretScanningScanHistory.CustomPatternBackfillScansItem

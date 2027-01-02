@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RenamedIssueEvent do
-  @moduledoc """
-  Renamed Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:rename`
-  """
+  @moduledoc "Renamed Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableIntegration, SimpleUser}

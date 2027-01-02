@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddSubIssueRequest do
   @moduledoc """
-  The issues add sub issue request object of the API.
-
   ## Fields
 
     * `:sub_issue_id` - The id of the sub-issue to add. The sub-issue must belong to the same

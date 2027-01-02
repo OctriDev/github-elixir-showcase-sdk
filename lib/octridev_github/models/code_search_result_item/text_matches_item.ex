@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeSearchResultItem.TextMatchesItem do
-  @moduledoc """
-  The text matches item object of the API.
-
-  ## Fields
-
-    * `:object_url`
-    * `:object_type`
-    * `:property`
-    * `:fragment`
-    * `:matches`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeSearchResultItem.TextMatchesItem.MatchesItem
 

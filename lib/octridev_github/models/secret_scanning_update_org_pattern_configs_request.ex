@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningUpdateOrgPatternConfigsRequest do
   @moduledoc """
-  The secret scanning update org pattern configs request object of the API.
-
   ## Fields
 
     * `:pattern_config_version`

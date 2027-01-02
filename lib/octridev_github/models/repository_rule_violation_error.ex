@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleViolationError do
-  @moduledoc """
-  Repository rule violation was detected
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:status`
-    * `:metadata`
-  """
+  @moduledoc "Repository rule violation was detected"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleViolationError.Metadata

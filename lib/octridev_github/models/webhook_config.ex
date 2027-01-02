@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookConfig do
-  @moduledoc """
-  Configuration object of the webhook
-
-  ## Fields
-
-    * `:url`
-    * `:content_type`
-    * `:secret`
-    * `:insecure_ssl`
-  """
+  @moduledoc "Configuration object of the webhook"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookConfigInsecureSsl

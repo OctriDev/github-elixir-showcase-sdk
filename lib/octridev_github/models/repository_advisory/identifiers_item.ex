@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisory.IdentifiersItem do
   @moduledoc """
-  The identifiers item object of the API.
-
   ## Fields
 
     * `:type` - The type of identifier.

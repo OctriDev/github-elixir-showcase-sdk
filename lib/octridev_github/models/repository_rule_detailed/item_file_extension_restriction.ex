@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemFileExtensionRestriction do
   @moduledoc """
-  The item file extension restriction object of the API.
-
   ## Fields
 
     * `:type`

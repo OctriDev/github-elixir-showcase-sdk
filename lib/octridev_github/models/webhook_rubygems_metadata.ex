@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRubygemsMetadata do
-  @moduledoc """
-  Ruby Gems metadata
-
-  ## Fields
-
-    * `:name`
-    * `:description`
-    * `:readme`
-    * `:homepage`
-    * `:version_info`
-    * `:platform`
-    * `:metadata`
-    * `:repo`
-    * `:dependencies`
-    * `:commit_oid`
-  """
+  @moduledoc "Ruby Gems metadata"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookRubygemsMetadata.VersionInfo

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DeleteBudget do
   @moduledoc """
-  The delete budget object of the API.
-
   ## Fields
 
     * `:message` - A message indicating the result of the deletion operation

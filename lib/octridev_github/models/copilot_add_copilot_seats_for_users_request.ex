@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotAddCopilotSeatsForUsersRequest do
   @moduledoc """
-  The copilot add copilot seats for users request object of the API.
-
   ## Fields
 
     * `:selected_usernames` - The usernames of the organization members to be granted access to GitHub

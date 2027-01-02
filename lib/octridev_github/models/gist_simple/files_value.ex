@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GistSimple.FilesValue do
   @moduledoc """
-  The files value object of the API.
-
   ## Fields
 
     * `:filename`

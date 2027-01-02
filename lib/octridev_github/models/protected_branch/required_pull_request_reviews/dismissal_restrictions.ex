@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProtectedBranch.RequiredPullRequestReviews.DismissalRestrictions do
-  @moduledoc """
-  The dismissal restrictions object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:users_url`
-    * `:teams_url`
-    * `:users`
-    * `:teams`
-    * `:apps`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Integration, SimpleUser, Team}
 

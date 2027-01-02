@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsAddOrUpdateRepoPermissionsInOrgRequest do
   @moduledoc """
-  The teams add or update repo permissions in org request object of the API.
-
   ## Fields
 
     * `:permission` - The permission to grant the team on this repository. We accept the

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequest do
   @moduledoc """
-  The orgs external properties for repos register organization app installation request object of the API.
-
   ## Fields
 
     * `:installation_id` - The unique identifier of the GitHub App installation to register for

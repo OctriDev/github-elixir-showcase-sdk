@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningBulkCreateRepoCustomPatternsResponse do
   @moduledoc """
-  The secret scanning bulk create repo custom patterns response object of the API.
-
   ## Fields
 
     * `:created_patterns` - The list of successfully created custom patterns.

@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Thread do
-  @moduledoc """
-  Thread
-
-  ## Fields
-
-    * `:id`
-    * `:repository`
-    * `:subject`
-    * `:reason`
-    * `:unread`
-    * `:updated_at`
-    * `:last_read_at`
-    * `:url`
-    * `:subscription_url`
-  """
+  @moduledoc "Thread"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.MinimalRepository

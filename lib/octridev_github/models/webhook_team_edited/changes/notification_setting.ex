@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookTeamEdited.Changes.NotificationSetting do
   @moduledoc """
-  The notification setting object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the team's notification setting if the action

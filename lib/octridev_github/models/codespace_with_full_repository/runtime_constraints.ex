@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespaceWithFullRepository.RuntimeConstraints do
   @moduledoc """
-  The runtime constraints object of the API.
-
   ## Fields
 
     * `:allowed_port_privacy_settings` - The privacy settings a user can select from when forwarding a port.

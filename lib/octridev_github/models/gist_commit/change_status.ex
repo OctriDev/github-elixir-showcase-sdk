@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GistCommit.ChangeStatus do
-  @moduledoc """
-  The change status object of the API.
-
-  ## Fields
-
-    * `:total`
-    * `:additions`
-    * `:deletions`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

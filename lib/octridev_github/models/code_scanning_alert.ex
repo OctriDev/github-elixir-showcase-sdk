@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAlert do
   @moduledoc """
-  The code scanning alert object of the API.
-
   ## Fields
 
     * `:number`

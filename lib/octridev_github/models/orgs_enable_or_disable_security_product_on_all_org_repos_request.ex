@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsEnableOrDisableSecurityProductOnAllOrgReposRequest do
   @moduledoc """
-  The orgs enable or disable security product on all org repos request object of the API.
-
   ## Fields
 
     * `:query_suite` - CodeQL query suite to be used. If you specify the `query_suite`

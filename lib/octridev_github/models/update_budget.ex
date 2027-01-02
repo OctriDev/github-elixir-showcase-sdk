@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UpdateBudget do
   @moduledoc """
-  The update budget object of the API.
-
   ## Fields
 
     * `:message` - A message indicating the result of the update operation

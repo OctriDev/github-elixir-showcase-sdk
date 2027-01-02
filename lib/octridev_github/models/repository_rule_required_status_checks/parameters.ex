@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleRequiredStatusChecks.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:do_not_enforce_on_create` - Allow repositories and branches to be created if a check would otherwise

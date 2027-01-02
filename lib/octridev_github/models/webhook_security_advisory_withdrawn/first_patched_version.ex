@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.FirstPatchedVersion do
-  @moduledoc """
-  The first patched version object of the API.
-
-  ## Fields
-
-    * `:identifier`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

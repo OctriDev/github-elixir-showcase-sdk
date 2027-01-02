@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersAddEmailForAuthenticatedUserRequestObject do
   @moduledoc """
-  The users add email for authenticated user request object object of the API.
-
   ## Fields
 
     * `:emails` - Adds one or more email addresses to your GitHub account. Must contain at

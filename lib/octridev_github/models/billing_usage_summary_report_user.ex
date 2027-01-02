@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingUsageSummaryReportUser do
   @moduledoc """
-  The billing usage summary report user object of the API.
-
   ## Fields
 
     * `:time_period`

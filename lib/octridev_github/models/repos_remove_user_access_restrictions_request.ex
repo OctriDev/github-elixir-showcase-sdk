@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposRemoveUserAccessRestrictionsRequest do
   @moduledoc """
-  The repos remove user access restrictions request object of the API.
-
   ## Fields
 
     * `:users` - The username for users

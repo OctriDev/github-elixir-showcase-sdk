@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2StatusUpdateEdited.Changes.Status do
-  @moduledoc """
-  The status object of the API.
-
-  ## Fields
-
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

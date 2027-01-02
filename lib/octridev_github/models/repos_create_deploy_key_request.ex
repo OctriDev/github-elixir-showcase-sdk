@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDeployKeyRequest do
   @moduledoc """
-  The repos create deploy key request object of the API.
-
   ## Fields
 
     * `:title` - A name for the key.

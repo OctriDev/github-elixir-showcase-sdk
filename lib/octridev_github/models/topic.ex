@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Topic do
-  @moduledoc """
-  A topic aggregates entities that are related to a subject.
-
-  ## Fields
-
-    * `:names`
-  """
+  @moduledoc "A topic aggregates entities that are related to a subject."
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsRuleRestrictActionEvents.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:allowed_events` - Select the events that can trigger Actions workflows.

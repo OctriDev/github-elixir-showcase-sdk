@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Pulls do
   @moduledoc "Interact with GitHub Pull Requests."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -139,6 +139,21 @@ defmodule OctridevGithub.Pulls do
   @spec list!(Client.t(), String.t(), String.t(), list_options()) :: [PullRequestSimple.t()]
   def list!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list/4` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), String.t(), String.t(), list_options()) :: PageStream.t(PullRequestSimple.t())
+  def list_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -309,6 +324,27 @@ defmodule OctridevGithub.Pulls do
         ]
   def list_review_comments_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_review_comments_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_review_comments_for_repo/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_review_comments_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_review_comments_for_repo_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_review_comments_for_repo_options()
+        ) :: PageStream.t(PullRequestReviewComment.t())
+  def list_review_comments_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_review_comments_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -738,6 +774,26 @@ defmodule OctridevGithub.Pulls do
   end
 
   @doc """
+  The items of `list_review_comments/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_review_comments_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_review_comments_stream!(Client.t(), String.t(), String.t(), integer(), list_review_comments_options()) ::
+          PageStream.t(PullRequestReviewComment.t())
+  def list_review_comments_stream!(%Client{} = client, owner, repo, pull_number, opts \\ []) do
+    PageStream.new(&list_review_comments(client, owner, repo, pull_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Creates a review comment on the diff of a specified pull request. To add a
   regular comment to a pull request timeline, see "[Create an issue
   comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)."
@@ -984,6 +1040,22 @@ defmodule OctridevGithub.Pulls do
     client |> list_commits(owner, repo, pull_number, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_commits/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_commits_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_commits_stream!(Client.t(), String.t(), String.t(), integer(), list_commits_options()) ::
+          PageStream.t(Commit.t())
+  def list_commits_stream!(%Client{} = client, owner, repo, pull_number, opts \\ []) do
+    PageStream.new(&list_commits(client, owner, repo, pull_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_files/5`."
   @type list_files_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -1048,6 +1120,22 @@ defmodule OctridevGithub.Pulls do
   @spec list_files!(Client.t(), String.t(), String.t(), integer(), list_files_options()) :: [DiffEntry.t()]
   def list_files!(%Client{} = client, owner, repo, pull_number, opts \\ []) do
     client |> list_files(owner, repo, pull_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_files/5` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_files_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_files_stream!(Client.t(), String.t(), String.t(), integer(), list_files_options()) ::
+          PageStream.t(DiffEntry.t())
+  def list_files_stream!(%Client{} = client, owner, repo, pull_number, opts \\ []) do
+    PageStream.new(&list_files(client, owner, repo, pull_number, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1590,6 +1678,22 @@ defmodule OctridevGithub.Pulls do
   end
 
   @doc """
+  The items of `list_reviews/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_reviews_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_reviews_stream!(Client.t(), String.t(), String.t(), integer(), list_reviews_options()) ::
+          PageStream.t(PullRequestReview.t())
+  def list_reviews_stream!(%Client{} = client, owner, repo, pull_number, opts \\ []) do
+    PageStream.new(&list_reviews(client, owner, repo, pull_number, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates a review on a specified pull request.
 
   This endpoint triggers
@@ -1965,6 +2069,32 @@ defmodule OctridevGithub.Pulls do
   end
 
   @doc """
+  The items of `list_comments_for_review/6` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.list_comments_for_review_stream!("octocat", "Hello-World", 1, 1)
+      |> Enum.take(100)
+  """
+  @spec list_comments_for_review_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          integer(),
+          list_comments_for_review_options()
+        ) :: PageStream.t(ReviewComment.t())
+  def list_comments_for_review_stream!(%Client{} = client, owner, repo, pull_number, review_id, opts \\ []) do
+    PageStream.new(&list_comments_for_review(client, owner, repo, pull_number, review_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Submits a dismissal for a specified review on a pull request in a repository.
   Provide the required `message`; `event` can only be `DISMISS` and is optional.
   For protected branches, you must be a repository administrator or be included
@@ -2238,6 +2368,23 @@ defmodule OctridevGithub.Pulls do
         ]
   def request_stacks_list!(%Client{} = client, owner, repo, opts \\ []) do
     client |> request_stacks_list(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `request_stacks_list/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Pulls.request_stacks_list_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec request_stacks_list_stream!(Client.t(), String.t(), String.t(), request_stacks_list_options()) ::
+          PageStream.t(PullRequestStackMinimal.t())
+  def request_stacks_list_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&request_stacks_list(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """

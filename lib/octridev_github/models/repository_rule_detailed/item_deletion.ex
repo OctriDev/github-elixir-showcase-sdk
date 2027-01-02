@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemDeletion do
   @moduledoc """
-  The item deletion object of the API.
-
   ## Fields
 
     * `:type`

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProjectsV2IterationSettings.Title do
-  @moduledoc """
-  The iteration title, in raw text and HTML formats.
-
-  ## Fields
-
-    * `:raw`
-    * `:html`
-  """
+  @moduledoc "The iteration title, in raw text and HTML formats."
 
   alias OctridevGithub.Internal.Codec
 

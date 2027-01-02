@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitUpdateRefRequest do
   @moduledoc """
-  The git update ref request object of the API.
-
   ## Fields
 
     * `:sha` - The SHA1 value to set this reference to

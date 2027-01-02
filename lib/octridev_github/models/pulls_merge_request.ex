@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsMergeRequest do
   @moduledoc """
-  The pulls merge request object of the API.
-
   ## Fields
 
     * `:commit_title` - Title for the automatic commit message.

@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.DeleteEvent do
-  @moduledoc """
-  DeleteEvent
-
-  ## Fields
-
-    * `:ref`
-    * `:ref_type`
-    * `:full_ref`
-    * `:pusher_type`
-  """
+  @moduledoc "DeleteEvent"
 
   alias OctridevGithub.Internal.Codec
 

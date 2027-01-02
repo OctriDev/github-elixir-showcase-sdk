@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentTraffic do
-  @moduledoc """
-  Content Traffic
-
-  ## Fields
-
-    * `:path`
-    * `:title`
-    * `:count`
-    * `:uniques`
-  """
+  @moduledoc "Content Traffic"
 
   alias OctridevGithub.Internal.Codec
 

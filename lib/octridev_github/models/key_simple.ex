@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.KeySimple do
-  @moduledoc """
-  Key Simple
-
-  ## Fields
-
-    * `:id`
-    * `:key`
-    * `:created_at`
-    * `:last_used`
-  """
+  @moduledoc "Key Simple"
 
   alias OctridevGithub.Internal.Codec
 

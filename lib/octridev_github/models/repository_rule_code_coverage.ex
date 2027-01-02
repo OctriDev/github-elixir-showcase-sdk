@@ -7,11 +7,6 @@ defmodule OctridevGithub.Models.RepositoryRuleCodeCoverage do
   uploaded coverage data but does not wait for coverage uploads. To ensure
   coverage is evaluated before merging, make each status check associated with a
   coverage upload a required status check.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsListAttestationsBulkResponse.AttestationsSubjectDigestsValueItem do
   @moduledoc """
-  The attestations subject digests value item object of the API.
-
   ## Fields
 
     * `:bundle` - The bundle of the attestation.

@@ -2,25 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage do
-  @moduledoc """
-  The registry package object of the API.
-
-  ## Fields
-
-    * `:created_at`
-    * `:description`
-    * `:ecosystem`
-    * `:html_url`
-    * `:id`
-    * `:name`
-    * `:namespace`
-    * `:owner`
-    * `:package_type`
-    * `:package_version`
-    * `:registry`
-    * `:updated_at`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage.{Owner, PackageVersion}
 

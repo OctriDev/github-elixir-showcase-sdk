@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BlockingAddedIssueEvent do
-  @moduledoc """
-  Blocking Added Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:blocking`
-  """
+  @moduledoc "Blocking Added Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableIntegration, NullableIssueReference, SimpleUser}

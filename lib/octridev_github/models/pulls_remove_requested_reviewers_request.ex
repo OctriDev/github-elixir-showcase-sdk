@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsRemoveRequestedReviewersRequest do
   @moduledoc """
-  The pulls remove requested reviewers request object of the API.
-
   ## Fields
 
     * `:reviewers` - An array of user `login`s that will be removed.

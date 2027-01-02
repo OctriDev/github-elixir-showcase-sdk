@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RenamedIssueEvent.Rename do
-  @moduledoc """
-  The rename object of the API.
-
-  ## Fields
-
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

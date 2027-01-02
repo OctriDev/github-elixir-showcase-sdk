@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookInstallationRepositoriesAdded.RepositoriesAddedItem do
   @moduledoc """
-  The repositories added item object of the API.
-
   ## Fields
 
     * `:full_name`

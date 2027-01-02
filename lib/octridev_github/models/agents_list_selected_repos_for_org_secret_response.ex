@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.AgentsListSelectedReposForOrgSecretResponse do
-  @moduledoc """
-  The agents list selected repos for org secret response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:repositories`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.MinimalRepository
 

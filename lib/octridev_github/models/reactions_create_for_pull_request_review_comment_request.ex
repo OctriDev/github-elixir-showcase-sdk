@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReactionsCreateForPullRequestReviewCommentRequest do
   @moduledoc """
-  The reactions create for pull request review comment request object of the API.
-
   ## Fields
 
     * `:content` - The [reaction

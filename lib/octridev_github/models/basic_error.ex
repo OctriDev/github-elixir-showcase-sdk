@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BasicError do
-  @moduledoc """
-  Basic Error
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:url`
-    * `:status`
-  """
+  @moduledoc "Basic Error"
 
   alias OctridevGithub.Internal.Codec
 

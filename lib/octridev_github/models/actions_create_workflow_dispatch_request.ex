@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsCreateWorkflowDispatchRequest do
   @moduledoc """
-  The actions create workflow dispatch request object of the API.
-
   ## Fields
 
     * `:ref` - The git reference for the workflow. The reference can be a branch or tag

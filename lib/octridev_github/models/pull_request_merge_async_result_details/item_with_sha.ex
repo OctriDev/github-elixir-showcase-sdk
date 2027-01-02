@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestMergeAsyncResultDetails.ItemWithSha do
-  @moduledoc """
-  When the pull request has been merged
-
-  ## Fields
-
-    * `:message`
-    * `:sha`
-  """
+  @moduledoc "When the pull request has been merged"
 
   alias OctridevGithub.Internal.Codec
 

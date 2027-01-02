@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PrivateRegistriesUpdateOrgPrivateRegistryRequest do
   @moduledoc """
-  The private registries update org private registry request object of the API.
-
   ## Fields
 
     * `:registry_type` - The registry type.

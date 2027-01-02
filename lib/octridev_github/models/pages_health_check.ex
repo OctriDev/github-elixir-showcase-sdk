@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PagesHealthCheck do
-  @moduledoc """
-  Pages Health Check Status
-
-  ## Fields
-
-    * `:domain`
-    * `:alt_domain`
-  """
+  @moduledoc "Pages Health Check Status"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PagesHealthCheck.{AltDomain, Domain}

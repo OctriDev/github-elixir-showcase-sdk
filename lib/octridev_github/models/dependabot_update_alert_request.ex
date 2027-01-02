@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependabotUpdateAlertRequest do
   @moduledoc """
-  The dependabot update alert request object of the API.
-
   ## Fields
 
     * `:state` - The state of the Dependabot alert. A `dismissed_reason` must be provided

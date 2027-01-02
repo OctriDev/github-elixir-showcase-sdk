@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsRunnerJitconfig do
   @moduledoc """
-  The actions runner jitconfig object of the API.
-
   ## Fields
 
     * `:runner`

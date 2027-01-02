@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemMergeQueue do
   @moduledoc """
-  The item merge queue object of the API.
-
   ## Fields
 
     * `:type`

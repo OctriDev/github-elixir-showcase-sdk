@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateReleaseRequest do
   @moduledoc """
-  The repos update release request object of the API.
-
   ## Fields
 
     * `:tag_name` - The name of the tag.

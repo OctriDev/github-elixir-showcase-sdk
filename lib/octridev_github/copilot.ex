@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Copilot do
   @moduledoc "Endpoints to manage Copilot using the REST API."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -33,6 +33,7 @@ defmodule OctridevGithub.Copilot do
     CopilotSetEnterpriseCodingAgentPolicyRequest,
     CopilotUsageMetrics1DayReport,
     CopilotUsageMetrics28DayReport,
+    MinimalRepository,
     ValidationError,
     ValidationErrorSimple
   }
@@ -708,6 +709,23 @@ defmodule OctridevGithub.Copilot do
   end
 
   @doc """
+  The items of `list_copilot_seats/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Copilot.list_copilot_seats_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_copilot_seats_stream!(Client.t(), String.t(), list_copilot_seats_options()) ::
+          PageStream.t(CopilotSeatDetails.t())
+  def list_copilot_seats_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_copilot_seats(client, org, &1), opts, items: [:seats], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates Copilot seats for users in the specified organization teams. Supply
   `selected_teams` with at least one team name; the organization must have a
   Copilot Business or Copilot Enterprise subscription and a configured public
@@ -1186,6 +1204,32 @@ defmodule OctridevGithub.Copilot do
         ) :: CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse.t()
   def list_copilot_coding_agent_selected_repositories_for_organization!(%Client{} = client, org, opts \\ []) do
     client |> list_copilot_coding_agent_selected_repositories_for_organization(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of
+  `list_copilot_coding_agent_selected_repositories_for_organization/3` across
+  every page, fetched as they are read. Takes the same arguments, and raises an
+  error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Copilot.list_copilot_coding_agent_selected_repositories_for_organization_stream!(
+        "org"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_copilot_coding_agent_selected_repositories_for_organization_stream!(
+          Client.t(),
+          String.t(),
+          list_copilot_coding_agent_selected_repositories_for_organization_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_copilot_coding_agent_selected_repositories_for_organization_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_copilot_coding_agent_selected_repositories_for_organization(client, org, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

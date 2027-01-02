@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ViewTraffic do
-  @moduledoc """
-  View Traffic
-
-  ## Fields
-
-    * `:count`
-    * `:uniques`
-    * `:views`
-  """
+  @moduledoc "View Traffic"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Traffic

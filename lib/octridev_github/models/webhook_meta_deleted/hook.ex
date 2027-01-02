@@ -5,17 +5,6 @@ defmodule OctridevGithub.Models.WebhookMetaDeleted.Hook do
   @moduledoc """
   The deleted webhook. This will contain different keys based on the type of
   webhook it is: repository, organization, business, app, or GitHub Marketplace.
-
-  ## Fields
-
-    * `:active`
-    * `:config`
-    * `:created_at`
-    * `:events`
-    * `:id`
-    * `:name`
-    * `:type`
-    * `:updated_at`
   """
 
   alias OctridevGithub.Internal.Codec

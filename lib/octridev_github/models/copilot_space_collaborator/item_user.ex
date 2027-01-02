@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpaceCollaborator.ItemUser do
   @moduledoc """
-  The item user object of the API.
-
   ## Fields
 
     * `:name`

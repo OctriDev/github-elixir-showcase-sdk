@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestConvertedToDraft do
-  @moduledoc """
-  pull_request converted_to_draft event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:number`
-    * `:organization`
-    * `:pull_request`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "pull_request converted_to_draft event"
 
   alias OctridevGithub.Internal.Codec
 

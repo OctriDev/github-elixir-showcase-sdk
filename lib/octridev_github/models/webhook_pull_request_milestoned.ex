@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestMilestoned do
-  @moduledoc """
-  pull_request milestoned event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:milestone`
-    * `:number`
-    * `:organization`
-    * `:pull_request`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "pull_request milestoned event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ScimError do
-  @moduledoc """
-  Scim Error
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:detail`
-    * `:status`
-    * `:scim_type`
-    * `:schemas`
-  """
+  @moduledoc "Scim Error"
 
   alias OctridevGithub.Internal.Codec
 

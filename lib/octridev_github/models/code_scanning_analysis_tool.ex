@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeScanningAnalysisTool do
-  @moduledoc """
-  The code scanning analysis tool object of the API.
-
-  ## Fields
-
-    * `:name`
-    * `:version`
-    * `:guid`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

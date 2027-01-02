@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PushEvent do
-  @moduledoc """
-  PushEvent
-
-  ## Fields
-
-    * `:repository_id`
-    * `:push_id`
-    * `:ref`
-    * `:head`
-    * `:before`
-  """
+  @moduledoc "PushEvent"
 
   alias OctridevGithub.Internal.Codec
 

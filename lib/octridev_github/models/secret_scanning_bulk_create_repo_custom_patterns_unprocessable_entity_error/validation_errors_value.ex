@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError.ValidationErrorsValue do
   @moduledoc """
-  The validation errors value object of the API.
-
   ## Fields
 
     * `:errors` - List of validation errors for this pattern.

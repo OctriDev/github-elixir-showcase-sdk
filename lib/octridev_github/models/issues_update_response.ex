@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesUpdateResponse do
   @moduledoc """
-  The issues update response object of the API.
-
   ## Fields
 
     * `:id`

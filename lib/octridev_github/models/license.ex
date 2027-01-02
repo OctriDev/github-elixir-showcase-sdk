@@ -2,25 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.License do
-  @moduledoc """
-  License
-
-  ## Fields
-
-    * `:key`
-    * `:name`
-    * `:spdx_id`
-    * `:url`
-    * `:node_id`
-    * `:html_url`
-    * `:description`
-    * `:implementation`
-    * `:permissions`
-    * `:conditions`
-    * `:limitations`
-    * `:body`
-    * `:featured`
-  """
+  @moduledoc "License"
 
   alias OctridevGithub.Internal.Codec
 

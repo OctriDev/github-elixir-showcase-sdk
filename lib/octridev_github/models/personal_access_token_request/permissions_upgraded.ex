@@ -5,12 +5,6 @@ defmodule OctridevGithub.Models.PersonalAccessTokenRequest.PermissionsUpgraded d
   @moduledoc """
   Requested permissions that elevate access for a previously approved request
   for access, categorized by type of permission.
-
-  ## Fields
-
-    * `:organization`
-    * `:repository`
-    * `:other`
   """
 
   alias OctridevGithub.Internal.Codec

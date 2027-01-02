@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue.ItemObject do
-  @moduledoc """
-  The item object object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:branch`
-    * `:commit`
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsSetLfsPreferenceRequest do
   @moduledoc """
-  The migrations set lfs preference request object of the API.
-
   ## Fields
 
     * `:use_lfs` - Whether to store large files during the import. `opt_in` means large

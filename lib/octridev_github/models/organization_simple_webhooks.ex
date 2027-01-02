@@ -6,21 +6,6 @@ defmodule OctridevGithub.Models.OrganizationSimpleWebhooks do
   A GitHub organization. Webhook payloads contain the `organization` property
   when the webhook is configured for an organization, or when the event occurs
   from activity in a repository owned by an organization.
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:repos_url`
-    * `:events_url`
-    * `:hooks_url`
-    * `:issues_url`
-    * `:members_url`
-    * `:public_members_url`
-    * `:avatar_url`
-    * `:description`
   """
 
   alias OctridevGithub.Internal.Codec

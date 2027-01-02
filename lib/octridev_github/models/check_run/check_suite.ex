@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CheckRun.CheckSuite do
-  @moduledoc """
-  The check suite object of the API.
-
-  ## Fields
-
-    * `:id`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

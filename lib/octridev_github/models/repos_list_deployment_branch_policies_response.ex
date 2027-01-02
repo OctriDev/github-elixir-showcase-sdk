@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposListDeploymentBranchPoliciesResponse do
   @moduledoc """
-  The repos list deployment branch policies response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of deployment branch policies for the environment.

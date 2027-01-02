@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsArtifactAndLogRetention do
   @moduledoc """
-  The actions artifact and log retention object of the API.
-
   ## Fields
 
     * `:days` - The number of days to retain checks, workflow runs, commit statuses,

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsSetClusterDeploymentRecordsRequest.DeploymentsItem do
   @moduledoc """
-  The deployments item object of the API.
-
   ## Fields
 
     * `:name` - The name of the artifact.

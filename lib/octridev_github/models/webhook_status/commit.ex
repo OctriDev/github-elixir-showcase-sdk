@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookStatus.Commit do
   @moduledoc """
-  The commit object of the API.
-
   ## Fields
 
     * `:author` - User

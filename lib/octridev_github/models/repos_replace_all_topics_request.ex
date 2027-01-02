@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposReplaceAllTopicsRequest do
   @moduledoc """
-  The repos replace all topics request object of the API.
-
   ## Fields
 
     * `:names` - An array of topics to add to the repository. Pass one or more topics to

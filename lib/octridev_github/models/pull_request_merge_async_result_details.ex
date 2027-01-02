@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestMergeAsyncResultDetails do
   @moduledoc """
-  The pull request merge async result details object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

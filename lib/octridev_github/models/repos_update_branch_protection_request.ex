@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateBranchProtectionRequest do
   @moduledoc """
-  The repos update branch protection request object of the API.
-
   ## Fields
 
     * `:required_status_checks` - Require status checks to pass before merging. Set to `null` to disable.

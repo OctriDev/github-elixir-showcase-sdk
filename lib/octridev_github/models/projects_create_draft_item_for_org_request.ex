@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsCreateDraftItemForOrgRequest do
   @moduledoc """
-  The projects create draft item for org request object of the API.
-
   ## Fields
 
     * `:title` - The title of the draft issue item to create in the project.

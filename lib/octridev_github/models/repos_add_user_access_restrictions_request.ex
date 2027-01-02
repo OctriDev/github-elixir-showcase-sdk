@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposAddUserAccessRestrictionsRequest do
   @moduledoc """
-  The repos add user access restrictions request object of the API.
-
   ## Fields
 
     * `:users` - The username for users

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SelfHostedRunnersSettings do
   @moduledoc """
-  The self hosted runners settings object of the API.
-
   ## Fields
 
     * `:enabled_repositories` - The policy that controls whether self-hosted runners can be used by

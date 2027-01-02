@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchRestrictionPolicy do
-  @moduledoc """
-  Branch Restriction Policy
-
-  ## Fields
-
-    * `:url`
-    * `:users_url`
-    * `:teams_url`
-    * `:apps_url`
-    * `:users`
-    * `:teams`
-    * `:apps`
-  """
+  @moduledoc "Branch Restriction Policy"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.BranchRestrictionPolicy.{AppsItem, UsersItem}

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetSelectedReposForOrgVariableRequest do
   @moduledoc """
-  The actions set selected repos for org variable request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - The IDs of the repositories that can access the organization variable.

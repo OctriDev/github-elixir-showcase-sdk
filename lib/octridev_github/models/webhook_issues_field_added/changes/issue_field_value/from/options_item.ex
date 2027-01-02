@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesFieldAdded.Changes.IssueFieldValue.From.OptionsItem do
-  @moduledoc """
-  The options item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:color`
-    * `:description`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestMinimal do
-  @moduledoc """
-  Pull Request Minimal
-
-  ## Fields
-
-    * `:id`
-    * `:number`
-    * `:url`
-    * `:head`
-    * `:base`
-  """
+  @moduledoc "Pull Request Minimal"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposSetStatusCheckContextsRequestObject do
   @moduledoc """
-  The repos set status check contexts request object object of the API.
-
   ## Fields
 
     * `:contexts` - The name of the status checks

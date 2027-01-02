@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Commit do
-  @moduledoc """
-  Commit
-
-  ## Fields
-
-    * `:url`
-    * `:sha`
-    * `:node_id`
-    * `:html_url`
-    * `:comments_url`
-    * `:commit`
-    * `:author`
-    * `:committer`
-    * `:parents`
-    * `:stats`
-    * `:files`
-  """
+  @moduledoc "Commit"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models

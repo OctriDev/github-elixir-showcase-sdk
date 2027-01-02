@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest do
   @moduledoc """
-  The actions set repo access to self hosted runner group in org request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - List of repository IDs that can access the runner group.

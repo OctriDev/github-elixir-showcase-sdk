@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.DependencyGraphSpdxSbom do
-  @moduledoc """
-  A schema for the SPDX JSON format returned by the Dependency Graph.
-
-  ## Fields
-
-    * `:sbom`
-  """
+  @moduledoc "A schema for the SPDX JSON format returned by the Dependency Graph."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.DependencyGraphSpdxSbom.Sbom

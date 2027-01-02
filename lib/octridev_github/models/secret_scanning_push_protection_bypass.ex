@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningPushProtectionBypass do
   @moduledoc """
-  The secret scanning push protection bypass object of the API.
-
   ## Fields
 
     * `:reason`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewRequested.ItemWithRequestedTeam.PullRequest.Base do
   @moduledoc """
-  The base object of the API.
-
   ## Fields
 
     * `:label`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GistsUpdateCommentRequest do
   @moduledoc """
-  The gists update comment request object of the API.
-
   ## Fields
 
     * `:body` - The comment text.

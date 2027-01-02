@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.HookDelivery.Response do
   @moduledoc """
-  The response object of the API.
-
   ## Fields
 
     * `:headers` - The response headers received when the delivery was made.

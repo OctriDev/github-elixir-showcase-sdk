@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableIssue.PullRequest do
-  @moduledoc """
-  The pull request object of the API.
-
-  ## Fields
-
-    * `:merged_at`
-    * `:diff_url`
-    * `:html_url`
-    * `:patch_url`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

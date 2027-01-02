@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestEnqueued.PullRequest.Links.ReviewComments do
-  @moduledoc """
-  Link
-
-  ## Fields
-
-    * `:href`
-  """
+  @moduledoc "Link"
 
   alias OctridevGithub.Internal.Codec
 

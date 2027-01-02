@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookInstallationRepositoriesAdded.RepositoriesRemovedItem do
   @moduledoc """
-  The repositories removed item object of the API.
-
   ## Fields
 
     * `:full_name`

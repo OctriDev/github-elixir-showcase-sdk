@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectColumnCreated do
-  @moduledoc """
-  project_column created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:project_column`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "project_column created event"
 
   alias OctridevGithub.Internal.Codec
 

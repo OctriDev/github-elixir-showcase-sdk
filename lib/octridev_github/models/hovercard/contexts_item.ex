@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Hovercard.ContextsItem do
-  @moduledoc """
-  The contexts item object of the API.
-
-  ## Fields
-
-    * `:message`
-    * `:octicon`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

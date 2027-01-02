@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WorkflowRunUsage.Billable.UBUNTU do
-  @moduledoc """
-  The ubuntu object of the API.
-
-  ## Fields
-
-    * `:total_ms`
-    * `:jobs`
-    * `:job_runs`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WorkflowRunUsage.Billable.UBUNTU.JobRunsItem
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentTasksCreateTaskInRepoResponse do
   @moduledoc """
-  The agent tasks create task in repo response object of the API.
-
   ## Fields
 
     * `:id` - Unique task identifier

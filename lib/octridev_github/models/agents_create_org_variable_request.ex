@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentsCreateOrgVariableRequest do
   @moduledoc """
-  The agents create org variable request object of the API.
-
   ## Fields
 
     * `:name` - The name of the variable.

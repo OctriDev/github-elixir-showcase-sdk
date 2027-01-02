@@ -6,3 +6,4 @@
 erl_crash.dump
 *.ez
 octridev_github-*.tar
+/octridev-github-cli

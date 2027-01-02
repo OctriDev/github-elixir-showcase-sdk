@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RuleSuiteRequiredStatusChecks.ChecksItem do
   @moduledoc """
-  The checks item object of the API.
-
   ## Fields
 
     * `:id` - The unique identifier of the status check.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRequested do
   @moduledoc """
-  The webhook deployment review requested object of the API.
-
   ## Fields
 
     * `:action`

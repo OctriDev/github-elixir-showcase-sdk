@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SecurityAndAnalysis.CodeSecurity do
-  @moduledoc """
-  The code security object of the API.
-
-  ## Fields
-
-    * `:status`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

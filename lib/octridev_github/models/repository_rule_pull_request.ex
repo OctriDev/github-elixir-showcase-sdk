@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRulePullRequest do
   @moduledoc """
   Require all commits be made to a non-target branch and submitted via a pull
   request before they can be merged.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPublic do
-  @moduledoc """
-  public event
-
-  ## Fields
-
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "public event"
 
   alias OctridevGithub.Internal.Codec
 

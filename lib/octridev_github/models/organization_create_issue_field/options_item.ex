@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationCreateIssueField.OptionsItem do
   @moduledoc """
-  The options item object of the API.
-
   ## Fields
 
     * `:name` - Name of the option.

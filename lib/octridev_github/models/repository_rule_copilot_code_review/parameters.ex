@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleCopilotCodeReview.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:review_draft_pull_requests` - Copilot automatically reviews draft pull requests before they are marked

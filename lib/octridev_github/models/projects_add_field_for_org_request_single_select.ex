@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddFieldForOrgRequestSingleSelect do
   @moduledoc """
-  The projects add field for org request single select object of the API.
-
   ## Fields
 
     * `:name` - The name of the field.

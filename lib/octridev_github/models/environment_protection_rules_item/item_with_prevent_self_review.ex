@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EnvironmentProtectionRulesItem.ItemWithPreventSelfReview do
   @moduledoc """
-  The item with prevent self review object of the API.
-
   ## Fields
 
     * `:id`

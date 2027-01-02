@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsAddOrUpdateRepoPermissionsLegacyRequest do
   @moduledoc """
-  The teams add or update repo permissions legacy request object of the API.
-
   ## Fields
 
     * `:permission` - The permission to grant the team on this repository. If no permission is

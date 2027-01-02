@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRulesetConditionsRepositoryPropertyTarget.RepositoryProperty do
   @moduledoc """
-  The repository property object of the API.
-
   ## Fields
 
     * `:include` - The repository properties and values to include. All of these properties

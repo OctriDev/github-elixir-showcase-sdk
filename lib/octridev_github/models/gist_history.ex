@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GistHistory do
-  @moduledoc """
-  Gist History
-
-  ## Fields
-
-    * `:user`
-    * `:version`
-    * `:committed_at`
-    * `:change_status`
-    * `:url`
-  """
+  @moduledoc "Gist History"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GistHistory.ChangeStatus

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleCodeScanning.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:code_scanning_tools` - Tools that must provide code scanning results for this rule to pass.

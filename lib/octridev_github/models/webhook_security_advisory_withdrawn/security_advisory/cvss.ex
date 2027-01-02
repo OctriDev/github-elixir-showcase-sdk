@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisory.Cvss do
-  @moduledoc """
-  The cvss object of the API.
-
-  ## Fields
-
-    * `:score`
-    * `:vector_string`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

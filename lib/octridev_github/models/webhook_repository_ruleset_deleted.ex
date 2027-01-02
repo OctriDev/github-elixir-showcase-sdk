@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryRulesetDeleted do
-  @moduledoc """
-  repository ruleset deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:repository_ruleset`
-    * `:sender`
-  """
+  @moduledoc "repository ruleset deleted event"
 
   alias OctridevGithub.Internal.Codec
 

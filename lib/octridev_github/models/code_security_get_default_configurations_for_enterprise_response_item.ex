@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecurityGetDefaultConfigurationsForEnterpriseResponseItem do
   @moduledoc """
-  The code security get default configurations for enterprise response item object of the API.
-
   ## Fields
 
     * `:default_for_new_repos` - The visibility of newly created repositories for which the code security

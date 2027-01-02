@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssuesSetLabelsRequestWithObjectListLabels.LabelsItem do
-  @moduledoc """
-  The labels item object of the API.
-
-  ## Fields
-
-    * `:name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

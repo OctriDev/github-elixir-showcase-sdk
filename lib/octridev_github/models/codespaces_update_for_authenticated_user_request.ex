@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesUpdateForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces update for authenticated user request object of the API.
-
   ## Fields
 
     * `:machine` - A valid machine to transition this codespace to.

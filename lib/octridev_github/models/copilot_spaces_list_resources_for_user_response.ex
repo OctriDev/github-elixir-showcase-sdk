@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesListResourcesForUserResponse do
   @moduledoc """
-  The copilot spaces list resources for user response object of the API.
-
   ## Fields
 
     * `:resources` - The list of resources attached to this Copilot Space.

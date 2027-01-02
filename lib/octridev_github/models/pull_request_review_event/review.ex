@@ -2,24 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestReviewEvent.Review do
-  @moduledoc """
-  The review object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:user`
-    * `:body`
-    * `:commit_id`
-    * `:submitted_at`
-    * `:state`
-    * `:html_url`
-    * `:pull_request_url`
-    * `:links`
-    * `:updated_at`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NullableSimpleUser
   alias OctridevGithub.Models.PullRequestReviewEvent.Review.Links

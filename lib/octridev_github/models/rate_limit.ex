@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RateLimit do
-  @moduledoc """
-  Rate Limit
-
-  ## Fields
-
-    * `:limit`
-    * `:remaining`
-    * `:reset`
-    * `:used`
-  """
+  @moduledoc "Rate Limit"
 
   alias OctridevGithub.Internal.Codec
 

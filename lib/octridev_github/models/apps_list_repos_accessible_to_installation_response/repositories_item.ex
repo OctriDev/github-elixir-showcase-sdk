@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsListReposAccessibleToInstallationResponse.RepositoriesItem do
   @moduledoc """
-  The repositories item object of the API.
-
   ## Fields
 
     * `:id` - Unique identifier of the repository

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Hovercard do
-  @moduledoc """
-  Hovercard
-
-  ## Fields
-
-    * `:contexts`
-  """
+  @moduledoc "Hovercard"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Hovercard.ContextsItem

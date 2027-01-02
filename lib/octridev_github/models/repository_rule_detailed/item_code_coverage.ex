@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCodeCoverage do
   @moduledoc """
-  The item code coverage object of the API.
-
   ## Fields
 
     * `:type`

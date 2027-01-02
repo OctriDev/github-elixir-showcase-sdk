@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleMaxFilePathLength do
   @moduledoc """
   Prevent commits that include file paths that exceed the specified character
   limit from being pushed to the commit graph.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

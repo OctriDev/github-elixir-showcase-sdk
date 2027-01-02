@@ -5,22 +5,6 @@ defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisor
   @moduledoc """
   The details of the security advisory, including summary, description, and
   severity.
-
-  ## Fields
-
-    * `:cvss`
-    * `:cvss_severities`
-    * `:cwes`
-    * `:description`
-    * `:ghsa_id`
-    * `:identifiers`
-    * `:published_at`
-    * `:references`
-    * `:severity`
-    * `:summary`
-    * `:updated_at`
-    * `:vulnerabilities`
-    * `:withdrawn_at`
   """
 
   alias OctridevGithub.Internal.Codec

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookStatus.BranchesItem do
-  @moduledoc """
-  The branches item object of the API.
-
-  ## Fields
-
-    * `:commit`
-    * `:name`
-    * `:protected`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookStatus.BranchesItem.Commit
 

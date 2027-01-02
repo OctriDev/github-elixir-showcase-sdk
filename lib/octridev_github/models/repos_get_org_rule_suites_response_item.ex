@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposGetOrgRuleSuitesResponseItem do
   @moduledoc """
-  The repos get org rule suites response item object of the API.
-
   ## Fields
 
     * `:id` - The unique identifier of the rule insight.

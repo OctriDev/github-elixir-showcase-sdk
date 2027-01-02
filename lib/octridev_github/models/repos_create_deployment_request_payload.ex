@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDeploymentRequestPayload do
   @moduledoc """
-  The repos create deployment request payload object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

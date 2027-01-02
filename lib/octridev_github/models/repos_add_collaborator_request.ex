@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposAddCollaboratorRequest do
   @moduledoc """
-  The repos add collaborator request object of the API.
-
   ## Fields
 
     * `:permission` - The permission to grant the collaborator. **Only valid on

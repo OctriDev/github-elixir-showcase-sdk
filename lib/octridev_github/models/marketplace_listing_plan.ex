@@ -2,25 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MarketplaceListingPlan do
-  @moduledoc """
-  Marketplace Listing Plan
-
-  ## Fields
-
-    * `:url`
-    * `:accounts_url`
-    * `:id`
-    * `:number`
-    * `:name`
-    * `:description`
-    * `:monthly_price_in_cents`
-    * `:yearly_price_in_cents`
-    * `:price_model`
-    * `:has_free_trial`
-    * `:unit_name`
-    * `:state`
-    * `:bullets`
-  """
+  @moduledoc "Marketplace Listing Plan"
 
   alias OctridevGithub.Internal.Codec
 

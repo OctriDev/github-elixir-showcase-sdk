@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMemberEdited.Changes do
-  @moduledoc """
-  The changes to the collaborator permissions
-
-  ## Fields
-
-    * `:old_permission`
-    * `:permission`
-  """
+  @moduledoc "The changes to the collaborator permissions"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookMemberEdited.Changes.{OldPermission, Permission}

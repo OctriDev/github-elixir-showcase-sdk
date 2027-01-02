@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesRemoveAssigneesRequest do
   @moduledoc """
-  The issues remove assignees request object of the API.
-
   ## Fields
 
     * `:assignees` - Usernames of assignees to remove from an issue. _NOTE: Only users with

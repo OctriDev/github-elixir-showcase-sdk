@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullsUpdateBranchResponse do
-  @moduledoc """
-  The pulls update branch response object of the API.
-
-  ## Fields
-
-    * `:message`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

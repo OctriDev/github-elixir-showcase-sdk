@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookGithubAppAuthorizationRevoked do
-  @moduledoc """
-  github_app_authorization revoked event
-
-  ## Fields
-
-    * `:action`
-    * `:sender`
-  """
+  @moduledoc "github_app_authorization revoked event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SimpleUser

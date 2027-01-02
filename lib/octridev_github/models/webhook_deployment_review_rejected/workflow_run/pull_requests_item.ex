@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRejected.WorkflowRun.PullRequestsItem do
-  @moduledoc """
-  Check Run Pull Request
-
-  ## Fields
-
-    * `:base`
-    * `:head`
-    * `:id`
-    * `:number`
-    * `:url`
-  """
+  @moduledoc "Check Run Pull Request"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models

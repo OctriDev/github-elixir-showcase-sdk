@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCustomPropertyDeleted do
-  @moduledoc """
-  custom property deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:definition`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:sender`
-  """
+  @moduledoc "custom property deleted event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{EnterpriseWebhooks, OrganizationSimpleWebhooks, SimpleInstallation, SimpleUser}

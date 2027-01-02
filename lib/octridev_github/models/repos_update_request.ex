@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateRequest do
   @moduledoc """
-  The repos update request object of the API.
-
   ## Fields
 
     * `:name` - The name of the repository.

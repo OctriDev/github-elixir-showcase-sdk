@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema.ItemInteger do
-  @moduledoc """
-  The item integer object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

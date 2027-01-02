@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCodeScanning do
   @moduledoc """
-  The item code scanning object of the API.
-
   ## Fields
 
     * `:type`

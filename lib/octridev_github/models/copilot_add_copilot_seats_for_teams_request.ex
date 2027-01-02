@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotAddCopilotSeatsForTeamsRequest do
   @moduledoc """
-  The copilot add copilot seats for teams request object of the API.
-
   ## Fields
 
     * `:selected_teams` - List of team names within the organization to which to grant access to

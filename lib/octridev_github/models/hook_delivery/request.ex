@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.HookDelivery.Request do
   @moduledoc """
-  The request object of the API.
-
   ## Fields
 
     * `:headers` - The request headers sent with the webhook delivery.

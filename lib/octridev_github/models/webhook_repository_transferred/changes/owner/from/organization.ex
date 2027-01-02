@@ -2,25 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryTransferred.Changes.Owner.From.Organization do
-  @moduledoc """
-  Organization
-
-  ## Fields
-
-    * `:avatar_url`
-    * `:description`
-    * `:events_url`
-    * `:hooks_url`
-    * `:html_url`
-    * `:id`
-    * `:issues_url`
-    * `:login`
-    * `:members_url`
-    * `:node_id`
-    * `:public_members_url`
-    * `:repos_url`
-    * `:url`
-  """
+  @moduledoc "Organization"
 
   alias OctridevGithub.Internal.Codec
 

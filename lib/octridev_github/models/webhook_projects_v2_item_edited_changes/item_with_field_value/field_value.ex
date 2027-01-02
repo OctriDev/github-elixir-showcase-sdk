@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ItemEditedChanges.ItemWithFieldValue.FieldValue do
-  @moduledoc """
-  The field value object of the API.
-
-  ## Fields
-
-    * `:field_node_id`
-    * `:field_type`
-    * `:field_name`
-    * `:project_number`
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{ProjectsV2IterationSetting, ProjectsV2SingleSelectOption}
 

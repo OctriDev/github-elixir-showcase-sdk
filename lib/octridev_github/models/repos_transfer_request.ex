@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposTransferRequest do
   @moduledoc """
-  The repos transfer request object of the API.
-
   ## Fields
 
     * `:new_owner` - The username or organization name the repository will be transferred to.

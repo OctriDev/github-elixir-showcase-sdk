@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiOverview.SshKeyFingerprints do
-  @moduledoc """
-  The ssh key fingerprints object of the API.
-
-  ## Fields
-
-    * `:sha256_rsa`
-    * `:sha256_dsa`
-    * `:sha256_ecdsa`
-    * `:sha256_ed25519`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

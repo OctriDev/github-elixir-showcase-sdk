@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentCreatedDeploymentPayload do
   @moduledoc """
-  The webhook deployment created deployment payload object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

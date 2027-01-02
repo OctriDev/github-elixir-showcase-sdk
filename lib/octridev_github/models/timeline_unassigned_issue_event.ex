@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TimelineUnassignedIssueEvent do
-  @moduledoc """
-  Timeline Unassigned Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:assignee`
-  """
+  @moduledoc "Timeline Unassigned Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableIntegration, SimpleUser}

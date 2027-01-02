@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateForkRequest do
   @moduledoc """
-  The repos create fork request object of the API.
-
   ## Fields
 
     * `:organization` - Optional parameter to specify the organization name if forking into an

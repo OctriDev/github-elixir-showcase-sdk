@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Dependency do
   @moduledoc """
-  The dependency object of the API.
-
   ## Fields
 
     * `:package_url` - Package-url (PURL) of dependency. See

@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Email do
-  @moduledoc """
-  Email
-
-  ## Fields
-
-    * `:email`
-    * `:primary`
-    * `:verified`
-    * `:visibility`
-  """
+  @moduledoc "Email"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListAutomationsResponseItem.Triggers.IssueComment do
   @moduledoc """
-  The issue comment object of the API.
-
   ## Fields
 
     * `:body_substring` - A case-insensitive substring matched against the event body.

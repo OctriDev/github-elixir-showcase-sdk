@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GollumEvent do
-  @moduledoc """
-  GollumEvent
-
-  ## Fields
-
-    * `:pages`
-  """
+  @moduledoc "GollumEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GollumEvent.PagesItem

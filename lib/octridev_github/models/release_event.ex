@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReleaseEvent do
-  @moduledoc """
-  ReleaseEvent
-
-  ## Fields
-
-    * `:action`
-    * `:release`
-  """
+  @moduledoc "ReleaseEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ReleaseEvent.Release

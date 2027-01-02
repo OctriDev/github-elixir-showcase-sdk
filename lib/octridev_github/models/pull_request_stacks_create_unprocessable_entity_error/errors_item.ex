@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStacksCreateUnprocessableEntityError.ErrorsItem do
-  @moduledoc """
-  The errors item object of the API.
-
-  ## Fields
-
-    * `:resource`
-    * `:field`
-    * `:message`
-    * `:code`
-    * `:index`
-    * `:value`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

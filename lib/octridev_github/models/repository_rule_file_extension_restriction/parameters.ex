@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleFileExtensionRestriction.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:restricted_file_extensions` - The file extensions that are restricted from being pushed to the commit

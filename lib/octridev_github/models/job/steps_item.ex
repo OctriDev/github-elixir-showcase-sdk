@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Job.StepsItem do
   @moduledoc """
-  The steps item object of the API.
-
   ## Fields
 
     * `:status` - The phase of the lifecycle that the job is currently in.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsUpdateWebhookRequest do
   @moduledoc """
-  The orgs update webhook request object of the API.
-
   ## Fields
 
     * `:config` - Key/value pairs to provide settings for this webhook.

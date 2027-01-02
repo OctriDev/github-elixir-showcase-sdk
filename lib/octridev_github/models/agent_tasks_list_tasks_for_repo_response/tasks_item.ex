@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentTasksListTasksForRepoResponse.TasksItem do
   @moduledoc """
-  The tasks item object of the API.
-
   ## Fields
 
     * `:id` - Unique task identifier

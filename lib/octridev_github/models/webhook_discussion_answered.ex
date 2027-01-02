@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDiscussionAnswered do
-  @moduledoc """
-  discussion answered event
-
-  ## Fields
-
-    * `:action`
-    * `:answer`
-    * `:discussion`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "discussion answered event"
 
   alias OctridevGithub.Internal.Codec
 

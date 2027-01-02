@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRulesetConditionsRepositoryIdTarget.RepositoryId do
   @moduledoc """
-  The repository id object of the API.
-
   ## Fields
 
     * `:repository_ids` - The repository IDs that the ruleset applies to. One of these IDs must

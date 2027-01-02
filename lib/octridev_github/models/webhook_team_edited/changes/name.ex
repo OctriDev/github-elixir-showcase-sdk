@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookTeamEdited.Changes.Name do
   @moduledoc """
-  The name object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the name if the action was `edited`.

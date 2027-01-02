@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitCommentEvent do
-  @moduledoc """
-  CommitCommentEvent
-
-  ## Fields
-
-    * `:action`
-    * `:comment`
-  """
+  @moduledoc "CommitCommentEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CommitCommentEvent.Comment

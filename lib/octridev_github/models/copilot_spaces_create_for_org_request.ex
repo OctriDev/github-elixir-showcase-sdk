@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesCreateForOrgRequest do
   @moduledoc """
-  The copilot spaces create for org request object of the API.
-
   ## Fields
 
     * `:name` - The name of the Copilot Space.

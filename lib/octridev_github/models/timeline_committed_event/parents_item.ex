@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TimelineCommittedEvent.ParentsItem do
   @moduledoc """
-  The parents item object of the API.
-
   ## Fields
 
     * `:sha` - SHA for the commit

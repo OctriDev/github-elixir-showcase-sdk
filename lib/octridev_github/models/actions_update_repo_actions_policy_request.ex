@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsUpdateRepoActionsPolicyRequest do
   @moduledoc """
-  The actions update repo actions policy request object of the API.
-
   ## Fields
 
     * `:name` - The name of the policy.

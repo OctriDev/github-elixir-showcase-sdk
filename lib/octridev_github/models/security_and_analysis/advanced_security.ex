@@ -7,10 +7,6 @@ defmodule OctridevGithub.Models.SecurityAndAnalysis.AdvancedSecurity do
 
   For standalone Code Scanning or Secret Protection products, this parameter
   cannot be used.
-
-  ## Fields
-
-    * `:status`
   """
 
   alias OctridevGithub.Internal.Codec

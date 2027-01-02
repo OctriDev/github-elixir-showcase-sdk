@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationNewPermissionsAccepted do
-  @moduledoc """
-  installation new_permissions_accepted event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repositories`
-    * `:repository`
-    * `:requester`
-    * `:sender`
-  """
+  @moduledoc "installation new_permissions_accepted event"
 
   alias OctridevGithub.Internal.Codec
 

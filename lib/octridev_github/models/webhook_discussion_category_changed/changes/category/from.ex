@@ -2,23 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDiscussionCategoryChanged.Changes.Category.From do
-  @moduledoc """
-  The from object of the API.
-
-  ## Fields
-
-    * `:created_at`
-    * `:description`
-    * `:emoji`
-    * `:id`
-    * `:is_answerable`
-    * `:name`
-    * `:node_id`
-    * `:repository_id`
-    * `:slug`
-    * `:updated_at`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

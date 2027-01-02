@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMilestoneEdited.Changes.Title do
   @moduledoc """
-  The title object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the title if the action was `edited`.

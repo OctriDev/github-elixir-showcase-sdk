@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesUpdateCommentRequest do
   @moduledoc """
-  The issues update comment request object of the API.
-
   ## Fields
 
     * `:body` - The contents of the comment.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssueLabelsItem.ItemObject do
   @moduledoc """
-  The item object object of the API.
-
   ## Fields
 
     * `:id`

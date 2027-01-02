@@ -2,53 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCheckSuiteRequested.CheckSuite.App.Permissions do
-  @moduledoc """
-  The set of permissions for the GitHub app
-
-  ## Fields
-
-    * `:actions`
-    * `:administration`
-    * `:artifact_metadata`
-    * `:attestations`
-    * `:checks`
-    * `:code_quality`
-    * `:content_references`
-    * `:contents`
-    * `:copilot_requests`
-    * `:deployments`
-    * `:discussions`
-    * `:drives`
-    * `:emails`
-    * `:environments`
-    * `:issues`
-    * `:keys`
-    * `:members`
-    * `:merge_queues`
-    * `:metadata`
-    * `:models`
-    * `:organization_administration`
-    * `:organization_hooks`
-    * `:organization_packages`
-    * `:organization_plan`
-    * `:organization_projects`
-    * `:organization_secrets`
-    * `:organization_self_hosted_runners`
-    * `:organization_user_blocking`
-    * `:packages`
-    * `:pages`
-    * `:pull_requests`
-    * `:repository_hooks`
-    * `:repository_projects`
-    * `:secret_scanning_alerts`
-    * `:secrets`
-    * `:security_events`
-    * `:security_scanning_alert`
-    * `:single_file`
-    * `:statuses`
-    * `:vulnerability_alerts`
-    * `:workflows`
-  """
+  @moduledoc "The set of permissions for the GitHub app"
 
   alias OctridevGithub.Internal.Codec
 

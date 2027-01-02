@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleDeletion do
-  @moduledoc """
-  Only allow users with bypass permissions to delete matching refs.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Only allow users with bypass permissions to delete matching refs."
 
   alias OctridevGithub.Internal.Codec
 

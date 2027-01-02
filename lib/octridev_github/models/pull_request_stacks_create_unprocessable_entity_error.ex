@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStacksCreateUnprocessableEntityError do
-  @moduledoc """
-  Validation Error
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:errors`
-  """
+  @moduledoc "Validation Error"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PullRequestStacksCreateUnprocessableEntityError.ErrorsItem

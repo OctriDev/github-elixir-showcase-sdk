@@ -2,47 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.UserSearchResultItem do
-  @moduledoc """
-  User Search Result Item
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:received_events_url`
-    * `:type`
-    * `:score`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:events_url`
-    * `:public_repos`
-    * `:public_gists`
-    * `:followers`
-    * `:following`
-    * `:created_at`
-    * `:updated_at`
-    * `:name`
-    * `:bio`
-    * `:email`
-    * `:location`
-    * `:site_admin`
-    * `:hireable`
-    * `:text_matches`
-    * `:blog`
-    * `:company`
-    * `:suspended_at`
-    * `:user_view_type`
-  """
+  @moduledoc "User Search Result Item"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeSearchResultItem.TextMatchesItem

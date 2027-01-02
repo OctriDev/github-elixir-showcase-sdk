@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchRestrictionPolicy.AppsItem.Permissions do
-  @moduledoc """
-  The permissions object of the API.
-
-  ## Fields
-
-    * `:metadata`
-    * `:contents`
-    * `:issues`
-    * `:single_file`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

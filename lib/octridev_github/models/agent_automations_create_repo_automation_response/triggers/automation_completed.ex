@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsCreateRepoAutomationResponse.Triggers.AutomationCompleted do
   @moduledoc """
-  The automation completed object of the API.
-
   ## Fields
 
     * `:automation_ids` - Upstream Automation IDs in the same repository.

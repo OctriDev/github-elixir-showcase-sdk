@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookCodeScanningAlertClosedByUser.Alert.Tool do
   @moduledoc """
-  The tool object of the API.
-
   ## Fields
 
     * `:guid`

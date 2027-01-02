@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitSearchResultItem.Commit do
-  @moduledoc """
-  The commit object of the API.
-
-  ## Fields
-
-    * `:author`
-    * `:committer`
-    * `:comment_count`
-    * `:message`
-    * `:tree`
-    * `:url`
-    * `:verification`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CommitSearchResultItem.Commit.{Author, Tree}
   alias OctridevGithub.Models.{NullableGitUser, Verification}

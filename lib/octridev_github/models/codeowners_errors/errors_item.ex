@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeownersErrors.ErrorsItem do
   @moduledoc """
-  The errors item object of the API.
-
   ## Fields
 
     * `:line` - The line number where this errors occurs.

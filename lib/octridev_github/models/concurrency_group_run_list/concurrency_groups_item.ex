@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ConcurrencyGroupRunList.ConcurrencyGroupsItem do
   @moduledoc """
-  The concurrency groups item object of the API.
-
   ## Fields
 
     * `:group_name` - The name of the concurrency group.

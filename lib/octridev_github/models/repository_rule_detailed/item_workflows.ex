@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemWorkflows do
   @moduledoc """
-  The item workflows object of the API.
-
   ## Fields
 
     * `:type`

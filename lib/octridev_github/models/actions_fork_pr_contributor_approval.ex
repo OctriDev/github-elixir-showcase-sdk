@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsForkPrContributorApproval do
   @moduledoc """
-  The actions fork pr contributor approval object of the API.
-
   ## Fields
 
     * `:approval_policy` - The policy that controls when fork PR workflows require approval from a

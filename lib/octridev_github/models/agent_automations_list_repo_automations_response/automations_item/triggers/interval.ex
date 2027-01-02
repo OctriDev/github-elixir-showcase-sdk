@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListRepoAutomationsResponse.AutomationsItem.Triggers.Interval do
   @moduledoc """
-  The interval object of the API.
-
   ## Fields
 
     * `:cadence` - One or more schedules on which the Automation runs.

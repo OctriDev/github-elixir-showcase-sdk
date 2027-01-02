@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemTagNamePattern do
   @moduledoc """
-  The item tag name pattern object of the API.
-
   ## Fields
 
     * `:type`

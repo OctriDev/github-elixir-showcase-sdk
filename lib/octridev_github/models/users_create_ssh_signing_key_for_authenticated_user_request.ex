@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersCreateSshSigningKeyForAuthenticatedUserRequest do
   @moduledoc """
-  The users create ssh signing key for authenticated user request object of the API.
-
   ## Fields
 
     * `:title` - A descriptive name for the new key.

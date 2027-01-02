@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RuleSuite.RuleEvaluationsItem do
   @moduledoc """
-  The rule evaluations item object of the API.
-
   ## Fields
 
     * `:rule_source`

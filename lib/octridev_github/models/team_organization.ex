@@ -2,61 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TeamOrganization do
-  @moduledoc """
-  Team Organization
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:repos_url`
-    * `:events_url`
-    * `:hooks_url`
-    * `:issues_url`
-    * `:members_url`
-    * `:public_members_url`
-    * `:avatar_url`
-    * `:description`
-    * `:name`
-    * `:company`
-    * `:blog`
-    * `:location`
-    * `:email`
-    * `:twitter_username`
-    * `:is_verified`
-    * `:has_organization_projects`
-    * `:has_repository_projects`
-    * `:public_repos`
-    * `:public_gists`
-    * `:followers`
-    * `:following`
-    * `:html_url`
-    * `:created_at`
-    * `:type`
-    * `:total_private_repos`
-    * `:owned_private_repos`
-    * `:private_gists`
-    * `:disk_usage`
-    * `:collaborators`
-    * `:billing_email`
-    * `:plan`
-    * `:default_repository_permission`
-    * `:members_can_create_repositories`
-    * `:two_factor_requirement_enabled`
-    * `:members_allowed_repository_creation_type`
-    * `:members_can_create_public_repositories`
-    * `:members_can_create_private_repositories`
-    * `:members_can_create_internal_repositories`
-    * `:members_can_create_pages`
-    * `:members_can_create_public_pages`
-    * `:members_can_create_private_pages`
-    * `:members_can_fork_private_repositories`
-    * `:web_commit_signoff_required`
-    * `:updated_at`
-    * `:archived_at`
-  """
+  @moduledoc "Team Organization"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.TeamOrganization.Plan

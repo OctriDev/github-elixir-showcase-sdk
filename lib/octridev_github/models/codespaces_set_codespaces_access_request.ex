@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesSetCodespacesAccessRequest do
   @moduledoc """
-  The codespaces set codespaces access request object of the API.
-
   ## Fields
 
     * `:visibility` - Which users can access codespaces in the organization. `disabled` means

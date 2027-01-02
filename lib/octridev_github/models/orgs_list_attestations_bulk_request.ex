@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsListAttestationsBulkRequest do
   @moduledoc """
-  The orgs list attestations bulk request object of the API.
-
   ## Fields
 
     * `:subject_digests` - List of subject digests to fetch attestations for.

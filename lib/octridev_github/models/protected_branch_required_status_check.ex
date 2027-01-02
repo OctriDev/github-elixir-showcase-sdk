@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProtectedBranchRequiredStatusCheck do
-  @moduledoc """
-  Protected Branch Required Status Check
-
-  ## Fields
-
-    * `:url`
-    * `:enforcement_level`
-    * `:contexts`
-    * `:checks`
-    * `:contexts_url`
-    * `:strict`
-  """
+  @moduledoc "Protected Branch Required Status Check"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ProtectedBranchRequiredStatusCheck.ChecksItem

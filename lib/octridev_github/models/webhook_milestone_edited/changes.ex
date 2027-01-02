@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMilestoneEdited.Changes do
-  @moduledoc """
-  The changes to the milestone if the action was `edited`.
-
-  ## Fields
-
-    * `:description`
-    * `:due_on`
-    * `:title`
-  """
+  @moduledoc "The changes to the milestone if the action was `edited`."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookMilestoneEdited.Changes.{Description, DueOn, Title}

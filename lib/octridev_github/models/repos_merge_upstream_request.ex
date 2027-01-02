@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposMergeUpstreamRequest do
   @moduledoc """
-  The repos merge upstream request object of the API.
-
   ## Fields
 
     * `:branch` - The name of the branch which should be updated to match upstream.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsCreateRepoAutomationResponse.Triggers.PullRequestReadyForReview do
   @moduledoc """
-  The pull request ready for review object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

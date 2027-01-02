@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookOrganizationMemberAdded do
-  @moduledoc """
-  organization member_added event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:membership`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "organization member_added event"
 
   alias OctridevGithub.Internal.Codec
 

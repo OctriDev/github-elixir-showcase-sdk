@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentTasksGetTaskByRepoAndIdResponse do
   @moduledoc """
-  The agent tasks get task by repo and id response object of the API.
-
   ## Fields
 
     * `:id` - Unique task identifier

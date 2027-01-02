@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Reactions do
   @moduledoc "Interact with reactions to various GitHub entities."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -80,6 +80,31 @@ defmodule OctridevGithub.Reactions do
         ]
   def list_for_commit_comment!(%Client{} = client, owner, repo, comment_id, opts \\ []) do
     client |> list_for_commit_comment(owner, repo, comment_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_commit_comment/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Reactions.list_for_commit_comment_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_for_commit_comment_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_for_commit_comment_options()
+        ) :: PageStream.t(Reaction.t())
+  def list_for_commit_comment_stream!(%Client{} = client, owner, repo, comment_id, opts \\ []) do
+    PageStream.new(&list_for_commit_comment(client, owner, repo, comment_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -250,6 +275,26 @@ defmodule OctridevGithub.Reactions do
   end
 
   @doc """
+  The items of `list_for_issue_comment/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Reactions.list_for_issue_comment_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_for_issue_comment_stream!(Client.t(), String.t(), String.t(), integer(), list_for_issue_comment_options()) ::
+          PageStream.t(Reaction.t())
+  def list_for_issue_comment_stream!(%Client{} = client, owner, repo, comment_id, opts \\ []) do
+    PageStream.new(&list_for_issue_comment(client, owner, repo, comment_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Create a reaction to an [issue
   comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
   response with an HTTP `200` status means that you already added the reaction
@@ -415,6 +460,22 @@ defmodule OctridevGithub.Reactions do
   @spec list_for_issue!(Client.t(), String.t(), String.t(), integer(), list_for_issue_options()) :: [Reaction.t()]
   def list_for_issue!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
     client |> list_for_issue(owner, repo, issue_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_issue/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Reactions.list_for_issue_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_for_issue_stream!(Client.t(), String.t(), String.t(), integer(), list_for_issue_options()) ::
+          PageStream.t(Reaction.t())
+  def list_for_issue_stream!(%Client{} = client, owner, repo, issue_number, opts \\ []) do
+    PageStream.new(&list_for_issue(client, owner, repo, issue_number, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -597,6 +658,35 @@ defmodule OctridevGithub.Reactions do
         ) :: [Reaction.t()]
   def list_for_pull_request_review_comment!(%Client{} = client, owner, repo, comment_id, opts \\ []) do
     client |> list_for_pull_request_review_comment(owner, repo, comment_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_pull_request_review_comment/5` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Reactions.list_for_pull_request_review_comment_stream!(
+        "octocat",
+        "Hello-World",
+        1
+      )
+      |> Enum.take(100)
+  """
+  @spec list_for_pull_request_review_comment_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_for_pull_request_review_comment_options()
+        ) :: PageStream.t(Reaction.t())
+  def list_for_pull_request_review_comment_stream!(%Client{} = client, owner, repo, comment_id, opts \\ []) do
+    PageStream.new(&list_for_pull_request_review_comment(client, owner, repo, comment_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -785,6 +875,22 @@ defmodule OctridevGithub.Reactions do
   @spec list_for_release!(Client.t(), String.t(), String.t(), integer(), list_for_release_options()) :: [Reaction.t()]
   def list_for_release!(%Client{} = client, owner, repo, release_id, opts \\ []) do
     client |> list_for_release(owner, repo, release_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_release/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Reactions.list_for_release_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_for_release_stream!(Client.t(), String.t(), String.t(), integer(), list_for_release_options()) ::
+          PageStream.t(Reaction.t())
+  def list_for_release_stream!(%Client{} = client, owner, repo, release_id, opts \\ []) do
+    PageStream.new(&list_for_release(client, owner, repo, release_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """

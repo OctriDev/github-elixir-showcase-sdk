@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackagePublished.RegistryPackage.PackageVersion.ContainerMetadata.Tag do
-  @moduledoc """
-  The tag object of the API.
-
-  ## Fields
-
-    * `:digest`
-    * `:name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

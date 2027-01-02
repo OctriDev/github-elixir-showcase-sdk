@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddFieldForOrgRequestWithIssueFieldId do
   @moduledoc """
-  The projects add field for org request with issue field id object of the API.
-
   ## Fields
 
     * `:issue_field_id` - The ID of the IssueField to create the field for.

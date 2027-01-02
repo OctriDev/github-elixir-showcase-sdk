@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CopilotAddCopilotSeatsForTeamsResponse do
-  @moduledoc """
-  The total number of seats created for members of the specified team(s).
-
-  ## Fields
-
-    * `:seats_created`
-  """
+  @moduledoc "The total number of seats created for members of the specified team(s)."
 
   alias OctridevGithub.Internal.Codec
 

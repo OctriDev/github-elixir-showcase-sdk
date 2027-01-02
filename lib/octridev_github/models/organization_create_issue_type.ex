@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationCreateIssueType do
   @moduledoc """
-  The organization create issue type object of the API.
-
   ## Fields
 
     * `:name` - Name of the issue type.

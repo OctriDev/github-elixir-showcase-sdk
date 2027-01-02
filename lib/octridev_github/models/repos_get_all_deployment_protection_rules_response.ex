@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposGetAllDeploymentProtectionRulesResponse do
   @moduledoc """
-  The repos get all deployment protection rules response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of enabled custom deployment protection rules for this

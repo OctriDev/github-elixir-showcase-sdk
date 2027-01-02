@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleNonFastForward do
-  @moduledoc """
-  Prevent users with push access from force pushing to refs.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Prevent users with push access from force pushing to refs."
 
   alias OctridevGithub.Internal.Codec
 

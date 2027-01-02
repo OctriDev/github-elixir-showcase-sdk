@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningSarifsReceipt do
   @moduledoc """
-  The code scanning sarifs receipt object of the API.
-
   ## Fields
 
     * `:id`

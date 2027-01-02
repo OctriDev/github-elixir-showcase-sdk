@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDiscussionUnanswered do
-  @moduledoc """
-  discussion unanswered event
-
-  ## Fields
-
-    * `:action`
-    * `:discussion`
-    * `:old_answer`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "discussion unanswered event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Discussion, OrganizationSimpleWebhooks, RepositoryWebhooks, SimpleUser, WebhooksAnswer}

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReactionsCreateForIssueRequest do
   @moduledoc """
-  The reactions create for issue request object of the API.
-
   ## Fields
 
     * `:content` - The [reaction

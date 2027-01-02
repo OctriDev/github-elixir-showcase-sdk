@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestEdited.Changes do
-  @moduledoc """
-  The changes to the comment if the action was `edited`.
-
-  ## Fields
-
-    * `:base`
-    * `:body`
-    * `:title`
-  """
+  @moduledoc "The changes to the comment if the action was `edited`."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models

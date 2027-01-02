@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CopilotSetCopilotContentExclusionForOrganizationRequestValueItemWithIfAnyMatch do
-  @moduledoc """
-  The copilot set copilot content exclusion for organization request value item with if any match object of the API.
-
-  ## Fields
-
-    * `:if_any_match`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

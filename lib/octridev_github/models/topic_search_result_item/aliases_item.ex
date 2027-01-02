@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TopicSearchResultItem.AliasesItem do
-  @moduledoc """
-  The aliases item object of the API.
-
-  ## Fields
-
-    * `:topic_relation`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.TopicSearchResultItem.AliasesItem.TopicRelation
 

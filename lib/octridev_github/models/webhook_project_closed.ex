@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectClosed do
-  @moduledoc """
-  project closed event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:project`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "project closed event"
 
   alias OctridevGithub.Internal.Codec
 

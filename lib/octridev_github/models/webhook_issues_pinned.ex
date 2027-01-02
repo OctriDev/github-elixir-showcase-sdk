@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesPinned do
-  @moduledoc """
-  issues pinned event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:issue`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "issues pinned event"
 
   alias OctridevGithub.Internal.Codec
 

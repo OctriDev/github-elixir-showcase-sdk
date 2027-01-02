@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateAttestationResponse do
   @moduledoc """
-  The repos create attestation response object of the API.
-
   ## Fields
 
     * `:id` - The ID of the attestation.

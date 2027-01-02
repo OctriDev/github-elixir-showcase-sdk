@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookCustomPropertyDeleted.Definition do
   @moduledoc """
-  The definition object of the API.
-
   ## Fields
 
     * `:property_name` - The name of the property that was deleted.

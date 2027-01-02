@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposDeleteFileRequest do
   @moduledoc """
-  The repos delete file request object of the API.
-
   ## Fields
 
     * `:message` - The commit message.

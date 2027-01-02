@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsRunnerLabelsReadonly do
-  @moduledoc """
-  The actions runner labels readonly object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:labels`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RunnerLabel
 

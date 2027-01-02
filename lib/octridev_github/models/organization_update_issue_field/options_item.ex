@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationUpdateIssueField.OptionsItem do
   @moduledoc """
-  The options item object of the API.
-
   ## Fields
 
     * `:id` - The id of an existing option to retain or update. Omit this when

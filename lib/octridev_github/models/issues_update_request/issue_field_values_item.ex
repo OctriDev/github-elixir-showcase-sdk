@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesUpdateRequest.IssueFieldValuesItem do
   @moduledoc """
-  The issue field values item object of the API.
-
   ## Fields
 
     * `:field_id` - The ID of the issue field to set

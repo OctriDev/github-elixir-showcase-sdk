@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAnalysis do
   @moduledoc """
-  The code scanning analysis object of the API.
-
   ## Fields
 
     * `:ref`

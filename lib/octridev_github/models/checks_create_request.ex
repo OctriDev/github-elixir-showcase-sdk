@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksCreateRequest do
   @moduledoc """
-  The checks create request object of the API.
-
   ## Fields
 
     * `:name` - The name of the check. For example, "code-coverage".

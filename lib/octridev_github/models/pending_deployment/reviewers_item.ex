@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PendingDeployment.ReviewersItem do
-  @moduledoc """
-  The reviewers item object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:reviewer`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{DeploymentReviewerType, PendingDeploymentReviewersItemReviewer}
 

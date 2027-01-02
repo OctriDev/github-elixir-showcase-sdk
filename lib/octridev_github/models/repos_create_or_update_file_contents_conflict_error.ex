@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateOrUpdateFileContentsConflictError do
   @moduledoc """
-  The repos create or update file contents conflict error object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

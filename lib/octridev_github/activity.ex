@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Activity do
   @moduledoc "Activity APIs provide access to notifications, subscriptions, and timelines."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -68,6 +68,22 @@ defmodule OctridevGithub.Activity do
   @spec list_public_events!(Client.t(), list_public_events_options()) :: [Event.t()]
   def list_public_events!(%Client{} = client, opts \\ []) do
     client |> list_public_events(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_public_events/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_public_events_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_public_events_stream!(Client.t(), list_public_events_options()) :: PageStream.t(Event.t())
+  def list_public_events_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_public_events(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -185,6 +201,33 @@ defmodule OctridevGithub.Activity do
     client |> list_public_events_for_repo_network(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public_events_for_repo_network/4` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_public_events_for_repo_network_stream!(
+        "octocat",
+        "Hello-World"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_public_events_for_repo_network_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_public_events_for_repo_network_options()
+        ) :: PageStream.t(Event.t())
+  def list_public_events_for_repo_network_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_public_events_for_repo_network(client, owner, repo, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_notifications_for_authenticated_user/2`."
   @type list_notifications_for_authenticated_user_options :: [
           all: boolean(),
@@ -248,6 +291,25 @@ defmodule OctridevGithub.Activity do
         ]
   def list_notifications_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_notifications_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_notifications_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_notifications_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_notifications_for_authenticated_user_stream!(
+          Client.t(),
+          list_notifications_for_authenticated_user_options()
+        ) :: PageStream.t(Thread.t())
+  def list_notifications_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_notifications_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -589,6 +651,23 @@ defmodule OctridevGithub.Activity do
     client |> list_public_org_events(org, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public_org_events/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_public_org_events_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_public_org_events_stream!(Client.t(), String.t(), list_public_org_events_options()) ::
+          PageStream.t(Event.t())
+  def list_public_org_events_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_public_org_events(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_repo_events/4`."
   @type list_repo_events_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -633,6 +712,22 @@ defmodule OctridevGithub.Activity do
   @spec list_repo_events!(Client.t(), String.t(), String.t(), list_repo_events_options()) :: [Event.t()]
   def list_repo_events!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_events(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_events/4` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_repo_events_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_events_stream!(Client.t(), String.t(), String.t(), list_repo_events_options()) ::
+          PageStream.t(Event.t())
+  def list_repo_events_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_events(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_repo_notifications_for_authenticated_user/4`."
@@ -716,6 +811,33 @@ defmodule OctridevGithub.Activity do
         ) :: [Thread.t()]
   def list_repo_notifications_for_authenticated_user!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_notifications_for_authenticated_user(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_notifications_for_authenticated_user/4` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_repo_notifications_for_authenticated_user_stream!(
+        "octocat",
+        "Hello-World"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_repo_notifications_for_authenticated_user_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_repo_notifications_for_authenticated_user_options()
+        ) :: PageStream.t(Thread.t())
+  def list_repo_notifications_for_authenticated_user_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_notifications_for_authenticated_user(client, owner, repo, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -931,6 +1053,30 @@ defmodule OctridevGithub.Activity do
     client |> get_stargazer_history_for_repo(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `get_stargazer_history_for_repo/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.get_stargazer_history_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_stargazer_history_for_repo_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          get_stargazer_history_for_repo_options()
+        ) :: PageStream.t(StargazerHistory.t())
+  def get_stargazer_history_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_stargazer_history_for_repo(client, owner, repo, &1), opts,
+      items: [],
+      next: {:page, :page, [limit: :per_page]}
+    )
+  end
+
   @typedoc "Options of `list_watchers_for_repo/4`."
   @type list_watchers_for_repo_options :: [
           per_page: integer(),
@@ -981,6 +1127,23 @@ defmodule OctridevGithub.Activity do
         ]
   def list_watchers_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_watchers_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_watchers_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_watchers_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_watchers_for_repo_stream!(Client.t(), String.t(), String.t(), list_watchers_for_repo_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_watchers_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_watchers_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1171,6 +1334,23 @@ defmodule OctridevGithub.Activity do
   end
 
   @doc """
+  The items of `list_repos_starred_by_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_repos_starred_by_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_repos_starred_by_authenticated_user_stream!(Client.t(), list_repos_starred_by_authenticated_user_options()) ::
+          PageStream.t(Repository.t())
+  def list_repos_starred_by_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_repos_starred_by_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Whether the authenticated user has starred the repository.
 
   ## Arguments
@@ -1336,6 +1516,25 @@ defmodule OctridevGithub.Activity do
     client |> list_watched_repos_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_watched_repos_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_watched_repos_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_watched_repos_for_authenticated_user_stream!(
+          Client.t(),
+          list_watched_repos_for_authenticated_user_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_watched_repos_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_watched_repos_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_events_for_authenticated_user/3`."
   @type list_events_for_authenticated_user_options :: [
           per_page: integer(),
@@ -1392,6 +1591,23 @@ defmodule OctridevGithub.Activity do
         ]
   def list_events_for_authenticated_user!(%Client{} = client, username, opts \\ []) do
     client |> list_events_for_authenticated_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_events_for_authenticated_user/3` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_events_for_authenticated_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_events_for_authenticated_user_stream!(Client.t(), String.t(), list_events_for_authenticated_user_options()) ::
+          PageStream.t(Event.t())
+  def list_events_for_authenticated_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_events_for_authenticated_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_org_events_for_authenticated_user/4`."
@@ -1463,6 +1679,33 @@ defmodule OctridevGithub.Activity do
     client |> list_org_events_for_authenticated_user(username, org, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_org_events_for_authenticated_user/4` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_org_events_for_authenticated_user_stream!(
+        "Example Name",
+        "org"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_org_events_for_authenticated_user_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_org_events_for_authenticated_user_options()
+        ) :: PageStream.t(Event.t())
+  def list_org_events_for_authenticated_user_stream!(%Client{} = client, username, org, opts \\ []) do
+    PageStream.new(&list_org_events_for_authenticated_user(client, username, org, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_public_events_for_user/3`."
   @type list_public_events_for_user_options :: [
           per_page: integer(),
@@ -1508,6 +1751,23 @@ defmodule OctridevGithub.Activity do
   @spec list_public_events_for_user!(Client.t(), String.t(), list_public_events_for_user_options()) :: [Event.t()]
   def list_public_events_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_public_events_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_public_events_for_user/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_public_events_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_public_events_for_user_stream!(Client.t(), String.t(), list_public_events_for_user_options()) ::
+          PageStream.t(Event.t())
+  def list_public_events_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_public_events_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_received_events_for_user/3`."
@@ -1562,6 +1822,23 @@ defmodule OctridevGithub.Activity do
     client |> list_received_events_for_user(username, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_received_events_for_user/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_received_events_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_received_events_for_user_stream!(Client.t(), String.t(), list_received_events_for_user_options()) ::
+          PageStream.t(Event.t())
+  def list_received_events_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_received_events_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_received_public_events_for_user/3`."
   @type list_received_public_events_for_user_options :: [
           per_page: integer(),
@@ -1612,6 +1889,29 @@ defmodule OctridevGithub.Activity do
           [Event.t()]
   def list_received_public_events_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_received_public_events_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_received_public_events_for_user/3` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_received_public_events_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_received_public_events_for_user_stream!(
+          Client.t(),
+          String.t(),
+          list_received_public_events_for_user_options()
+        ) :: PageStream.t(Event.t())
+  def list_received_public_events_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_received_public_events_for_user(client, username, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @typedoc "Options of `list_repos_starred_by_user/3`."
@@ -1734,5 +2034,22 @@ defmodule OctridevGithub.Activity do
         ]
   def list_repos_watched_by_user!(%Client{} = client, username, opts \\ []) do
     client |> list_repos_watched_by_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repos_watched_by_user/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Activity.list_repos_watched_by_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_repos_watched_by_user_stream!(Client.t(), String.t(), list_repos_watched_by_user_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_repos_watched_by_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_repos_watched_by_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 end

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesCreateMilestoneRequest do
   @moduledoc """
-  The issues create milestone request object of the API.
-
   ## Fields
 
     * `:title` - The title of the milestone.

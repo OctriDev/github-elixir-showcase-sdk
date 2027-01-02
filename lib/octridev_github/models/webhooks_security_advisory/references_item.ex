@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksSecurityAdvisory.ReferencesItem do
-  @moduledoc """
-  The references item object of the API.
-
-  ## Fields
-
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

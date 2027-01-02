@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.HookResponse do
-  @moduledoc """
-  Hook Response
-
-  ## Fields
-
-    * `:code`
-    * `:status`
-    * `:message`
-  """
+  @moduledoc "Hook Response"
 
   alias OctridevGithub.Internal.Codec
 

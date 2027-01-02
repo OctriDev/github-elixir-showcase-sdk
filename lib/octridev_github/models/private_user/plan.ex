@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PrivateUser.Plan do
-  @moduledoc """
-  The plan object of the API.
-
-  ## Fields
-
-    * `:collaborators`
-    * `:name`
-    * `:space`
-    * `:private_repos`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

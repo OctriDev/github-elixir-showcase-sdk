@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListRepoWorkflowsResponse do
-  @moduledoc """
-  The actions list repo workflows response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:workflows`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Workflow
 

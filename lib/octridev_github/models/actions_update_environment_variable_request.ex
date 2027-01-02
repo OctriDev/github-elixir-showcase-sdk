@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsUpdateEnvironmentVariableRequest do
   @moduledoc """
-  The actions update environment variable request object of the API.
-
   ## Fields
 
     * `:name` - The name of the variable.

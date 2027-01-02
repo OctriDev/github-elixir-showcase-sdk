@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PrivateRegistriesListOrgPrivateRegistriesResponse do
-  @moduledoc """
-  The private registries list org private registries response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:configurations`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.OrgPrivateRegistryConfiguration
 

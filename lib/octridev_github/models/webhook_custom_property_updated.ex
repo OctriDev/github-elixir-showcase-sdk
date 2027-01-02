@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCustomPropertyUpdated do
-  @moduledoc """
-  custom property updated event
-
-  ## Fields
-
-    * `:action`
-    * `:definition`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:sender`
-  """
+  @moduledoc "custom property updated event"
 
   alias OctridevGithub.Internal.Codec
 

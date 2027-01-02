@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsGetClusterDeploymentRecordsJobResponse do
   @moduledoc """
-  The orgs get cluster deployment records job response object of the API.
-
   ## Fields
 
     * `:job_id` - The ID of the job.

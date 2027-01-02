@@ -2,23 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Feed.Links do
-  @moduledoc """
-  The links object of the API.
-
-  ## Fields
-
-    * `:timeline`
-    * `:user`
-    * `:security_advisories`
-    * `:current_user`
-    * `:current_user_public`
-    * `:current_user_actor`
-    * `:current_user_organization`
-    * `:current_user_organizations`
-    * `:repository_discussions`
-    * `:repository_discussions_category`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.LinkWithType
 

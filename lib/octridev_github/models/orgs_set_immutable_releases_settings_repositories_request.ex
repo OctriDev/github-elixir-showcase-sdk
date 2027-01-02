@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsSetImmutableReleasesSettingsRepositoriesRequest do
   @moduledoc """
-  The orgs set immutable releases settings repositories request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - An array of repository ids for which immutable releases enforcement

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksCreateRequest.Output.ImagesItem do
   @moduledoc """
-  The images item object of the API.
-
   ## Fields
 
     * `:alt` - The alternative text for the image.

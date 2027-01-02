@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Dependabot do
   @moduledoc "Endpoints to manage Dependabot."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -25,6 +25,8 @@ defmodule OctridevGithub.Dependabot do
     DependabotUpdateAlertRequest,
     DependabotUpdateRepositoryAccessForEnterpriseRequest,
     DependabotUpdateRepositoryAccessForOrgRequest,
+    MinimalRepository,
+    NullableSimpleRepository,
     OrganizationDependabotSecret,
     ValidationErrorSimple
   }
@@ -234,6 +236,26 @@ defmodule OctridevGithub.Dependabot do
           DependabotRepositoryAccessDetails.t()
   def repository_access_for_enterprise!(%Client{} = client, enterprise, opts \\ []) do
     client |> repository_access_for_enterprise(enterprise, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `repository_access_for_enterprise/3` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Dependabot.repository_access_for_enterprise_stream!("enterprise")
+      |> Enum.take(100)
+  """
+  @spec repository_access_for_enterprise_stream!(Client.t(), String.t(), repository_access_for_enterprise_options()) ::
+          PageStream.t(NullableSimpleRepository.t() | nil)
+  def repository_access_for_enterprise_stream!(%Client{} = client, enterprise, opts \\ []) do
+    PageStream.new(&repository_access_for_enterprise(client, enterprise, &1), opts,
+      items: [:accessible_repositories],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -588,6 +610,26 @@ defmodule OctridevGithub.Dependabot do
   end
 
   @doc """
+  The items of `repository_access_for_org/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Dependabot.repository_access_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec repository_access_for_org_stream!(Client.t(), String.t(), repository_access_for_org_options()) ::
+          PageStream.t(NullableSimpleRepository.t() | nil)
+  def repository_access_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&repository_access_for_org(client, org, &1), opts,
+      items: [:accessible_repositories],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Updates repositories according to the list of repositories that organization
   admins have given Dependabot access to when they've updated dependencies.
 
@@ -758,6 +800,22 @@ defmodule OctridevGithub.Dependabot do
   @spec list_org_secrets!(Client.t(), String.t(), list_org_secrets_options()) :: DependabotListOrgSecretsResponse.t()
   def list_org_secrets!(%Client{} = client, org, opts \\ []) do
     client |> list_org_secrets(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_secrets/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Dependabot.list_org_secrets_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_secrets_stream!(Client.t(), String.t(), list_org_secrets_options()) ::
+          PageStream.t(OrganizationDependabotSecret.t())
+  def list_org_secrets_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_secrets(client, org, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """
@@ -986,6 +1044,33 @@ defmodule OctridevGithub.Dependabot do
         ) :: DependabotListSelectedReposForOrgSecretResponse.t()
   def list_selected_repos_for_org_secret!(%Client{} = client, org, secret_name, opts \\ []) do
     client |> list_selected_repos_for_org_secret(org, secret_name, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_selected_repos_for_org_secret/4` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Dependabot.list_selected_repos_for_org_secret_stream!(
+        "org",
+        "Example Name"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_selected_repos_for_org_secret_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_selected_repos_for_org_secret_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_selected_repos_for_org_secret_stream!(%Client{} = client, org, secret_name, opts \\ []) do
+    PageStream.new(&list_selected_repos_for_org_secret(client, org, secret_name, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """
@@ -1482,6 +1567,23 @@ defmodule OctridevGithub.Dependabot do
           DependabotListRepoSecretsResponse.t()
   def list_repo_secrets!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_secrets(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_secrets/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Dependabot.list_repo_secrets_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_secrets_stream!(Client.t(), String.t(), String.t(), list_repo_secrets_options()) ::
+          PageStream.t(DependabotSecret.t())
+  def list_repo_secrets_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_secrets(client, owner, repo, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """

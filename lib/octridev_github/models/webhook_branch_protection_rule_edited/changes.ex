@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookBranchProtectionRuleEdited.Changes do
-  @moduledoc """
-  If the action was `edited`, the changes to the rule.
-
-  ## Fields
-
-    * `:admin_enforced`
-    * `:authorized_actor_names`
-    * `:authorized_actors_only`
-    * `:authorized_dismissal_actors_only`
-    * `:linear_history_requirement_enforcement_level`
-    * `:lock_branch_enforcement_level`
-    * `:lock_allows_fork_sync`
-    * `:pull_request_reviews_enforcement_level`
-    * `:require_last_push_approval`
-    * `:required_status_checks`
-    * `:required_status_checks_enforcement_level`
-  """
+  @moduledoc "If the action was `edited`, the changes to the rule."
 
   alias OctridevGithub.Internal.Codec
 

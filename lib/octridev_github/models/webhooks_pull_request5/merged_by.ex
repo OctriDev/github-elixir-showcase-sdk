@@ -2,34 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksPullRequest5.MergedBy do
-  @moduledoc """
-  User
-
-  ## Fields
-
-    * `:avatar_url`
-    * `:deleted`
-    * `:email`
-    * `:events_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:gravatar_id`
-    * `:html_url`
-    * `:id`
-    * `:login`
-    * `:name`
-    * `:node_id`
-    * `:organizations_url`
-    * `:received_events_url`
-    * `:repos_url`
-    * `:site_admin`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:type`
-    * `:url`
-    * `:user_view_type`
-  """
+  @moduledoc "User"
 
   alias OctridevGithub.Internal.Codec
 

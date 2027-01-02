@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemMaxFileSize do
   @moduledoc """
-  The item max file size object of the API.
-
   ## Fields
 
     * `:type`

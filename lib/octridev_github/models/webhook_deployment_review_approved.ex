@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewApproved do
   @moduledoc """
-  The webhook deployment review approved object of the API.
-
   ## Fields
 
     * `:action`

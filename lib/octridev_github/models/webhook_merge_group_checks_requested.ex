@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMergeGroupChecksRequested do
-  @moduledoc """
-  The webhook merge group checks requested object of the API.
-
-  ## Fields
-
-    * `:action`
-    * `:installation`
-    * `:merge_group`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.{

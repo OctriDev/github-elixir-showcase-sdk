@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsUpdateOrgVariableRequest do
   @moduledoc """
-  The actions update org variable request object of the API.
-
   ## Fields
 
     * `:name` - The name of the variable.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestSynchronizePullRequestRequestedReviewersItem do
   @moduledoc """
-  The webhook pull request synchronize pull request requested reviewers item object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

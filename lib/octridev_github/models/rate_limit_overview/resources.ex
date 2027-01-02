@@ -2,25 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RateLimitOverview.Resources do
-  @moduledoc """
-  The resources object of the API.
-
-  ## Fields
-
-    * `:core`
-    * `:graphql`
-    * `:search`
-    * `:code_search`
-    * `:source_import`
-    * `:integration_manifest`
-    * `:actions_runner_registration`
-    * `:scim`
-    * `:dependency_snapshots`
-    * `:dependency_sbom`
-    * `:code_scanning_autofix`
-    * `:copilot_usage_records`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RateLimit
 

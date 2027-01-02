@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateOrUpdateFileContentsRequest do
   @moduledoc """
-  The repos create or update file contents request object of the API.
-
   ## Fields
 
     * `:message` - The commit message.

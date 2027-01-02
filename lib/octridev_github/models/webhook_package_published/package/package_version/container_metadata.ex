@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPackagePublished.Package.PackageVersion.ContainerMetadata do
-  @moduledoc """
-  The container metadata object of the API.
-
-  ## Fields
-
-    * `:labels`
-    * `:manifest`
-    * `:tag`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookPackagePublished.Package.PackageVersion.ContainerMetadata.Tag
 

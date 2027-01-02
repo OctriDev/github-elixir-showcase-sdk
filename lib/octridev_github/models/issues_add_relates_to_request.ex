@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddRelatesToRequest do
   @moduledoc """
-  The issues add relates to request object of the API.
-
   ## Fields
 
     * `:issue_id` - The id of the issue to mark as related to the current issue

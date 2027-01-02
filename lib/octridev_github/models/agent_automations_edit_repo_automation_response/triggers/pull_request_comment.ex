@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsEditRepoAutomationResponse.Triggers.PullRequestComment do
   @moduledoc """
-  The pull request comment object of the API.
-
   ## Fields
 
     * `:comment_types` - Pull request conversation and inline review comment types to match.

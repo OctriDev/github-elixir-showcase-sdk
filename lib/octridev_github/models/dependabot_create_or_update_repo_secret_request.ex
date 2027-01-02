@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependabotCreateOrUpdateRepoSecretRequest do
   @moduledoc """
-  The dependabot create or update repo secret request object of the API.
-
   ## Fields
 
     * `:encrypted_value` - Value for your secret, encrypted with

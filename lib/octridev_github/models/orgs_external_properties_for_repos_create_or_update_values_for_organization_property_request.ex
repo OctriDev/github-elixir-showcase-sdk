@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequest do
   @moduledoc """
-  The orgs external properties for repos create or update values for organization property request object of the API.
-
   ## Fields
 
     * `:repository_values` - The names of repositories and the values that the named external custom

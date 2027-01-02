@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingUsageReportUser.UsageItemsItem do
   @moduledoc """
-  The usage items item object of the API.
-
   ## Fields
 
     * `:date` - Date of the usage line item.

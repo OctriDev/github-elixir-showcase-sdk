@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAlertRule do
   @moduledoc """
-  The code scanning alert rule object of the API.
-
   ## Fields
 
     * `:id` - A unique identifier for the rule used to detect the alert.

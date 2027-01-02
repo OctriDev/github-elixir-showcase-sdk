@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Stargazer do
-  @moduledoc """
-  Stargazer
-
-  ## Fields
-
-    * `:starred_at`
-    * `:user`
-  """
+  @moduledoc "Stargazer"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NullableSimpleUser

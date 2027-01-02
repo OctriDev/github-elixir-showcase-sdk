@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsGenerateRunnerJitconfigForOrgRequest do
   @moduledoc """
-  The actions generate runner jitconfig for org request object of the API.
-
   ## Fields
 
     * `:name` - The name of the new runner.

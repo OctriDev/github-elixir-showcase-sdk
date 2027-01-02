@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SubIssuesSummary do
-  @moduledoc """
-  Sub-issues Summary
-
-  ## Fields
-
-    * `:total`
-    * `:completed`
-    * `:percent_completed`
-  """
+  @moduledoc "Sub-issues Summary"
 
   alias OctridevGithub.Internal.Codec
 

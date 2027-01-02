@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentSymlink do
-  @moduledoc """
-  An object describing a symlink
-
-  ## Fields
-
-    * `:type`
-    * `:target`
-    * `:size`
-    * `:name`
-    * `:path`
-    * `:sha`
-    * `:url`
-    * `:git_url`
-    * `:html_url`
-    * `:download_url`
-    * `:links`
-  """
+  @moduledoc "An object describing a symlink"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ContentSymlink.Links

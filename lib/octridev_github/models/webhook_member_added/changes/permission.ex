@@ -8,10 +8,6 @@ defmodule OctridevGithub.Models.WebhookMemberAdded.Changes.Permission do
   `read`. To determine the role assigned to the collaborator, use the
   `role_name` field instead, which will provide the full role name, including
   custom roles.
-
-  ## Fields
-
-    * `:to`
   """
 
   alias OctridevGithub.Internal.Codec

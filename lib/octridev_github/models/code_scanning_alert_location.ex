@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeScanningAlertLocation do
-  @moduledoc """
-  Describe a region within a file for the alert.
-
-  ## Fields
-
-    * `:path`
-    * `:start_line`
-    * `:end_line`
-    * `:start_column`
-    * `:end_column`
-  """
+  @moduledoc "Describe a region within a file for the alert."
 
   alias OctridevGithub.Internal.Codec
 

@@ -6,11 +6,6 @@ defmodule OctridevGithub.Models.RepositoryRuleCodeQuality do
   Choose which severity levels of code quality results should block pull request
   merges. When configured, a code quality analysis must be done on the pull
   request before the changes can be merged.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

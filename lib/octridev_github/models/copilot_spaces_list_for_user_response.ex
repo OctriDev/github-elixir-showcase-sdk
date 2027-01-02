@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesListForUserResponse do
   @moduledoc """
-  The copilot spaces list for user response object of the API.
-
   ## Fields
 
     * `:spaces` - The list of Copilot Spaces on this page of results.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAlertInstance.Message do
   @moduledoc """
-  The message object of the API.
-
   ## Fields
 
     * `:text`

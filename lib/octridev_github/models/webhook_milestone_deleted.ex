@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMilestoneDeleted do
-  @moduledoc """
-  milestone deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:milestone`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "milestone deleted event"
 
   alias OctridevGithub.Internal.Codec
 

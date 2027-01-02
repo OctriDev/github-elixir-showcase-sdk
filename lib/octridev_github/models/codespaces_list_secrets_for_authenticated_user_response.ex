@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesListSecretsForAuthenticatedUserResponse do
-  @moduledoc """
-  The codespaces list secrets for authenticated user response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:secrets`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodespacesSecret
 

@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentSubmodule do
-  @moduledoc """
-  An object describing a submodule
-
-  ## Fields
-
-    * `:type`
-    * `:submodule_git_url`
-    * `:size`
-    * `:name`
-    * `:path`
-    * `:sha`
-    * `:url`
-    * `:git_url`
-    * `:html_url`
-    * `:download_url`
-    * `:links`
-  """
+  @moduledoc "An object describing a submodule"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ContentSubmodule.Links

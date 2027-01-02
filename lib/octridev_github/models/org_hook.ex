@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgHook do
-  @moduledoc """
-  Org Hook
-
-  ## Fields
-
-    * `:id`
-    * `:url`
-    * `:ping_url`
-    * `:deliveries_url`
-    * `:name`
-    * `:events`
-    * `:active`
-    * `:config`
-    * `:updated_at`
-    * `:created_at`
-    * `:type`
-  """
+  @moduledoc "Org Hook"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.OrgHook.Config

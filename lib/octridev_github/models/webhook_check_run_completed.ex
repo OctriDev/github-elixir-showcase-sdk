@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCheckRunCompleted do
-  @moduledoc """
-  Check Run Completed Event
-
-  ## Fields
-
-    * `:action`
-    * `:check_run`
-    * `:installation`
-    * `:enterprise`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "Check Run Completed Event"
 
   alias OctridevGithub.Internal.Codec
 

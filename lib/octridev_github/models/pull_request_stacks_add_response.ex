@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestStacksAddResponse do
   @moduledoc """
-  The pull request stacks add response object of the API.
-
   ## Fields
 
     * `:id`

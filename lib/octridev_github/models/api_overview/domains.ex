@@ -2,21 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiOverview.Domains do
-  @moduledoc """
-  The domains object of the API.
-
-  ## Fields
-
-    * `:website`
-    * `:codespaces`
-    * `:copilot`
-    * `:packages`
-    * `:storage`
-    * `:actions`
-    * `:actions_inbound`
-    * `:artifact_attestations`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ApiOverview.Domains.{ActionsInbound, ArtifactAttestations}
 

@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisory.VulnerabilitiesItem do
-  @moduledoc """
-  The vulnerabilities item object of the API.
-
-  ## Fields
-
-    * `:first_patched_version`
-    * `:package`
-    * `:severity`
-    * `:vulnerable_version_range`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.FirstPatchedVersion
   alias OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisory.VulnerabilitiesItem.Package

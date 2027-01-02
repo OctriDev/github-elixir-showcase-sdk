@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphGenerateSbomReportResponse do
   @moduledoc """
-  The dependency graph generate sbom report response object of the API.
-
   ## Fields
 
     * `:sbom_url` - URL to poll for the SBOM export result.

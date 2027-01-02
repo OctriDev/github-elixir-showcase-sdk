@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateInformationAboutPagesSiteRequestSource do
   @moduledoc """
-  The repos update information about pages site request source object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

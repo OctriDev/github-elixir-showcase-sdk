@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMemberEdited.Changes.OldPermission do
   @moduledoc """
-  The old permission object of the API.
-
   ## Fields
 
     * `:from` - The previous permissions of the collaborator if the action was edited.

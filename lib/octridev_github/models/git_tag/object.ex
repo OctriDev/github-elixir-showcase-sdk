@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GitTag.Object do
-  @moduledoc """
-  The object object of the API.
-
-  ## Fields
-
-    * `:sha`
-    * `:type`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssueFieldValue.MultiSelectOptionsItem do
   @moduledoc """
-  The multi select options item object of the API.
-
   ## Fields
 
     * `:id` - Unique identifier for the option.

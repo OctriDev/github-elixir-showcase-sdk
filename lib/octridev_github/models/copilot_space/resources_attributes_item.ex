@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpace.ResourcesAttributesItem do
   @moduledoc """
-  The resources attributes item object of the API.
-
   ## Fields
 
     * `:id` - The unique identifier of the resource.

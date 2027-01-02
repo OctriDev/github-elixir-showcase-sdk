@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsUpdateItemForUserRequest do
   @moduledoc """
-  The projects update item for user request object of the API.
-
   ## Fields
 
     * `:fields` - A list of field updates to apply.

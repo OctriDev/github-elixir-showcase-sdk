@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.InteractionLimit do
-  @moduledoc """
-  Limit interactions to a specific type of user for a specified duration
-
-  ## Fields
-
-    * `:limit`
-    * `:expiry`
-  """
+  @moduledoc "Limit interactions to a specific type of user for a specified duration"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{InteractionExpiry, InteractionGroup}

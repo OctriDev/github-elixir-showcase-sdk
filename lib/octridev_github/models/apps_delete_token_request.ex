@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsDeleteTokenRequest do
   @moduledoc """
-  The apps delete token request object of the API.
-
   ## Fields
 
     * `:access_token` - The OAuth access token used to authenticate to the GitHub API.

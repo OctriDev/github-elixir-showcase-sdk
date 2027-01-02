@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueEventMilestone do
-  @moduledoc """
-  Issue Event Milestone
-
-  ## Fields
-
-    * `:title`
-  """
+  @moduledoc "Issue Event Milestone"
 
   alias OctridevGithub.Internal.Codec
 

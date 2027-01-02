@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableOrganizationSimple do
-  @moduledoc """
-  A GitHub organization.
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:repos_url`
-    * `:events_url`
-    * `:hooks_url`
-    * `:issues_url`
-    * `:members_url`
-    * `:public_members_url`
-    * `:avatar_url`
-    * `:description`
-  """
+  @moduledoc "A GitHub organization."
 
   alias OctridevGithub.Internal.Codec
 

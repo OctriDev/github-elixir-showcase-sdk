@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisory.VulnerabilitiesItem.Package do
-  @moduledoc """
-  The package object of the API.
-
-  ## Fields
-
-    * `:ecosystem`
-    * `:name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

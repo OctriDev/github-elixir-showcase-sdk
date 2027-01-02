@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsGetHostedRunnersMachineSpecsForOrgResponse do
-  @moduledoc """
-  The actions get hosted runners machine specs for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:machine_specs`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsHostedRunnerMachineSpec
 

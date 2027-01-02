@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueEventProjectCard do
-  @moduledoc """
-  Issue Event Project Card
-
-  ## Fields
-
-    * `:url`
-    * `:id`
-    * `:project_url`
-    * `:project_id`
-    * `:column_name`
-    * `:previous_column_name`
-  """
+  @moduledoc "Issue Event Project Card"
 
   alias OctridevGithub.Internal.Codec
 

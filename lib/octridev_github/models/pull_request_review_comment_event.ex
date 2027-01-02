@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestReviewCommentEvent do
-  @moduledoc """
-  PullRequestReviewCommentEvent
-
-  ## Fields
-
-    * `:action`
-    * `:pull_request`
-    * `:comment`
-  """
+  @moduledoc "PullRequestReviewCommentEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PullRequestMinimal

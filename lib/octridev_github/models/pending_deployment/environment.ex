@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PendingDeployment.Environment do
   @moduledoc """
-  The environment object of the API.
-
   ## Fields
 
     * `:id` - The id of the environment.

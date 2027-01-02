@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Licenses do
   @moduledoc "View various OSS licenses."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
   alias OctridevGithub.Models.{BasicError, License, LicenseContent, LicenseSimple}
 
@@ -56,6 +56,22 @@ defmodule OctridevGithub.Licenses do
   @spec get_all_commonly_used!(Client.t(), get_all_commonly_used_options()) :: [LicenseSimple.t()]
   def get_all_commonly_used!(%Client{} = client, opts \\ []) do
     client |> get_all_commonly_used(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `get_all_commonly_used/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Licenses.get_all_commonly_used_stream!()
+      |> Enum.take(100)
+  """
+  @spec get_all_commonly_used_stream!(Client.t(), get_all_commonly_used_options()) :: PageStream.t(LicenseSimple.t())
+  def get_all_commonly_used_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&get_all_commonly_used(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """

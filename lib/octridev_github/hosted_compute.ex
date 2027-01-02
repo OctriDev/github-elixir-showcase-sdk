@@ -4,7 +4,7 @@
 defmodule OctridevGithub.HostedCompute do
   @moduledoc "Manage hosted compute networking resources."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -67,6 +67,29 @@ defmodule OctridevGithub.HostedCompute do
           HostedComputeListNetworkConfigurationsForOrgResponse.t()
   def list_network_configurations_for_org!(%Client{} = client, org, opts \\ []) do
     client |> list_network_configurations_for_org(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_network_configurations_for_org/3` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.HostedCompute.list_network_configurations_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_network_configurations_for_org_stream!(
+          Client.t(),
+          String.t(),
+          list_network_configurations_for_org_options()
+        ) :: PageStream.t(NetworkConfiguration.t())
+  def list_network_configurations_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_network_configurations_for_org(client, org, &1), opts,
+      items: [:network_configurations],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

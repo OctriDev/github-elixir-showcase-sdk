@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TeamRoleAssignment.Permissions do
-  @moduledoc """
-  The permissions object of the API.
-
-  ## Fields
-
-    * `:pull`
-    * `:triage`
-    * `:push`
-    * `:maintain`
-    * `:admin`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsReviewPatGrantRequestsInBulkRequest do
   @moduledoc """
-  The orgs review pat grant requests in bulk request object of the API.
-
   ## Fields
 
     * `:pat_request_ids` - Unique identifiers of the requests for access via fine-grained personal

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleMergeQueue do
-  @moduledoc """
-  Merges must be performed via a merge queue.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Merges must be performed via a merge queue."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleMergeQueue.Parameters

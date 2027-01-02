@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsUpdateLegacyRequest do
   @moduledoc """
-  The teams update legacy request object of the API.
-
   ## Fields
 
     * `:name` - The name of the team.

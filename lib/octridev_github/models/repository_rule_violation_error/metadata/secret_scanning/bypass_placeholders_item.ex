@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleViolationError.Metadata.SecretScanning.BypassPlaceholdersItem do
-  @moduledoc """
-  The bypass placeholders item object of the API.
-
-  ## Fields
-
-    * `:placeholder_id`
-    * `:token_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

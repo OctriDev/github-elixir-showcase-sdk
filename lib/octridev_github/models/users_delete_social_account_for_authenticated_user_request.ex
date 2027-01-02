@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersDeleteSocialAccountForAuthenticatedUserRequest do
   @moduledoc """
-  The users delete social account for authenticated user request object of the API.
-
   ## Fields
 
     * `:account_urls` - Full URLs for the social media profiles to delete.

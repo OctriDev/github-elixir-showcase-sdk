@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsUpdateRequest do
   @moduledoc """
-  The orgs update request object of the API.
-
   ## Fields
 
     * `:billing_email` - Billing email address. This address is not publicized.

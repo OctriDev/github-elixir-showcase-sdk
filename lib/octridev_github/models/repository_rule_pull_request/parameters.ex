@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRulePullRequest.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:allowed_merge_methods` - Array of allowed merge methods. Allowed values include `merge`,

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProtectedBranch.RequiredPullRequestReviews do
   @moduledoc """
-  The required pull request reviews object of the API.
-
   ## Fields
 
     * `:url`

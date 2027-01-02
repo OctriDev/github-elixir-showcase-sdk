@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ChecksListForSuiteResponse do
-  @moduledoc """
-  The checks list for suite response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:check_runs`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CheckRun
 

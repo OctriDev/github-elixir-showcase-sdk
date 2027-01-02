@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.InstallationToken do
-  @moduledoc """
-  Authentication token for a GitHub App installed on a user or org.
-
-  ## Fields
-
-    * `:token`
-    * `:expires_at`
-    * `:permissions`
-    * `:repository_selection`
-    * `:repositories`
-    * `:single_file`
-    * `:has_multiple_single_files`
-    * `:single_file_paths`
-  """
+  @moduledoc "Authentication token for a GitHub App installed on a user or org."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{AppPermissions, Repository}

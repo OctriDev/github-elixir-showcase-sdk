@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAndAnalysis.Changes.From do
-  @moduledoc """
-  The from object of the API.
-
-  ## Fields
-
-    * `:security_and_analysis`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SecurityAndAnalysis
 

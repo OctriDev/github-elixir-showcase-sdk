@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemPullRequest do
   @moduledoc """
-  The item pull request object of the API.
-
   ## Fields
 
     * `:type`

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPackagePublished.Package.PackageVersion.NugetMetadataItem do
-  @moduledoc """
-  The nuget metadata item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:value`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateInvitationRequest do
   @moduledoc """
-  The orgs create invitation request object of the API.
-
   ## Fields
 
     * `:invitee_id` - **Required unless you provide `email`**. GitHub user ID for the person

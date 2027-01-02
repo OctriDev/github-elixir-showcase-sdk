@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest.CustomPropertiesItem do
   @moduledoc """
-  The custom properties item object of the API.
-
   ## Fields
 
     * `:property_name` - The name of the custom property to filter by.

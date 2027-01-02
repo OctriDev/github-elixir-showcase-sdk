@@ -5,10 +5,6 @@ defmodule OctridevGithub.Models.CopilotCancelCopilotSeatAssignmentForTeamsRespon
   @moduledoc """
   The total number of seats set to "pending cancellation" for members of the
   specified team(s).
-
-  ## Fields
-
-    * `:seats_cancelled`
   """
 
   alias OctridevGithub.Internal.Codec

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesReprioritizeSubIssueRequest do
   @moduledoc """
-  The issues reprioritize sub issue request object of the API.
-
   ## Fields
 
     * `:sub_issue_id` - The id of the sub-issue to reprioritize

@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleRequiredDeployments do
   @moduledoc """
   Choose which environments must be successfully deployed to before refs can be
   pushed into a ref that matches this rule.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

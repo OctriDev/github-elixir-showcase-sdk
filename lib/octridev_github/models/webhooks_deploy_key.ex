@@ -6,19 +6,6 @@ defmodule OctridevGithub.Models.WebhooksDeployKey do
   The [`deploy
   key`](https://docs.github.com/rest/deploy-keys/deploy-keys#get-a-deploy-key)
   resource.
-
-  ## Fields
-
-    * `:added_by`
-    * `:created_at`
-    * `:id`
-    * `:key`
-    * `:last_used`
-    * `:read_only`
-    * `:title`
-    * `:url`
-    * `:verified`
-    * `:enabled`
   """
 
   alias OctridevGithub.Internal.Codec

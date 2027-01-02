@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateArtifactDeploymentRecordResponse do
   @moduledoc """
-  The orgs create artifact deployment record response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of deployment records created

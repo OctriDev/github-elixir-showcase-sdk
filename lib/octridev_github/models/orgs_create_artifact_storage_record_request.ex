@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateArtifactStorageRecordRequest do
   @moduledoc """
-  The orgs create artifact storage record request object of the API.
-
   ## Fields
 
     * `:name` - The name of the artifact.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleMergeQueue.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:check_response_timeout_minutes` - Maximum time for a required status check to report a conclusion. After

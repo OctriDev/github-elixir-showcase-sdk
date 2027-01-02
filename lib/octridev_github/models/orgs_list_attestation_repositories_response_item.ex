@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgsListAttestationRepositoriesResponseItem do
-  @moduledoc """
-  The orgs list attestation repositories response item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

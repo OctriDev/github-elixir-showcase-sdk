@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRejected.WorkflowRun.PullRequestsItem.Base do
   @moduledoc """
-  The base object of the API.
-
   ## Fields
 
     * `:ref`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateOrgRulesetRequest do
   @moduledoc """
-  The repos create org ruleset request object of the API.
-
   ## Fields
 
     * `:name` - The name of the ruleset.

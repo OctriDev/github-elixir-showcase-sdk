@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsCreateViewForOrgRequest do
   @moduledoc """
-  The projects create view for org request object of the API.
-
   ## Fields
 
     * `:name` - The name of the view.

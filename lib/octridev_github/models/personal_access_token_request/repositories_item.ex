@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PersonalAccessTokenRequest.RepositoriesItem do
   @moduledoc """
-  The repositories item object of the API.
-
   ## Fields
 
     * `:full_name`

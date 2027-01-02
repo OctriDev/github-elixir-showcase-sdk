@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRulesetConditionsRepositoryNameTarget.RepositoryName do
   @moduledoc """
-  The repository name object of the API.
-
   ## Fields
 
     * `:include` - Array of repository names or patterns to include. One of these patterns

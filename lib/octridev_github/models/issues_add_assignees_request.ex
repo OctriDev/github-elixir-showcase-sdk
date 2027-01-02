@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddAssigneesRequest do
   @moduledoc """
-  The issues add assignees request object of the API.
-
   ## Fields
 
     * `:assignees` - Usernames of people to assign this issue to. _NOTE: Only users with push

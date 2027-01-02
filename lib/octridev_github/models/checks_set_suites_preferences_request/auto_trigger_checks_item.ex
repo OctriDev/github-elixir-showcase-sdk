@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksSetSuitesPreferencesRequest.AutoTriggerChecksItem do
   @moduledoc """
-  The auto trigger checks item object of the API.
-
   ## Fields
 
     * `:app_id` - The `id` of the GitHub App.

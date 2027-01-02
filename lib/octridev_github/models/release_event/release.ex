@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReleaseEvent.Release do
   @moduledoc """
-  The release object of the API.
-
   ## Fields
 
     * `:url`

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullsMergeConflictError do
-  @moduledoc """
-  The pulls merge conflict error object of the API.
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

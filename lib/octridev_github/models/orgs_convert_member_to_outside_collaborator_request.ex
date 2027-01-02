@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsConvertMemberToOutsideCollaboratorRequest do
   @moduledoc """
-  The orgs convert member to outside collaborator request object of the API.
-
   ## Fields
 
     * `:async` - When set to `true`, the request will be performed asynchronously.

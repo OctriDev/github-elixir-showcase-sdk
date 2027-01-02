@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Root do
   @moduledoc """
-  The root object of the API.
-
   ## Fields
 
     * `:current_user_url`

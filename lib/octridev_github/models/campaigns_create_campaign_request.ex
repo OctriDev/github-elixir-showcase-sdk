@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CampaignsCreateCampaignRequest do
   @moduledoc """
-  The campaigns create campaign request object of the API.
-
   ## Fields
 
     * `:name` - The name of the campaign

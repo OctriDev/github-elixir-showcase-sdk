@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgsListAppInstallationsResponse do
-  @moduledoc """
-  The orgs list app installations response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:installations`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Installation
 

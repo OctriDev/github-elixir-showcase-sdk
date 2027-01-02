@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsMergeAsyncRequest do
   @moduledoc """
-  The pulls merge async request object of the API.
-
   ## Fields
 
     * `:commit_title` - Title for the automatic commit message. Only supported for direct

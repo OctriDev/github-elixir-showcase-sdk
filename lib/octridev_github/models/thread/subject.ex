@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Thread.Subject do
-  @moduledoc """
-  The subject object of the API.
-
-  ## Fields
-
-    * `:title`
-    * `:url`
-    * `:latest_comment_url`
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

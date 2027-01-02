@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Commit.Stats do
-  @moduledoc """
-  The stats object of the API.
-
-  ## Fields
-
-    * `:additions`
-    * `:deletions`
-    * `:total`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotCancelCopilotSeatAssignmentForUsersRequest do
   @moduledoc """
-  The copilot cancel copilot seat assignment for users request object of the API.
-
   ## Fields
 
     * `:selected_usernames` - The usernames of the organization members for which to revoke access to

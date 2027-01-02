@@ -2,47 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesClosed.Issue do
-  @moduledoc """
-  The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
-
-  ## Fields
-
-    * `:active_lock_reason`
-    * `:assignee`
-    * `:assignees`
-    * `:author_association`
-    * `:body`
-    * `:closed_at`
-    * `:comments`
-    * `:comments_url`
-    * `:created_at`
-    * `:draft`
-    * `:events_url`
-    * `:html_url`
-    * `:id`
-    * `:labels`
-    * `:labels_url`
-    * `:locked`
-    * `:milestone`
-    * `:node_id`
-    * `:number`
-    * `:performed_via_github_app`
-    * `:pull_request`
-    * `:reactions`
-    * `:repository_url`
-    * `:pinned_comment`
-    * `:sub_issues_summary`
-    * `:issue_dependencies_summary`
-    * `:issue_field_values`
-    * `:state`
-    * `:state_reason`
-    * `:timeline_url`
-    * `:title`
-    * `:type`
-    * `:updated_at`
-    * `:url`
-    * `:user`
-  """
+  @moduledoc "The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself."
 
   alias OctridevGithub.Internal.Codec
 

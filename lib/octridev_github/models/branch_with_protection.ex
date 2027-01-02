@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchWithProtection do
-  @moduledoc """
-  Branch With Protection
-
-  ## Fields
-
-    * `:name`
-    * `:commit`
-    * `:links`
-    * `:protected`
-    * `:protection`
-    * `:protection_url`
-    * `:pattern`
-    * `:required_approving_review_count`
-  """
+  @moduledoc "Branch With Protection"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{BranchProtection, Commit}

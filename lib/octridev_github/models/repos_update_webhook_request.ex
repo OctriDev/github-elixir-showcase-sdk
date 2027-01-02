@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateWebhookRequest do
   @moduledoc """
-  The repos update webhook request object of the API.
-
   ## Fields
 
     * `:config`

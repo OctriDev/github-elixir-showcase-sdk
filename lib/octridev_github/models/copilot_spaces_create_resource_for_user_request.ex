@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesCreateResourceForUserRequest do
   @moduledoc """
-  The copilot spaces create resource for user request object of the API.
-
   ## Fields
 
     * `:resource_type` - The type of resource to create.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependabotUpdateRepositoryAccessForOrgRequest do
   @moduledoc """
-  The dependabot update repository access for org request object of the API.
-
   ## Fields
 
     * `:repository_ids_to_add` - List of repository IDs to add.

@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Migrations do
   @moduledoc "Move projects to or from GitHub."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -73,6 +73,21 @@ defmodule OctridevGithub.Migrations do
   @spec list_for_org!(Client.t(), String.t(), list_for_org_options()) :: [Migration.t()]
   def list_for_org!(%Client{} = client, org, opts \\ []) do
     client |> list_for_org(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_org/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Migrations.list_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_for_org_stream!(Client.t(), String.t(), list_for_org_options()) :: PageStream.t(Migration.t())
+  def list_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_for_org(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -324,6 +339,23 @@ defmodule OctridevGithub.Migrations do
   @spec list_repos_for_org!(Client.t(), String.t(), integer(), list_repos_for_org_options()) :: [MinimalRepository.t()]
   def list_repos_for_org!(%Client{} = client, org, migration_id, opts \\ []) do
     client |> list_repos_for_org(org, migration_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repos_for_org/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Migrations.list_repos_for_org_stream!("org", 1)
+      |> Enum.take(100)
+  """
+  @spec list_repos_for_org_stream!(Client.t(), String.t(), integer(), list_repos_for_org_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_repos_for_org_stream!(%Client{} = client, org, migration_id, opts \\ []) do
+    PageStream.new(&list_repos_for_org(client, org, migration_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -671,6 +703,26 @@ defmodule OctridevGithub.Migrations do
   end
 
   @doc """
+  The items of `get_commit_authors/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Migrations.get_commit_authors_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec get_commit_authors_stream!(Client.t(), String.t(), String.t(), get_commit_authors_options()) ::
+          PageStream.t(PorterAuthor.t())
+  def get_commit_authors_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&get_commit_authors(client, owner, repo, &1), opts,
+      items: [],
+      next: {:cursor, :since, [last_item: [:id]]}
+    )
+  end
+
+  @doc """
   Updates the Git identity mapped to a commit author in an imported repository.
   Use `email` and `name` to change the author's identity before pushing new
   commits. This operation is closing down and will be removed on April 12, 2024.
@@ -887,6 +939,23 @@ defmodule OctridevGithub.Migrations do
   @spec list_for_authenticated_user!(Client.t(), list_for_authenticated_user_options()) :: [Migration.t()]
   def list_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Migrations.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(Migration.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1184,5 +1253,25 @@ defmodule OctridevGithub.Migrations do
         ]
   def list_repos_for_authenticated_user!(%Client{} = client, migration_id, opts \\ []) do
     client |> list_repos_for_authenticated_user(migration_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repos_for_authenticated_user/3` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Migrations.list_repos_for_authenticated_user_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_repos_for_authenticated_user_stream!(Client.t(), integer(), list_repos_for_authenticated_user_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_repos_for_authenticated_user_stream!(%Client{} = client, migration_id, opts \\ []) do
+    PageStream.new(&list_repos_for_authenticated_user(client, migration_id, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 end

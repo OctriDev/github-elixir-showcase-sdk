@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2StatusUpdateEdited.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:body`
-    * `:status`
-    * `:start_date`
-    * `:target_date`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectsV2StatusUpdateEdited.Changes.{Body, StartDate, Status, TargetDate}
 

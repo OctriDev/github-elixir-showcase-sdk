@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddLabelsRequestObject.LabelsItemObject do
   @moduledoc """
-  The labels item object object of the API.
-
   ## Fields
 
     * `:name` - The name of the label to add.

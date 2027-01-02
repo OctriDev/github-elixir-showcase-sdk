@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesCreateForUserRequest do
   @moduledoc """
-  The copilot spaces create for user request object of the API.
-
   ## Fields
 
     * `:name` - The name of the Copilot Space.

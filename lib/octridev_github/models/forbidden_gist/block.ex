@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ForbiddenGist.Block do
-  @moduledoc """
-  The block object of the API.
-
-  ## Fields
-
-    * `:reason`
-    * `:created_at`
-    * `:html_url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

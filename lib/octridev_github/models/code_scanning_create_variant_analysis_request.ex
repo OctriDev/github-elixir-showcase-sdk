@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningCreateVariantAnalysisRequest do
   @moduledoc """
-  The code scanning create variant analysis request object of the API.
-
   ## Fields
 
     * `:language`
