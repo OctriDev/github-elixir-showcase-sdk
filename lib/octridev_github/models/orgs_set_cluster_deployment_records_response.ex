@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsSetClusterDeploymentRecordsResponse do
   @moduledoc """
-  The orgs set cluster deployment records response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of deployment records created

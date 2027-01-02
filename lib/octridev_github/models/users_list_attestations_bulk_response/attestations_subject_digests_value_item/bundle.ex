@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.UsersListAttestationsBulkResponse.AttestationsSubjectDigestsValueItem.Bundle do
-  @moduledoc """
-  The bundle of the attestation.
-
-  ## Fields
-
-    * `:media_type`
-    * `:verification_material`
-    * `:dsse_envelope`
-  """
+  @moduledoc "The bundle of the attestation."
 
   alias OctridevGithub.Internal.Codec
 

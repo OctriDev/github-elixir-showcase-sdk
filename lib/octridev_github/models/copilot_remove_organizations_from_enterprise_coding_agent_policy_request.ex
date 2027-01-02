@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest do
   @moduledoc """
-  The copilot remove organizations from enterprise coding agent policy request object of the API.
-
   ## Fields
 
     * `:organizations` - List of organization logins within the enterprise to disable Copilot

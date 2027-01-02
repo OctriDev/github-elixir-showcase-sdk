@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecurityAndAnalysis do
   @moduledoc """
-  The security and analysis object of the API.
-
   ## Fields
 
     * `:advanced_security` - Enable or disable GitHub Advanced Security for the repository. For

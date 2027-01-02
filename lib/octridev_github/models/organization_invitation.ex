@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrganizationInvitation do
-  @moduledoc """
-  Organization Invitation
-
-  ## Fields
-
-    * `:id`
-    * `:login`
-    * `:email`
-    * `:role`
-    * `:created_at`
-    * `:failed_at`
-    * `:failed_reason`
-    * `:inviter`
-    * `:team_count`
-    * `:node_id`
-    * `:invitation_teams_url`
-    * `:invitation_source`
-  """
+  @moduledoc "Organization Invitation"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SimpleUser

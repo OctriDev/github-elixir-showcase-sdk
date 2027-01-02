@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleCodeCoverage.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:max_coverage_drop` - The maximum percentage points that line coverage may drop relative to

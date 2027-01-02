@@ -2,25 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentTree do
-  @moduledoc """
-  Content Tree
-
-  ## Fields
-
-    * `:type`
-    * `:size`
-    * `:name`
-    * `:path`
-    * `:sha`
-    * `:content`
-    * `:url`
-    * `:git_url`
-    * `:html_url`
-    * `:download_url`
-    * `:entries`
-    * `:encoding`
-    * `:links`
-  """
+  @moduledoc "Content Tree"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ContentTree.{EntriesItem, Links}

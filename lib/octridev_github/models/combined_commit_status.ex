@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CombinedCommitStatus do
-  @moduledoc """
-  Combined Commit Status
-
-  ## Fields
-
-    * `:state`
-    * `:statuses`
-    * `:sha`
-    * `:total_count`
-    * `:repository`
-    * `:commit_url`
-    * `:url`
-  """
+  @moduledoc "Combined Commit Status"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{MinimalRepository, SimpleCommitStatus}

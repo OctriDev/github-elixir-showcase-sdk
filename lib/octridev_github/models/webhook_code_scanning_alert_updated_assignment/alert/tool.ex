@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookCodeScanningAlertUpdatedAssignment.Alert.Tool do
   @moduledoc """
-  The tool object of the API.
-
   ## Fields
 
     * `:name` - The name of the tool used to generate the code scanning analysis alert.

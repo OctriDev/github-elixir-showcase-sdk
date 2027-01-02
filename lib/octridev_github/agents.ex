@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Agents do
   @moduledoc "Endpoints for Agents secrets and variables."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -27,6 +27,7 @@ defmodule OctridevGithub.Agents do
     AgentsSetSelectedReposForOrgVariableRequest,
     AgentsUpdateOrgVariableRequest,
     AgentsUpdateRepoVariableRequest,
+    MinimalRepository,
     OrganizationActionsSecret,
     OrganizationActionsVariable
   }
@@ -79,6 +80,22 @@ defmodule OctridevGithub.Agents do
   @spec list_org_secrets!(Client.t(), String.t(), list_org_secrets_options()) :: AgentsListOrgSecretsResponse.t()
   def list_org_secrets!(%Client{} = client, org, opts \\ []) do
     client |> list_org_secrets(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_secrets/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_org_secrets_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_secrets_stream!(Client.t(), String.t(), list_org_secrets_options()) ::
+          PageStream.t(OrganizationActionsSecret.t())
+  def list_org_secrets_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_secrets(client, org, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """
@@ -323,6 +340,30 @@ defmodule OctridevGithub.Agents do
   end
 
   @doc """
+  The items of `list_selected_repos_for_org_secret/4` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_selected_repos_for_org_secret_stream!("org", "Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_selected_repos_for_org_secret_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_selected_repos_for_org_secret_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_selected_repos_for_org_secret_stream!(%Client{} = client, org, secret_name, opts \\ []) do
+    PageStream.new(&list_selected_repos_for_org_secret(client, org, secret_name, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Replaces all repositories for an organization secret when the `visibility` for
   repository access is set to `selected`. The visibility is set when you [Create
   or update an organization
@@ -542,6 +583,23 @@ defmodule OctridevGithub.Agents do
   @spec list_org_variables!(Client.t(), String.t(), list_org_variables_options()) :: AgentsListOrgVariablesResponse.t()
   def list_org_variables!(%Client{} = client, org, opts \\ []) do
     client |> list_org_variables(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_variables/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_org_variables_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_variables_stream!(Client.t(), String.t(), list_org_variables_options()) ::
+          PageStream.t(OrganizationActionsVariable.t())
+  def list_org_variables_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_variables(client, org, &1), opts, items: [:variables], next: {:page, :page, []})
   end
 
   @doc """
@@ -801,6 +859,30 @@ defmodule OctridevGithub.Agents do
   end
 
   @doc """
+  The items of `list_selected_repos_for_org_variable/4` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_selected_repos_for_org_variable_stream!("org", "Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_selected_repos_for_org_variable_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_selected_repos_for_org_variable_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_selected_repos_for_org_variable_stream!(%Client{} = client, org, name, opts \\ []) do
+    PageStream.new(&list_selected_repos_for_org_variable(client, org, name, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Replaces all repositories for an organization agent variable that is available
   to selected repositories. Organization variables that are available to
   selected repositories have their `visibility` field set to `selected`.
@@ -1033,6 +1115,30 @@ defmodule OctridevGithub.Agents do
     client |> list_repo_organization_secrets(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_repo_organization_secrets/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_repo_organization_secrets_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_organization_secrets_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_repo_organization_secrets_options()
+        ) :: PageStream.t(ActionsSecret.t())
+  def list_repo_organization_secrets_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_organization_secrets(client, owner, repo, &1), opts,
+      items: [:secrets],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_repo_organization_variables/4`."
   @type list_repo_organization_variables_options :: [
           per_page: integer(),
@@ -1094,6 +1200,30 @@ defmodule OctridevGithub.Agents do
     client |> list_repo_organization_variables(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_repo_organization_variables/4` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_repo_organization_variables_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_organization_variables_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_repo_organization_variables_options()
+        ) :: PageStream.t(ActionsVariable.t())
+  def list_repo_organization_variables_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_organization_variables(client, owner, repo, &1), opts,
+      items: [:variables],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_repo_secrets/4`."
   @type list_repo_secrets_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -1146,6 +1276,23 @@ defmodule OctridevGithub.Agents do
           AgentsListRepoSecretsResponse.t()
   def list_repo_secrets!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_secrets(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_secrets/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_repo_secrets_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_secrets_stream!(Client.t(), String.t(), String.t(), list_repo_secrets_options()) ::
+          PageStream.t(ActionsSecret.t())
+  def list_repo_secrets_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_secrets(client, owner, repo, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """
@@ -1384,6 +1531,23 @@ defmodule OctridevGithub.Agents do
           AgentsListRepoVariablesResponse.t()
   def list_repo_variables!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_variables(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_variables/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Agents.list_repo_variables_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_variables_stream!(Client.t(), String.t(), String.t(), list_repo_variables_options()) ::
+          PageStream.t(ActionsVariable.t())
+  def list_repo_variables_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_variables(client, owner, repo, &1), opts, items: [:variables], next: {:page, :page, []})
   end
 
   @doc """

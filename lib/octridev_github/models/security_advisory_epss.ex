@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.SecurityAdvisoryEpss do
   @moduledoc """
   The EPSS scores as calculated by the [Exploit Prediction Scoring
   System](https://www.first.org/epss).
-
-  ## Fields
-
-    * `:percentage`
-    * `:percentile`
   """
 
   alias OctridevGithub.Internal.Codec

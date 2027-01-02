@@ -2,22 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMarketplacePurchasePendingChangeCancelled.MarketplacePurchase.Plan do
-  @moduledoc """
-  The plan object of the API.
-
-  ## Fields
-
-    * `:bullets`
-    * `:description`
-    * `:has_free_trial`
-    * `:id`
-    * `:monthly_price_in_cents`
-    * `:name`
-    * `:price_model`
-    * `:unit_name`
-    * `:yearly_price_in_cents`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

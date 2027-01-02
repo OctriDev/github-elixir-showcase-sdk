@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsHostedRunnerLimits do
   @moduledoc """
-  The actions hosted runner limits object of the API.
-
   ## Fields
 
     * `:public_ips` - Provides details of static public IP limits for GitHub-hosted Hosted

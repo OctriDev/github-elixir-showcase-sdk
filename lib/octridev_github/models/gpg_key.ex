@@ -2,27 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GpgKey do
-  @moduledoc """
-  A unique encryption key
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:primary_key_id`
-    * `:key_id`
-    * `:public_key`
-    * `:emails`
-    * `:subkeys`
-    * `:can_sign`
-    * `:can_encrypt_comms`
-    * `:can_encrypt_storage`
-    * `:can_certify`
-    * `:created_at`
-    * `:expires_at`
-    * `:revoked`
-    * `:raw_key`
-  """
+  @moduledoc "A unique encryption key"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GpgKey.{EmailsItem, SubkeysItem}

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersAddSocialAccountForAuthenticatedUserRequest do
   @moduledoc """
-  The users add social account for authenticated user request object of the API.
-
   ## Fields
 
     * `:account_urls` - Full URLs for the social media profiles to add.

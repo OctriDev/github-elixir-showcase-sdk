@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningLocation do
   @moduledoc """
-  The secret scanning location object of the API.
-
   ## Fields
 
     * `:type` - The location type. Because secrets may be found in different types of

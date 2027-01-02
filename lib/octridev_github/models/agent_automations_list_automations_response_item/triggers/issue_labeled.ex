@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListAutomationsResponseItem.Triggers.IssueLabeled do
   @moduledoc """
-  The issue labeled object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

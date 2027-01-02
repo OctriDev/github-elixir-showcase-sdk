@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleCopilotCodeReview do
   @moduledoc """
   Request Copilot code review for new pull requests automatically if the author
   has access to Copilot code review and AI credits.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

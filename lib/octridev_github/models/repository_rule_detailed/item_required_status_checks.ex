@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemRequiredStatusChecks do
   @moduledoc """
-  The item required status checks object of the API.
-
   ## Fields
 
     * `:type`

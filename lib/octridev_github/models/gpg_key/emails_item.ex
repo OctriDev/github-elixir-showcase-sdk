@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GpgKey.EmailsItem do
-  @moduledoc """
-  The emails item object of the API.
-
-  ## Fields
-
-    * `:email`
-    * `:verified`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

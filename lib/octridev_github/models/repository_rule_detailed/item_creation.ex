@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCreation do
   @moduledoc """
-  The item creation object of the API.
-
   ## Fields
 
     * `:type`

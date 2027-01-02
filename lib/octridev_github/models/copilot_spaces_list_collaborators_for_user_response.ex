@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesListCollaboratorsForUserResponse do
   @moduledoc """
-  The copilot spaces list collaborators for user response object of the API.
-
   ## Fields
 
     * `:collaborators` - The list of collaborators for this Copilot Space.

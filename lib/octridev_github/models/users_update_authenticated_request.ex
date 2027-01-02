@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersUpdateAuthenticatedRequest do
   @moduledoc """
-  The users update authenticated request object of the API.
-
   ## Fields
 
     * `:name` - The new name of the user.

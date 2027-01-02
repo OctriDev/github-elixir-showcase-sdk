@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReviewDismissedIssueEvent.DismissedReview do
-  @moduledoc """
-  The dismissed review object of the API.
-
-  ## Fields
-
-    * `:state`
-    * `:review_id`
-    * `:dismissal_message`
-    * `:dismissal_commit_id`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

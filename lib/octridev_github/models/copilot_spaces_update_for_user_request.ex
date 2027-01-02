@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesUpdateForUserRequest do
   @moduledoc """
-  The copilot spaces update for user request object of the API.
-
   ## Fields
 
     * `:name` - The name of the Copilot Space.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecurityDetachConfigurationRequest do
   @moduledoc """
-  The code security detach configuration request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - An array of repository IDs to detach from configurations. Up to 250 IDs

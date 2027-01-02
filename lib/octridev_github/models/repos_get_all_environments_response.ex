@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposGetAllEnvironmentsResponse do
   @moduledoc """
-  The repos get all environments response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of environments in this repository

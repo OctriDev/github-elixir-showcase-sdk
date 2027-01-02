@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookBranchProtectionRuleEdited.Changes.RequiredStatusChecksEnforcementLevel do
-  @moduledoc """
-  The required status checks enforcement level object of the API.
-
-  ## Fields
-
-    * `:from`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

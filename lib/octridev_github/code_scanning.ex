@@ -4,7 +4,7 @@
 defmodule OctridevGithub.CodeScanning do
   @moduledoc "Retrieve code scanning alerts from a repository."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -257,6 +257,23 @@ defmodule OctridevGithub.CodeScanning do
   end
 
   @doc """
+  The items of `list_alerts_for_org/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.CodeScanning.list_alerts_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_alerts_for_org_stream!(Client.t(), String.t(), list_alerts_for_org_options()) ::
+          PageStream.t(CodeScanningOrganizationAlertItems.t())
+  def list_alerts_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_alerts_for_org(client, org, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Gets whether AI Scan is enabled for a repository.
 
   OAuth app tokens and personal access tokens (classic) need the
@@ -481,6 +498,23 @@ defmodule OctridevGithub.CodeScanning do
         ]
   def list_alerts_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_alerts_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_alerts_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.CodeScanning.list_alerts_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_alerts_for_repo_stream!(Client.t(), String.t(), String.t(), list_alerts_for_repo_options()) ::
+          PageStream.t(CodeScanningAlertItems.t())
+  def list_alerts_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_alerts_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -835,6 +869,26 @@ defmodule OctridevGithub.CodeScanning do
     client |> list_alert_instances(owner, repo, alert_number, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_alert_instances/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.CodeScanning.list_alert_instances_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_alert_instances_stream!(Client.t(), String.t(), String.t(), integer(), list_alert_instances_options()) ::
+          PageStream.t(CodeScanningAlertInstanceList.t())
+  def list_alert_instances_stream!(%Client{} = client, owner, repo, alert_number, opts \\ []) do
+    PageStream.new(&list_alert_instances(client, owner, repo, alert_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_recent_analyses/4`."
   @type list_recent_analyses_options :: [
           tool_name: String.t(),
@@ -945,6 +999,23 @@ defmodule OctridevGithub.CodeScanning do
         ]
   def list_recent_analyses!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_recent_analyses(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_recent_analyses/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.CodeScanning.list_recent_analyses_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_recent_analyses_stream!(Client.t(), String.t(), String.t(), list_recent_analyses_options()) ::
+          PageStream.t(CodeScanningAnalysis.t())
+  def list_recent_analyses_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_recent_analyses(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """

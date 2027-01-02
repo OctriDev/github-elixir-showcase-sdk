@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GistsUpdateRequest.FilesValue do
   @moduledoc """
-  The files value object of the API.
-
   ## Fields
 
     * `:content` - The new content of the file.

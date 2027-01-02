@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SearchIssuesAndPullRequestsResponse do
   @moduledoc """
-  The search issues and pull requests response object of the API.
-
   ## Fields
 
     * `:total_count`

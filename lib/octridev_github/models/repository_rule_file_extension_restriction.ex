@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleFileExtensionRestriction do
   @moduledoc """
   Prevent commits that include files with specified file extensions from being
   pushed to the commit graph.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

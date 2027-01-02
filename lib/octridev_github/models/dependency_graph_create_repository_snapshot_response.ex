@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphCreateRepositorySnapshotResponse do
   @moduledoc """
-  The dependency graph create repository snapshot response object of the API.
-
   ## Fields
 
     * `:id` - ID of the created snapshot.

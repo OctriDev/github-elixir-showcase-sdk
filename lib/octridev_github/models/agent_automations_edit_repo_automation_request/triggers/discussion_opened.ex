@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsEditRepoAutomationRequest.Triggers.DiscussionOpened do
   @moduledoc """
-  The discussion opened object of the API.
-
   ## Fields
 
     * `:categories` - Discussion category names matched case-insensitively.

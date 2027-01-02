@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Actor do
-  @moduledoc """
-  Actor
-
-  ## Fields
-
-    * `:id`
-    * `:login`
-    * `:display_login`
-    * `:gravatar_id`
-    * `:url`
-    * `:avatar_url`
-  """
+  @moduledoc "Actor"
 
   alias OctridevGithub.Internal.Codec
 

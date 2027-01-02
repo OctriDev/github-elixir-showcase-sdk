@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeScanningAutofix do
-  @moduledoc """
-  The code scanning autofix object of the API.
-
-  ## Fields
-
-    * `:status`
-    * `:description`
-    * `:started_at`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeScanningAutofixStatus
 

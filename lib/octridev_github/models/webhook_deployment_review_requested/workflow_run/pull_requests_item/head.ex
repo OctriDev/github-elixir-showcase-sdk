@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRequested.WorkflowRun.PullRequestsItem.Head do
   @moduledoc """
-  The head object of the API.
-
   ## Fields
 
     * `:ref`

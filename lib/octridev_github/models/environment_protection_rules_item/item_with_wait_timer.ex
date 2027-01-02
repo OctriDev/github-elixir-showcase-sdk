@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.EnvironmentProtectionRulesItem.ItemWithWaitTimer do
-  @moduledoc """
-  The item with wait timer object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:type`
-    * `:wait_timer`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

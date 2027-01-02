@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Verification do
-  @moduledoc """
-  Verification
-
-  ## Fields
-
-    * `:verified`
-    * `:reason`
-    * `:payload`
-    * `:signature`
-    * `:verified_at`
-  """
+  @moduledoc "Verification"
 
   alias OctridevGithub.Internal.Codec
 

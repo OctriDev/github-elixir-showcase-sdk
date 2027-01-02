@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContributorActivity.WeeksItem do
-  @moduledoc """
-  The weeks item object of the API.
-
-  ## Fields
-
-    * `:w`
-    * `:a`
-    * `:d`
-    * `:c`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesFieldRemoved.IssueFieldValue.Option do
-  @moduledoc """
-  The selected option details. Present for single_select field types.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:color`
-    * `:description`
-  """
+  @moduledoc "The selected option details. Present for single_select field types."
 
   alias OctridevGithub.Internal.Codec
 

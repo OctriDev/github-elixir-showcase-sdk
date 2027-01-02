@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PackageVersion.Metadata.Docker do
-  @moduledoc """
-  Docker Metadata
-
-  ## Fields
-
-    * `:tag`
-  """
+  @moduledoc "Docker Metadata"
 
   alias OctridevGithub.Internal.Codec
 

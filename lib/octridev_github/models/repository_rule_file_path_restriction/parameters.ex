@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleFilePathRestriction.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:restricted_file_paths` - The file paths that are restricted from being pushed to the commit

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsStartImportRequest do
   @moduledoc """
-  The migrations start import request object of the API.
-
   ## Fields
 
     * `:vcs_url` - The URL of the originating repository.

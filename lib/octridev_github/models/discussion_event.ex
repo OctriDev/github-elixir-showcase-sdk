@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.DiscussionEvent do
-  @moduledoc """
-  DiscussionEvent
-
-  ## Fields
-
-    * `:action`
-    * `:discussion`
-  """
+  @moduledoc "DiscussionEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Discussion

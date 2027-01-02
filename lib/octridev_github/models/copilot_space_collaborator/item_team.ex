@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpaceCollaborator.ItemTeam do
   @moduledoc """
-  The item team object of the API.
-
   ## Fields
 
     * `:actor_type` - The collaborator actor type.

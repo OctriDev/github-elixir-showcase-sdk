@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookLabelEdited.Changes.Color do
   @moduledoc """
-  The color object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the color if the action was `edited`.

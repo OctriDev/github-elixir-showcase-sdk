@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsUpdateHostedRunnerForOrgRequest do
   @moduledoc """
-  The actions update hosted runner for org request object of the API.
-
   ## Fields
 
     * `:name` - Name of the runner. Must be between 1 and 64 characters and may only

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WorkflowUsage do
-  @moduledoc """
-  Workflow Usage
-
-  ## Fields
-
-    * `:billable`
-  """
+  @moduledoc "Workflow Usage"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WorkflowUsage.Billable

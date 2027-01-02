@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Manifest do
   @moduledoc """
-  The manifest object of the API.
-
   ## Fields
 
     * `:name` - The name of the manifest.

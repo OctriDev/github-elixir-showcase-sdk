@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleWorkflows do
   @moduledoc """
   Require all changes made to a targeted branch to pass the specified workflows
   before they can be merged.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

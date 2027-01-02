@@ -2,26 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitComment do
-  @moduledoc """
-  Commit Comment
-
-  ## Fields
-
-    * `:html_url`
-    * `:url`
-    * `:id`
-    * `:node_id`
-    * `:body`
-    * `:path`
-    * `:position`
-    * `:line`
-    * `:commit_id`
-    * `:user`
-    * `:created_at`
-    * `:updated_at`
-    * `:author_association`
-    * `:reactions`
-  """
+  @moduledoc "Commit Comment"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{AuthorAssociation, NullableSimpleUser, ReactionRollup}

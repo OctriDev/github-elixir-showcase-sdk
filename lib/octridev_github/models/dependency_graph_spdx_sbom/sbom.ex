@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphSpdxSbom.Sbom do
   @moduledoc """
-  The sbom object of the API.
-
   ## Fields
 
     * `:spdxid` - The SPDX identifier for the SPDX document.

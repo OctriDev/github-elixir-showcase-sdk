@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksWorkflow do
-  @moduledoc """
-  Workflow
-
-  ## Fields
-
-    * `:badge_url`
-    * `:created_at`
-    * `:html_url`
-    * `:id`
-    * `:name`
-    * `:node_id`
-    * `:path`
-    * `:state`
-    * `:updated_at`
-    * `:url`
-  """
+  @moduledoc "Workflow"
 
   alias OctridevGithub.Internal.Codec
 

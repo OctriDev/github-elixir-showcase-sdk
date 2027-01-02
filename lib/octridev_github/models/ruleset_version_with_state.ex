@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RulesetVersionWithState do
   @moduledoc """
-  The ruleset version with state object of the API.
-
   ## Fields
 
     * `:version_id` - The ID of the previous version of the ruleset

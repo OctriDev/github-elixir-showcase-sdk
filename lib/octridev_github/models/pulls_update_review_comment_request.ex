@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsUpdateReviewCommentRequest do
   @moduledoc """
-  The pulls update review comment request object of the API.
-
   ## Fields
 
     * `:body` - The text of the reply to the review comment.

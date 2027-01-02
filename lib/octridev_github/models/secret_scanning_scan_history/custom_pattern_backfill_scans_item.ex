@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningScanHistory.CustomPatternBackfillScansItem do
   @moduledoc """
-  The custom pattern backfill scans item object of the API.
-
   ## Fields
 
     * `:type` - The type of scan

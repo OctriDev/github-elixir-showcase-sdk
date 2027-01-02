@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCommitMessagePattern do
   @moduledoc """
-  The item commit message pattern object of the API.
-
   ## Fields
 
     * `:type`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationIdTarget.OrganizationId do
   @moduledoc """
-  The organization id object of the API.
-
   ## Fields
 
     * `:organization_ids` - The organization IDs that the ruleset applies to. One of these IDs must

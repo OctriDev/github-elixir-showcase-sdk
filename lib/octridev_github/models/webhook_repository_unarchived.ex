@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryUnarchived do
-  @moduledoc """
-  repository unarchived event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "repository unarchived event"
 
   alias OctridevGithub.Internal.Codec
 

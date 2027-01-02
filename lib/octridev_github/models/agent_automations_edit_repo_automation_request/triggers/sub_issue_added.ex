@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsEditRepoAutomationRequest.Triggers.SubIssueAdded do
   @moduledoc """
-  The sub issue added object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PagesSourceHash do
-  @moduledoc """
-  Pages Source Hash
-
-  ## Fields
-
-    * `:branch`
-    * `:path`
-  """
+  @moduledoc "Pages Source Hash"
 
   alias OctridevGithub.Internal.Codec
 

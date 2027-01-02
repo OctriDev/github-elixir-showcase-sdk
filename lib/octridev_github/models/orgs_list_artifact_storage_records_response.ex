@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsListArtifactStorageRecordsResponse do
   @moduledoc """
-  The orgs list artifact storage records response object of the API.
-
   ## Fields
 
     * `:total_count` - The number of storage records for this digest and organization

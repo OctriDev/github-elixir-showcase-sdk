@@ -6,11 +6,6 @@ defmodule OctridevGithub.Models.RepositoryRuleFilePathRestriction do
   Prevent commits that include changes in specified file and folder paths from
   being pushed to the commit graph. This includes absolute paths that contain
   file names.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

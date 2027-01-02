@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListWorkflowRunsResponse do
-  @moduledoc """
-  The actions list workflow runs response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:workflow_runs`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WorkflowRun
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetCustomLabelsForSelfHostedRunnerForOrgRequest do
   @moduledoc """
-  The actions set custom labels for self hosted runner for org request object of the API.
-
   ## Fields
 
     * `:labels` - The names of the custom labels to set for the runner. You can pass an

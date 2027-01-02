@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsUpdateRequest do
   @moduledoc """
-  The pulls update request object of the API.
-
   ## Fields
 
     * `:title` - The title of the pull request.

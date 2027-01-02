@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GitRef do
-  @moduledoc """
-  Git references within a repository
-
-  ## Fields
-
-    * `:ref`
-    * `:node_id`
-    * `:url`
-    * `:object`
-  """
+  @moduledoc "Git references within a repository"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GitRef.Object

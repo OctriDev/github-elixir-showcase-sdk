@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksPreviousMarketplacePurchase do
-  @moduledoc """
-  Marketplace Purchase
-
-  ## Fields
-
-    * `:account`
-    * `:billing_cycle`
-    * `:free_trial_ends_on`
-    * `:next_billing_date`
-    * `:on_free_trial`
-    * `:plan`
-    * `:unit_count`
-  """
+  @moduledoc "Marketplace Purchase"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhooksPreviousMarketplacePurchase.{Account, Plan}

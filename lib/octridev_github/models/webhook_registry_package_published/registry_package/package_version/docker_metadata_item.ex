@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackagePublished.RegistryPackage.PackageVersion.DockerMetadataItem do
-  @moduledoc """
-  The docker metadata item object of the API.
-
-  ## Fields
-
-    * `:tags`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisoryDescriptionValidationError.ErrorsItem do
   @moduledoc """
-  The errors item object of the API.
-
   ## Fields
 
     * `:resource`

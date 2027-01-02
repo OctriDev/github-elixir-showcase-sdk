@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrganizationSecretScanningAlert do
   @moduledoc """
-  The organization secret scanning alert object of the API.
-
   ## Fields
 
     * `:number`

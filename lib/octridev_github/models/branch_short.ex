@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchShort do
-  @moduledoc """
-  Branch Short
-
-  ## Fields
-
-    * `:name`
-    * `:commit`
-    * `:protected`
-  """
+  @moduledoc "Branch Short"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.BranchShort.Commit

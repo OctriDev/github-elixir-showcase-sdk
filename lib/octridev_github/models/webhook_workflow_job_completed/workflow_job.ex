@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookWorkflowJobCompleted.WorkflowJob do
   @moduledoc """
-  The workflow job object of the API.
-
   ## Fields
 
     * `:check_run_url`

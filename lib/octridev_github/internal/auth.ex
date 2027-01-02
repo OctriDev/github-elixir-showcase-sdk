@@ -12,7 +12,7 @@ defmodule OctridevGithub.Internal.Auth do
   alias OctridevGithub.Internal.Operation
 
   # Each entry is one way to authenticate, and lists every credential it needs.
-  @default_security [[:bearer]]
+  @default_security [[:bearer_auth]]
 
   @spec authorize(Operation.t(), Client.t()) :: {:ok, Operation.t()} | {:error, AuthError.t()}
   def authorize(%Operation{} = operation, %Client{credentials: credentials}) do
@@ -40,7 +40,7 @@ defmodule OctridevGithub.Internal.Auth do
   defp fetched({:ok, value}), do: {:ok, value}
   defp fetched(value), do: {:ok, value}
 
-  defp apply_credential(operation, :bearer, token) do
+  defp apply_credential(operation, :bearer_auth, token) do
     put_header(operation, "authorization", "Bearer " <> token)
   end
 

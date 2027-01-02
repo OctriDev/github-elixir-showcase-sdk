@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationNameTarget.OrganizationName do
   @moduledoc """
-  The organization name object of the API.
-
   ## Fields
 
     * `:include` - Array of organization names or patterns to include. One of these

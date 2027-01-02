@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssuesUpdateResponse.Suggestions.IssueFieldValuesItem do
-  @moduledoc """
-  The issue field values item object of the API.
-
-  ## Fields
-
-    * `:field_id`
-    * `:value`
-    * `:rationale`
-    * `:suggest`
-    * `:confidence`
-    * `:ignored`
-    * `:ignored_reason`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

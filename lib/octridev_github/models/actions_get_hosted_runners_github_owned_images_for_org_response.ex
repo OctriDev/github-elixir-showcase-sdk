@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse do
-  @moduledoc """
-  The actions get hosted runners github owned images for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:images`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsHostedRunnerCuratedImage
 

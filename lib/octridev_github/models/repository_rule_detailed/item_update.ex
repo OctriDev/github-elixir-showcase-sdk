@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemUpdate do
   @moduledoc """
-  The item update object of the API.
-
   ## Fields
 
     * `:type`

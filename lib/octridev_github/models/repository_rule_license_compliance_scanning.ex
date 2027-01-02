@@ -5,10 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleLicenseComplianceScanning do
   @moduledoc """
   Enforce any added or changed dependencies to comply with the organization's
   license policy.
-
-  ## Fields
-
-    * `:type`
   """
 
   alias OctridevGithub.Internal.Codec

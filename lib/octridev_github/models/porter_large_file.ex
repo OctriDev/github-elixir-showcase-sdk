@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PorterLargeFile do
-  @moduledoc """
-  Porter Large File
-
-  ## Fields
-
-    * `:ref_name`
-    * `:path`
-    * `:oid`
-    * `:size`
-  """
+  @moduledoc "Porter Large File"
 
   alias OctridevGithub.Internal.Codec
 

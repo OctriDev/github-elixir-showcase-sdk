@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestStack.Base do
   @moduledoc """
-  The base object of the API.
-
   ## Fields
 
     * `:ref` - The base ref of the stack this pull request belongs to.

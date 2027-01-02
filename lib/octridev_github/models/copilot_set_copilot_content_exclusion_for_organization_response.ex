@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CopilotSetCopilotContentExclusionForOrganizationResponse do
-  @moduledoc """
-  The copilot set copilot content exclusion for organization response object of the API.
-
-  ## Fields
-
-    * `:message`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

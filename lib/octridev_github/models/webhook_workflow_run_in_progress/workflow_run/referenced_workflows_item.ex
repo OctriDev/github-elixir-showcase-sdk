@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookWorkflowRunInProgress.WorkflowRun.ReferencedWorkflowsItem do
-  @moduledoc """
-  The referenced workflows item object of the API.
-
-  ## Fields
-
-    * `:path`
-    * `:ref`
-    * `:sha`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

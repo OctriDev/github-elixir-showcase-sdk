@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhooksPullRequest5.Head.Repo.Permissions do
-  @moduledoc """
-  The permissions object of the API.
-
-  ## Fields
-
-    * `:admin`
-    * `:maintain`
-    * `:pull`
-    * `:push`
-    * `:triage`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

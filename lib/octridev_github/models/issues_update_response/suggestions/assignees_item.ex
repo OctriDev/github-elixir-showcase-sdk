@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssuesUpdateResponse.Suggestions.AssigneesItem do
-  @moduledoc """
-  The assignees item object of the API.
-
-  ## Fields
-
-    * `:login`
-    * `:rationale`
-    * `:suggest`
-    * `:confidence`
-    * `:ignored`
-    * `:ignored_reason`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

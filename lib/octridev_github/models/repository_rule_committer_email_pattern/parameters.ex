@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleCommitterEmailPattern.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:name` - How this rule appears when configuring it.

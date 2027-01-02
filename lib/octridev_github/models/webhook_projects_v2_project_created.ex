@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ProjectCreated do
-  @moduledoc """
-  A project was created
-
-  ## Fields
-
-    * `:action`
-    * `:installation`
-    * `:organization`
-    * `:projects_v2`
-    * `:sender`
-  """
+  @moduledoc "A project was created"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{OrganizationSimpleWebhooks, ProjectsV2, SimpleInstallation, SimpleUser}

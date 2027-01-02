@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ConcurrencyGroup.GroupMembersItem do
   @moduledoc """
-  The group members item object of the API.
-
   ## Fields
 
     * `:run_id` - The ID of the workflow run.

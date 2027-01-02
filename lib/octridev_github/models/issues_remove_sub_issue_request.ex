@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesRemoveSubIssueRequest do
   @moduledoc """
-  The issues remove sub issue request object of the API.
-
   ## Fields
 
     * `:sub_issue_id` - The id of the sub-issue to remove

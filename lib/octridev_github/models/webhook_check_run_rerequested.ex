@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCheckRunRerequested do
-  @moduledoc """
-  Check Run Re-Requested Event
-
-  ## Fields
-
-    * `:action`
-    * `:check_run`
-    * `:installation`
-    * `:enterprise`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "Check Run Re-Requested Event"
 
   alias OctridevGithub.Internal.Codec
 

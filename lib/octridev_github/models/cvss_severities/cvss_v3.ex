@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CvssSeverities.CvssV3 do
   @moduledoc """
-  The cvss v3 object of the API.
-
   ## Fields
 
     * `:vector_string` - The CVSS 3 vector string.

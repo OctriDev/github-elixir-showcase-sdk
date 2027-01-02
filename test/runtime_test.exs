@@ -74,7 +74,7 @@ defmodule OctridevGithub.RuntimeTest do
 
     test "carries each credential where its security scheme puts it" do
       for {option, value, area, expected} <- [
-            {:bearer, "s3cret", :headers, {"authorization", "Bearer s3cret"}}
+            {:bearer_auth, "s3cret", :headers, {"authorization", "Bearer s3cret"}}
           ] do
         operation = Operation.new(:get, "/", "test", security: [[option]])
         client = OctridevGithub.new([{option, value}])
@@ -247,6 +247,35 @@ defmodule OctridevGithub.RuntimeTest do
       assert {:error, %DecodeError{path: "[1]"} = error} = Decoder.decode([1, "two"], {:list, :integer})
       assert Exception.message(error) =~ "[1]"
     end
+  end
+
+  test "a page stream fetches pages only as they are read" do
+    test = self()
+
+    fetch = fn options ->
+      send(test, {:page, options[:cursor]})
+      page = options[:cursor] || 1
+      {:ok, %{items: [page * 10, page * 10 + 1], next: if(page < 3, do: page + 1)}}
+    end
+
+    stream = OctridevGithub.PageStream.new(fetch, [], items: [:items], next: {:cursor, :cursor, path: [:next]})
+
+    assert Enum.take(stream, 3) == [10, 11, 20]
+    assert_received {:page, nil}
+    assert_received {:page, 2}
+    refute_received {:page, 3}
+    assert Enum.to_list(stream) == [10, 11, 20, 21, 30, 31]
+    assert stream |> OctridevGithub.PageStream.pages() |> Enum.count() == 3
+  end
+
+  test "a list ends at an empty page, even when that page names another" do
+    fetch = fn options ->
+      {:ok, %{items: if(options[:cursor], do: [], else: [1]), next: (options[:cursor] || 0) + 1}}
+    end
+
+    stream = OctridevGithub.PageStream.new(fetch, [], items: [:items], next: {:cursor, :cursor, path: [:next]})
+
+    assert Enum.to_list(stream) == [1]
   end
 
   defdelegate request(client, method, path, options \\ []), to: OctridevGithub

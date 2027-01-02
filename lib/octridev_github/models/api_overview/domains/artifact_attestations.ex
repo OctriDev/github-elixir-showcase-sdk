@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiOverview.Domains.ArtifactAttestations do
-  @moduledoc """
-  The artifact attestations object of the API.
-
-  ## Fields
-
-    * `:trust_domain`
-    * `:services`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

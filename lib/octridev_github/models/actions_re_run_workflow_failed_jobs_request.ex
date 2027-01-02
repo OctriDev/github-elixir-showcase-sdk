@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsReRunWorkflowFailedJobsRequest do
   @moduledoc """
-  The actions re run workflow failed jobs request object of the API.
-
   ## Fields
 
     * `:enable_debug_logging` - Whether to enable debug logging for the re-run.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsCreateRequest do
   @moduledoc """
-  The teams create request object of the API.
-
   ## Fields
 
     * `:name` - The name of the team.

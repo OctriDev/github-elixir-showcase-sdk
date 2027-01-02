@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningSarifsStatus do
   @moduledoc """
-  The code scanning sarifs status object of the API.
-
   ## Fields
 
     * `:processing_status` - `pending` files have not yet been processed, while `complete` means

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationTargetRenamed.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:login`
-    * `:slug`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookInstallationTargetRenamed.Changes.{Login, Slug}
 

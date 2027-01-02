@@ -2,52 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueSearchResultItem do
-  @moduledoc """
-  Issue Search Result Item
-
-  ## Fields
-
-    * `:url`
-    * `:repository_url`
-    * `:labels_url`
-    * `:comments_url`
-    * `:events_url`
-    * `:html_url`
-    * `:id`
-    * `:node_id`
-    * `:number`
-    * `:title`
-    * `:locked`
-    * `:active_lock_reason`
-    * `:assignees`
-    * `:user`
-    * `:labels`
-    * `:sub_issues_summary`
-    * `:issue_dependencies_summary`
-    * `:issue_field_values`
-    * `:state`
-    * `:state_reason`
-    * `:assignee`
-    * `:milestone`
-    * `:comments`
-    * `:created_at`
-    * `:updated_at`
-    * `:closed_at`
-    * `:text_matches`
-    * `:pull_request`
-    * `:body`
-    * `:score`
-    * `:author_association`
-    * `:draft`
-    * `:repository`
-    * `:body_html`
-    * `:body_text`
-    * `:timeline_url`
-    * `:type`
-    * `:performed_via_github_app`
-    * `:pinned_comment`
-    * `:reactions`
-  """
+  @moduledoc "Issue Search Result Item"
 
   alias OctridevGithub.Internal.Codec
 

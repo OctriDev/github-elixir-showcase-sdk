@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActivityGetStargazerCountForRepoResponse do
-  @moduledoc """
-  The activity get stargazer count for repo response object of the API.
-
-  ## Fields
-
-    * `:count`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

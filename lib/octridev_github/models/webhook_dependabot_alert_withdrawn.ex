@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDependabotAlertWithdrawn do
-  @moduledoc """
-  Dependabot alert withdrawn event
-
-  ## Fields
-
-    * `:action`
-    * `:alert`
-    * `:installation`
-    * `:organization`
-    * `:enterprise`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "Dependabot alert withdrawn event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CampaignsCreateCampaignRequest.CodeScanningAlertsItem do
   @moduledoc """
-  The code scanning alerts item object of the API.
-
   ## Fields
 
     * `:repository_id` - The repository id

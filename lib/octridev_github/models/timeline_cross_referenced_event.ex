@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TimelineCrossReferencedEvent do
-  @moduledoc """
-  Timeline Cross Referenced Event
-
-  ## Fields
-
-    * `:event`
-    * `:actor`
-    * `:created_at`
-    * `:updated_at`
-    * `:source`
-  """
+  @moduledoc "Timeline Cross Referenced Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SimpleUser

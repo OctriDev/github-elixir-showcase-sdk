@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitActivity do
-  @moduledoc """
-  Commit Activity
-
-  ## Fields
-
-    * `:days`
-    * `:total`
-    * `:week`
-  """
+  @moduledoc "Commit Activity"
 
   alias OctridevGithub.Internal.Codec
 

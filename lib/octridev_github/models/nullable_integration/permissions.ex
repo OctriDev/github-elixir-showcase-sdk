@@ -5,14 +5,6 @@ defmodule OctridevGithub.Models.NullableIntegration.Permissions do
   @moduledoc """
   The set of permissions for the GitHub app
 
-  ## Fields
-
-    * `:issues`
-    * `:checks`
-    * `:metadata`
-    * `:contents`
-    * `:deployments`
-
   Fields the API sends beyond these are in `:additional_properties`, by the name they have there.
   """
 

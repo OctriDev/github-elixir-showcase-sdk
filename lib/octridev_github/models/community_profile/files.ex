@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommunityProfile.Files do
-  @moduledoc """
-  The files object of the API.
-
-  ## Fields
-
-    * `:code_of_conduct`
-    * `:code_of_conduct_file`
-    * `:license`
-    * `:contributing`
-    * `:readme`
-    * `:issue_template`
-    * `:pull_request_template`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableCodeOfConductSimple, NullableCommunityHealthFile, NullableLicenseSimple}
 

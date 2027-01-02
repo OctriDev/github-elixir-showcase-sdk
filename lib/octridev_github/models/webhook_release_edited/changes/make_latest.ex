@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookReleaseEdited.Changes.MakeLatest do
   @moduledoc """
-  The make latest object of the API.
-
   ## Fields
 
     * `:to` - Whether this release was explicitly `edited` to be the latest.

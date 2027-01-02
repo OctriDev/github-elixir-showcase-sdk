@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestWebhook do
   @moduledoc """
-  The pull request webhook object of the API.
-
   ## Fields
 
     * `:url`

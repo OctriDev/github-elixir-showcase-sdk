@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateAttestationRequest do
   @moduledoc """
-  The repos create attestation request object of the API.
-
   ## Fields
 
     * `:bundle` - The attestation's Sigstore Bundle. Refer to the [Sigstore Bundle

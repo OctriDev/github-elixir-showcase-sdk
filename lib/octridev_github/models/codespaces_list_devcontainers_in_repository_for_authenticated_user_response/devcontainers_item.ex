@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse.DevcontainersItem do
-  @moduledoc """
-  The devcontainers item object of the API.
-
-  ## Fields
-
-    * `:path`
-    * `:name`
-    * `:display_name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

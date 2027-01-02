@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateCommitCommentRequest do
   @moduledoc """
-  The repos update commit comment request object of the API.
-
   ## Fields
 
     * `:body` - The contents of the comment

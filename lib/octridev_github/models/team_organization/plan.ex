@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TeamOrganization.Plan do
-  @moduledoc """
-  The plan object of the API.
-
-  ## Fields
-
-    * `:name`
-    * `:space`
-    * `:private_repos`
-    * `:filled_seats`
-    * `:seats`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

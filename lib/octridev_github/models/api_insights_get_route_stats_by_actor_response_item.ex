@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ApiInsightsGetRouteStatsByActorResponseItem do
   @moduledoc """
-  The api insights get route stats by actor response item object of the API.
-
   ## Fields
 
     * `:http_method` - The HTTP method

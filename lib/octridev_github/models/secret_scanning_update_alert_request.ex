@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningUpdateAlertRequest do
   @moduledoc """
-  The secret scanning update alert request object of the API.
-
   ## Fields
 
     * `:state`

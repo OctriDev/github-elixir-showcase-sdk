@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestMergeResult do
-  @moduledoc """
-  Pull Request Merge Result
-
-  ## Fields
-
-    * `:sha`
-    * `:merged`
-    * `:message`
-  """
+  @moduledoc "Pull Request Merge Result"
 
   alias OctridevGithub.Internal.Codec
 

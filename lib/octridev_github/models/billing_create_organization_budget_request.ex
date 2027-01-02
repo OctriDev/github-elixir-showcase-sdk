@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingCreateOrganizationBudgetRequest do
   @moduledoc """
-  The billing create organization budget request object of the API.
-
   ## Fields
 
     * `:budget_amount` - The budget amount in whole dollars. For license-based products, this

@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Users do
   @moduledoc "Interact with and view information about users and also current user."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -167,6 +167,23 @@ defmodule OctridevGithub.Users do
         ]
   def list_blocked_by_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_blocked_by_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_blocked_by_authenticated_user/2` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_blocked_by_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_blocked_by_authenticated_user_stream!(Client.t(), list_blocked_by_authenticated_user_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_blocked_by_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_blocked_by_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -361,6 +378,23 @@ defmodule OctridevGithub.Users do
   end
 
   @doc """
+  The items of `list_emails_for_authenticated_user/2` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_emails_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_emails_for_authenticated_user_stream!(Client.t(), list_emails_for_authenticated_user_options()) ::
+          PageStream.t(Email.t())
+  def list_emails_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_emails_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Adds one or more email addresses to the authenticated user's account. Supply
   at least one address in `emails`; the request can also be a direct email
   string or array instead of an object. OAuth app tokens and personal access
@@ -520,6 +554,23 @@ defmodule OctridevGithub.Users do
     client |> list_followers_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_followers_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_followers_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_followers_for_authenticated_user_stream!(Client.t(), list_followers_for_authenticated_user_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_followers_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_followers_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_followed_by_authenticated_user/2`."
   @type list_followed_by_authenticated_user_options :: [
           per_page: integer(),
@@ -566,6 +617,23 @@ defmodule OctridevGithub.Users do
         ]
   def list_followed_by_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_followed_by_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_followed_by_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_followed_by_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_followed_by_authenticated_user_stream!(Client.t(), list_followed_by_authenticated_user_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_followed_by_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_followed_by_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -717,6 +785,23 @@ defmodule OctridevGithub.Users do
         ]
   def list_gpg_keys_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_gpg_keys_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_gpg_keys_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_gpg_keys_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_gpg_keys_for_authenticated_user_stream!(Client.t(), list_gpg_keys_for_authenticated_user_options()) ::
+          PageStream.t(GpgKey.t())
+  def list_gpg_keys_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_gpg_keys_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -889,6 +974,25 @@ defmodule OctridevGithub.Users do
           [Key.t()]
   def list_public_ssh_keys_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_public_ssh_keys_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_public_ssh_keys_for_authenticated_user/2` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_public_ssh_keys_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_public_ssh_keys_for_authenticated_user_stream!(
+          Client.t(),
+          list_public_ssh_keys_for_authenticated_user_options()
+        ) :: PageStream.t(Key.t())
+  def list_public_ssh_keys_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_public_ssh_keys_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1068,6 +1172,25 @@ defmodule OctridevGithub.Users do
     client |> list_public_emails_for_authenticated_user(opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public_emails_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_public_emails_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_public_emails_for_authenticated_user_stream!(
+          Client.t(),
+          list_public_emails_for_authenticated_user_options()
+        ) :: PageStream.t(Email.t())
+  def list_public_emails_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_public_emails_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_social_accounts_for_authenticated_user/2`."
   @type list_social_accounts_for_authenticated_user_options :: [
           per_page: integer(),
@@ -1116,6 +1239,25 @@ defmodule OctridevGithub.Users do
           [SocialAccount.t()]
   def list_social_accounts_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_social_accounts_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_social_accounts_for_authenticated_user/2` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_social_accounts_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_social_accounts_for_authenticated_user_stream!(
+          Client.t(),
+          list_social_accounts_for_authenticated_user_options()
+        ) :: PageStream.t(SocialAccount.t())
+  def list_social_accounts_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_social_accounts_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1268,6 +1410,25 @@ defmodule OctridevGithub.Users do
         ) :: [SshSigningKey.t()]
   def list_ssh_signing_keys_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_ssh_signing_keys_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_ssh_signing_keys_for_authenticated_user/2` across every
+  page, fetched as they are read. Takes the same arguments, and raises an error
+  where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_ssh_signing_keys_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_ssh_signing_keys_for_authenticated_user_stream!(
+          Client.t(),
+          list_ssh_signing_keys_for_authenticated_user_options()
+        ) :: PageStream.t(SshSigningKey.t())
+  def list_ssh_signing_keys_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_ssh_signing_keys_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1488,6 +1649,21 @@ defmodule OctridevGithub.Users do
   @spec list!(Client.t(), list_options()) :: [SimpleUser.t()]
   def list!(%Client{} = client, opts \\ []) do
     client |> list(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list/2` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), list_options()) :: PageStream.t(SimpleUser.t())
+  def list_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list(client, &1), opts, items: [], next: {:cursor, :since, [last_item: [:id]]})
   end
 
   @doc """
@@ -1913,6 +2089,23 @@ defmodule OctridevGithub.Users do
     client |> list_followers_for_user(username, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_followers_for_user/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_followers_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_followers_for_user_stream!(Client.t(), String.t(), list_followers_for_user_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_followers_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_followers_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_following_for_user/3`."
   @type list_following_for_user_options :: [
           per_page: integer(),
@@ -1963,6 +2156,23 @@ defmodule OctridevGithub.Users do
   @spec list_following_for_user!(Client.t(), String.t(), list_following_for_user_options()) :: [SimpleUser.t()]
   def list_following_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_following_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_following_for_user/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_following_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_following_for_user_stream!(Client.t(), String.t(), list_following_for_user_options()) ::
+          PageStream.t(SimpleUser.t())
+  def list_following_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_following_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -2040,6 +2250,23 @@ defmodule OctridevGithub.Users do
   @spec list_gpg_keys_for_user!(Client.t(), String.t(), list_gpg_keys_for_user_options()) :: [GpgKey.t()]
   def list_gpg_keys_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_gpg_keys_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_gpg_keys_for_user/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_gpg_keys_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_gpg_keys_for_user_stream!(Client.t(), String.t(), list_gpg_keys_for_user_options()) ::
+          PageStream.t(GpgKey.t())
+  def list_gpg_keys_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_gpg_keys_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `get_context_for_user/3`."
@@ -2148,6 +2375,23 @@ defmodule OctridevGithub.Users do
     client |> list_public_keys_for_user(username, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_public_keys_for_user/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_public_keys_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_public_keys_for_user_stream!(Client.t(), String.t(), list_public_keys_for_user_options()) ::
+          PageStream.t(KeySimple.t())
+  def list_public_keys_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_public_keys_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_social_accounts_for_user/3`."
   @type list_social_accounts_for_user_options :: [
           per_page: integer(),
@@ -2196,6 +2440,23 @@ defmodule OctridevGithub.Users do
     client |> list_social_accounts_for_user(username, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_social_accounts_for_user/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_social_accounts_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_social_accounts_for_user_stream!(Client.t(), String.t(), list_social_accounts_for_user_options()) ::
+          PageStream.t(SocialAccount.t())
+  def list_social_accounts_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_social_accounts_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_ssh_signing_keys_for_user/3`."
   @type list_ssh_signing_keys_for_user_options :: [
           per_page: integer(),
@@ -2242,5 +2503,22 @@ defmodule OctridevGithub.Users do
         ]
   def list_ssh_signing_keys_for_user!(%Client{} = client, username, opts \\ []) do
     client |> list_ssh_signing_keys_for_user(username, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_ssh_signing_keys_for_user/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Users.list_ssh_signing_keys_for_user_stream!("Example Name")
+      |> Enum.take(100)
+  """
+  @spec list_ssh_signing_keys_for_user_stream!(Client.t(), String.t(), list_ssh_signing_keys_for_user_options()) ::
+          PageStream.t(SshSigningKey.t())
+  def list_ssh_signing_keys_for_user_stream!(%Client{} = client, username, opts \\ []) do
+    PageStream.new(&list_ssh_signing_keys_for_user(client, username, &1), opts, items: [], next: {:page, :page, []})
   end
 end

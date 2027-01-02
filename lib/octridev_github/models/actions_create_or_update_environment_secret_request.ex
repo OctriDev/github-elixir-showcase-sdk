@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsCreateOrUpdateEnvironmentSecretRequest do
   @moduledoc """
-  The actions create or update environment secret request object of the API.
-
   ## Fields
 
     * `:encrypted_value` - Value for your secret, encrypted with

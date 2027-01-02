@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateInformationAboutPagesSiteRequest do
   @moduledoc """
-  The repos update information about pages site request object of the API.
-
   ## Fields
 
     * `:cname` - Specify a custom domain for the repository. Sending a `null` value will

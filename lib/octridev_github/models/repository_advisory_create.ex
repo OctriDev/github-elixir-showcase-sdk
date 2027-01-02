@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisoryCreate do
   @moduledoc """
-  The repository advisory create object of the API.
-
   ## Fields
 
     * `:summary` - A short summary of the advisory.

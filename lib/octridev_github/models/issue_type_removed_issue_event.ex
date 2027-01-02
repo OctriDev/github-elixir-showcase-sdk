@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueTypeRemovedIssueEvent do
-  @moduledoc """
-  Issue Type Removed Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:prev_issue_type`
-    * `:intent`
-  """
+  @moduledoc "Issue Type Removed Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{IssueTypeWebhook, NullableIntegration, NullableIssueEventIntent, SimpleUser}

@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Status do
-  @moduledoc """
-  The status of a commit.
-
-  ## Fields
-
-    * `:url`
-    * `:avatar_url`
-    * `:id`
-    * `:node_id`
-    * `:state`
-    * `:description`
-    * `:target_url`
-    * `:context`
-    * `:created_at`
-    * `:updated_at`
-    * `:creator`
-  """
+  @moduledoc "The status of a commit."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NullableSimpleUser

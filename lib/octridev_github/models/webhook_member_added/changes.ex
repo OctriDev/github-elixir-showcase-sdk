@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMemberAdded.Changes do
   @moduledoc """
-  The changes object of the API.
-
   ## Fields
 
     * `:permission` - This field is included for legacy purposes; use the `role_name` field

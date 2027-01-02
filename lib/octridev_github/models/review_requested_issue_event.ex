@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReviewRequestedIssueEvent do
-  @moduledoc """
-  Review Requested Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:review_requester`
-    * `:requested_team`
-    * `:requested_reviewer`
-  """
+  @moduledoc "Review Requested Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableIntegration, SimpleUser, Team}

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposRenameBranchRequest do
   @moduledoc """
-  The repos rename branch request object of the API.
-
   ## Fields
 
     * `:new_name` - The new name of the branch.

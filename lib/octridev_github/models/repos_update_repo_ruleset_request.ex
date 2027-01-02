@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateRepoRulesetRequest do
   @moduledoc """
-  The repos update repo ruleset request object of the API.
-
   ## Fields
 
     * `:name` - The name of the ruleset.

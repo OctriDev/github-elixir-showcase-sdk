@@ -4,11 +4,16 @@
 defmodule OctridevGithub.Search do
   @moduledoc "Search for specific items on GitHub."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
     BasicError,
+    CodeSearchResultItem,
+    CommitSearchResultItem,
+    IssueSearchResultItem,
+    LabelSearchResultItem,
+    RepoSearchResultItem,
     SearchCodeResponse,
     SearchCommitsResponse,
     SearchIssuesAndPullRequestsResponse,
@@ -17,6 +22,8 @@ defmodule OctridevGithub.Search do
     SearchTopicsResponse,
     SearchUsersResponse,
     ServiceUnavailable,
+    TopicSearchResultItem,
+    UserSearchResultItem,
     ValidationError
   }
 
@@ -123,6 +130,21 @@ defmodule OctridevGithub.Search do
     client |> code(q, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `code/3` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.code_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec code_stream!(Client.t(), String.t(), code_options()) :: PageStream.t(CodeSearchResultItem.t())
+  def code_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&code(client, q, &1), opts, items: [:items], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `commits/3`."
   @type commits_options :: [
           sort: :"author-date" | :"committer-date" | String.t(),
@@ -197,6 +219,21 @@ defmodule OctridevGithub.Search do
   @spec commits!(Client.t(), String.t(), commits_options()) :: SearchCommitsResponse.t()
   def commits!(%Client{} = client, q, opts \\ []) do
     client |> commits(q, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `commits/3` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.commits_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec commits_stream!(Client.t(), String.t(), commits_options()) :: PageStream.t(CommitSearchResultItem.t())
+  def commits_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&commits(client, q, &1), opts, items: [:items], next: {:page, :page, []})
   end
 
   @typedoc "Options of `issues_and_pull_requests/3`."
@@ -336,6 +373,23 @@ defmodule OctridevGithub.Search do
     client |> issues_and_pull_requests(q, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `issues_and_pull_requests/3` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.issues_and_pull_requests_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec issues_and_pull_requests_stream!(Client.t(), String.t(), issues_and_pull_requests_options()) ::
+          PageStream.t(IssueSearchResultItem.t())
+  def issues_and_pull_requests_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&issues_and_pull_requests(client, q, &1), opts, items: [:items], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `labels/4`."
   @type labels_options :: [
           sort: :created | :updated | String.t(),
@@ -412,6 +466,21 @@ defmodule OctridevGithub.Search do
   @spec labels!(Client.t(), integer(), String.t(), labels_options()) :: SearchLabelsResponse.t()
   def labels!(%Client{} = client, repository_id, q, opts \\ []) do
     client |> labels(repository_id, q, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `labels/4` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.labels_stream!(1, "q")
+      |> Enum.take(100)
+  """
+  @spec labels_stream!(Client.t(), integer(), String.t(), labels_options()) :: PageStream.t(LabelSearchResultItem.t())
+  def labels_stream!(%Client{} = client, repository_id, q, opts \\ []) do
+    PageStream.new(&labels(client, repository_id, q, &1), opts, items: [:items], next: {:page, :page, []})
   end
 
   @typedoc "Options of `repos/3`."
@@ -499,6 +568,21 @@ defmodule OctridevGithub.Search do
     client |> repos(q, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `repos/3` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.repos_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec repos_stream!(Client.t(), String.t(), repos_options()) :: PageStream.t(RepoSearchResultItem.t())
+  def repos_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&repos(client, q, &1), opts, items: [:items], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `topics/3`."
   @type topics_options :: [per_page: integer(), page: integer(), request_options: Client.request_options()]
 
@@ -562,6 +646,21 @@ defmodule OctridevGithub.Search do
   @spec topics!(Client.t(), String.t(), topics_options()) :: SearchTopicsResponse.t()
   def topics!(%Client{} = client, q, opts \\ []) do
     client |> topics(q, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `topics/3` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.topics_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec topics_stream!(Client.t(), String.t(), topics_options()) :: PageStream.t(TopicSearchResultItem.t())
+  def topics_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&topics(client, q, &1), opts, items: [:items], next: {:page, :page, []})
   end
 
   @typedoc "Options of `users/3`."
@@ -649,5 +748,20 @@ defmodule OctridevGithub.Search do
   @spec users!(Client.t(), String.t(), users_options()) :: SearchUsersResponse.t()
   def users!(%Client{} = client, q, opts \\ []) do
     client |> users(q, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `users/3` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Search.users_stream!("q")
+      |> Enum.take(100)
+  """
+  @spec users_stream!(Client.t(), String.t(), users_options()) :: PageStream.t(UserSearchResultItem.t())
+  def users_stream!(%Client{} = client, q, opts \\ []) do
+    PageStream.new(&users(client, q, &1), opts, items: [:items], next: {:page, :page, []})
   end
 end

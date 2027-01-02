@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Import.ProjectChoicesItem do
-  @moduledoc """
-  The project choices item object of the API.
-
-  ## Fields
-
-    * `:vcs`
-    * `:tfvc_project`
-    * `:human_name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

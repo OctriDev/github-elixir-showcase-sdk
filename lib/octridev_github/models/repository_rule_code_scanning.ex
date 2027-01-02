@@ -6,11 +6,6 @@ defmodule OctridevGithub.Models.RepositoryRuleCodeScanning do
   Choose which tools must provide code scanning results before the reference is
   updated. When configured, code scanning must be enabled and have results for
   both the commit and the reference being updated.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateCommitRequest do
   @moduledoc """
-  The git create commit request object of the API.
-
   ## Fields
 
     * `:message` - The commit message

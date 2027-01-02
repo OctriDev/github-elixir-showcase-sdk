@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TimelineConnectedEvent do
-  @moduledoc """
-  Timeline Connected Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-  """
+  @moduledoc "Timeline Connected Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{NullableIntegration, SimpleUser}

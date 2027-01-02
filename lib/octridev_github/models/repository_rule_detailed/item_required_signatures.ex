@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemRequiredSignatures do
   @moduledoc """
-  The item required signatures object of the API.
-
   ## Fields
 
     * `:type`

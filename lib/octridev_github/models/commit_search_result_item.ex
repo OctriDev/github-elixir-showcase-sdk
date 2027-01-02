@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitSearchResultItem do
-  @moduledoc """
-  Commit Search Result Item
-
-  ## Fields
-
-    * `:url`
-    * `:sha`
-    * `:html_url`
-    * `:comments_url`
-    * `:commit`
-    * `:author`
-    * `:committer`
-    * `:parents`
-    * `:repository`
-    * `:score`
-    * `:node_id`
-    * `:text_matches`
-  """
+  @moduledoc "Commit Search Result Item"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeSearchResultItem.TextMatchesItem

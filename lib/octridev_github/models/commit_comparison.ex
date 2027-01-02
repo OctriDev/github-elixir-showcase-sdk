@@ -2,25 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitComparison do
-  @moduledoc """
-  Commit Comparison
-
-  ## Fields
-
-    * `:url`
-    * `:html_url`
-    * `:permalink_url`
-    * `:diff_url`
-    * `:patch_url`
-    * `:base_commit`
-    * `:merge_base_commit`
-    * `:status`
-    * `:ahead_by`
-    * `:behind_by`
-    * `:total_commits`
-    * `:commits`
-    * `:files`
-  """
+  @moduledoc "Commit Comparison"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Commit, DiffEntry}

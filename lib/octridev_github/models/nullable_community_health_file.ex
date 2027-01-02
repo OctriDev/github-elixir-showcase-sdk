@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableCommunityHealthFile do
-  @moduledoc """
-  Community Health File
-
-  ## Fields
-
-    * `:url`
-    * `:html_url`
-  """
+  @moduledoc "Community Health File"
 
   alias OctridevGithub.Internal.Codec
 

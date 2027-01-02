@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentTasksListTasksForRepoResponse do
   @moduledoc """
-  The agent tasks list tasks for repo response object of the API.
-
   ## Fields
 
     * `:tasks` - List of tasks

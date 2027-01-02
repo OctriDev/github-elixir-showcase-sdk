@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GollumEvent.PagesItem do
-  @moduledoc """
-  The pages item object of the API.
-
-  ## Fields
-
-    * `:page_name`
-    * `:title`
-    * `:summary`
-    * `:action`
-    * `:sha`
-    * `:html_url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

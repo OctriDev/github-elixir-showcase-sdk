@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MergedUpstream do
-  @moduledoc """
-  Results of a successful merge upstream request
-
-  ## Fields
-
-    * `:message`
-    * `:merge_type`
-    * `:base_branch`
-  """
+  @moduledoc "Results of a successful merge upstream request"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesAddCollaboratorForOrgRequest do
   @moduledoc """
-  The copilot spaces add collaborator for org request object of the API.
-
   ## Fields
 
     * `:actor_type` - The type of actor (user or team).

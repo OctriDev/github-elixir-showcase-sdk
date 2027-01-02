@@ -2,34 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Contributor do
-  @moduledoc """
-  Contributor
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:contributions`
-    * `:email`
-    * `:name`
-    * `:user_view_type`
-  """
+  @moduledoc "Contributor"
 
   alias OctridevGithub.Internal.Codec
 

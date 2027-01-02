@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProtectedBranch.RequiredConversationResolution do
-  @moduledoc """
-  The required conversation resolution object of the API.
-
-  ## Fields
-
-    * `:enabled`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

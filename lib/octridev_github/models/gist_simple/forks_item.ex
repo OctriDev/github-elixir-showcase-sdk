@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GistSimple.ForksItem do
-  @moduledoc """
-  The forks item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:url`
-    * `:user`
-    * `:created_at`
-    * `:updated_at`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PublicUser
 

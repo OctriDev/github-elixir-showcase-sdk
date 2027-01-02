@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsCreateReviewRequest do
   @moduledoc """
-  The pulls create review request object of the API.
-
   ## Fields
 
     * `:commit_id` - The SHA of the commit that needs a review. Not using the latest commit

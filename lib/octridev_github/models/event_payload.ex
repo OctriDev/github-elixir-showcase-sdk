@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.EventPayload do
   @moduledoc """
-  The event payload object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

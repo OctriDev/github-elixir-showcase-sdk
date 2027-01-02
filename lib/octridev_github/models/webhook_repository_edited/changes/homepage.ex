@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryEdited.Changes.Homepage do
-  @moduledoc """
-  The homepage object of the API.
-
-  ## Fields
-
-    * `:from`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

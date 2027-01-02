@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsGetDefaultWorkflowPermissions do
-  @moduledoc """
-  The actions get default workflow permissions object of the API.
-
-  ## Fields
-
-    * `:default_workflow_permissions`
-    * `:can_approve_pull_request_reviews`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsDefaultWorkflowPermissions
 

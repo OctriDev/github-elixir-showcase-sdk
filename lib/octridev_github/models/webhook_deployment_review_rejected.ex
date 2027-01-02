@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentReviewRejected do
   @moduledoc """
-  The webhook deployment review rejected object of the API.
-
   ## Fields
 
     * `:action`

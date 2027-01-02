@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSetCopilotCodingAgentPermissionsOrganizationRequest do
   @moduledoc """
-  The copilot set copilot coding agent permissions organization request object of the API.
-
   ## Fields
 
     * `:enabled_repositories` - The policy for which repositories can use Copilot cloud agent. Can be

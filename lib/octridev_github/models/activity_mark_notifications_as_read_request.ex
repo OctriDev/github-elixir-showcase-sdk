@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActivityMarkNotificationsAsReadRequest do
   @moduledoc """
-  The activity mark notifications as read request object of the API.
-
   ## Fields
 
     * `:last_read_at` - Describes the last point that notifications were checked. Anything

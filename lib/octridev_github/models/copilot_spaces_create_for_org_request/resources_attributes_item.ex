@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSpacesCreateForOrgRequest.ResourcesAttributesItem do
   @moduledoc """
-  The resources attributes item object of the API.
-
   ## Fields
 
     * `:resource_type` - The type of resource.

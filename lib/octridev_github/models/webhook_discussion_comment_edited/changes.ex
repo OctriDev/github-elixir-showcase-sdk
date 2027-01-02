@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDiscussionCommentEdited.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:body`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookDiscussionCommentEdited.Changes.Body
 

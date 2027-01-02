@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningBulkCreateRepoCustomPatternsRequest do
   @moduledoc """
-  The secret scanning bulk create repo custom patterns request object of the API.
-
   ## Fields
 
     * `:patterns` - The list of custom patterns to create (maximum 100).

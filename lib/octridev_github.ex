@@ -9,7 +9,7 @@ defmodule OctridevGithub do
 
   GitHub's v3 REST API.
 
-      client = OctridevGithub.new(bearer: System.fetch_env!("GITHUB_TOKEN"))
+      client = OctridevGithub.new(bearer_auth: System.fetch_env!("GITHUB_TOKEN"))
       {:ok, root} = OctridevGithub.Meta.root(client)
 
   Every call returns `{:ok, result}` or `{:error, error}`, with one of the errors in
@@ -22,7 +22,7 @@ defmodule OctridevGithub do
   @doc """
   Builds a client.
 
-      client = OctridevGithub.new(bearer: System.fetch_env!("GITHUB_TOKEN"))
+      client = OctridevGithub.new(bearer_auth: System.fetch_env!("GITHUB_TOKEN"))
 
   See `OctridevGithub.Client` for every option.
   """

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsUpdateBranchRequest do
   @moduledoc """
-  The pulls update branch request object of the API.
-
   ## Fields
 
     * `:expected_head_sha` - The expected SHA of the pull request's HEAD ref. This is the most recent

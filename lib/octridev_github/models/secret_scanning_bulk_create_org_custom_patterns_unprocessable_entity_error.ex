@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError do
   @moduledoc """
-  The secret scanning bulk create org custom patterns unprocessable entity error object of the API.
-
   ## Fields
 
     * `:message` - A summary message describing the error.

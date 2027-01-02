@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingAiCreditUsageReportUser do
   @moduledoc """
-  The billing ai credit usage report user object of the API.
-
   ## Fields
 
     * `:time_period`

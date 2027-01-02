@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestStacksUnstackResponse do
   @moduledoc """
-  The pull request stacks unstack response object of the API.
-
   ## Fields
 
     * `:id`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestReviewCommentEvent.Comment do
   @moduledoc """
-  The comment object of the API.
-
   ## Fields
 
     * `:id`

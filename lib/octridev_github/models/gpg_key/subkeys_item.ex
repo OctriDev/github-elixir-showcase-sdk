@@ -2,27 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GpgKey.SubkeysItem do
-  @moduledoc """
-  The subkeys item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:primary_key_id`
-    * `:key_id`
-    * `:public_key`
-    * `:emails`
-    * `:subkeys`
-    * `:can_sign`
-    * `:can_encrypt_comms`
-    * `:can_encrypt_storage`
-    * `:can_certify`
-    * `:created_at`
-    * `:expires_at`
-    * `:raw_key`
-    * `:revoked`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GpgKey.SubkeysItem.EmailsItem
 

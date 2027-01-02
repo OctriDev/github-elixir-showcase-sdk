@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationNameTarget do
-  @moduledoc """
-  Parameters for an organization name condition
-
-  ## Fields
-
-    * `:organization_name`
-  """
+  @moduledoc "Parameters for an organization name condition"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.EnterpriseRulesetConditionsOrganizationNameTarget.OrganizationName

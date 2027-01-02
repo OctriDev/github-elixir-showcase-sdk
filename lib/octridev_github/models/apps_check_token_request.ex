@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsCheckTokenRequest do
   @moduledoc """
-  The apps check token request object of the API.
-
   ## Fields
 
     * `:access_token` - The access_token of the OAuth or GitHub application.

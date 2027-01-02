@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Checks do
   @moduledoc "Rich interactions with checks run by your integrations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -275,6 +275,22 @@ defmodule OctridevGithub.Checks do
         ]
   def list_annotations!(%Client{} = client, owner, repo, check_run_id, opts \\ []) do
     client |> list_annotations(owner, repo, check_run_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_annotations/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Checks.list_annotations_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_annotations_stream!(Client.t(), String.t(), String.t(), integer(), list_annotations_options()) ::
+          PageStream.t(CheckAnnotation.t())
+  def list_annotations_stream!(%Client{} = client, owner, repo, check_run_id, opts \\ []) do
+    PageStream.new(&list_annotations(client, owner, repo, check_run_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -554,6 +570,25 @@ defmodule OctridevGithub.Checks do
   end
 
   @doc """
+  The items of `list_for_suite/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Checks.list_for_suite_stream!("octocat", "Hello-World", 1)
+      |> Enum.take(100)
+  """
+  @spec list_for_suite_stream!(Client.t(), String.t(), String.t(), integer(), list_for_suite_options()) ::
+          PageStream.t(CheckRun.t())
+  def list_for_suite_stream!(%Client{} = client, owner, repo, check_suite_id, opts \\ []) do
+    PageStream.new(&list_for_suite(client, owner, repo, check_suite_id, &1), opts,
+      items: [:check_runs],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Triggers GitHub to rerequest an existing check suite, without pushing new code
   to a repository. This endpoint will trigger the [`check_suite`
   webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
@@ -685,6 +720,22 @@ defmodule OctridevGithub.Checks do
     client |> list_for_ref(owner, repo, ref, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_for_ref/5` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Checks.list_for_ref_stream!("octocat", "Hello-World", "ref")
+      |> Enum.take(100)
+  """
+  @spec list_for_ref_stream!(Client.t(), String.t(), String.t(), String.t(), list_for_ref_options()) ::
+          PageStream.t(CheckRun.t())
+  def list_for_ref_stream!(%Client{} = client, owner, repo, ref, opts \\ []) do
+    PageStream.new(&list_for_ref(client, owner, repo, ref, &1), opts, items: [:check_runs], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_suites_for_ref/5`."
   @type list_suites_for_ref_options :: [
           app_id: integer(),
@@ -755,5 +806,25 @@ defmodule OctridevGithub.Checks do
           ChecksListSuitesForRefResponse.t()
   def list_suites_for_ref!(%Client{} = client, owner, repo, ref, opts \\ []) do
     client |> list_suites_for_ref(owner, repo, ref, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_suites_for_ref/5` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Checks.list_suites_for_ref_stream!("octocat", "Hello-World", "ref")
+      |> Enum.take(100)
+  """
+  @spec list_suites_for_ref_stream!(Client.t(), String.t(), String.t(), String.t(), list_suites_for_ref_options()) ::
+          PageStream.t(CheckSuite.t())
+  def list_suites_for_ref_stream!(%Client{} = client, owner, repo, ref, opts \\ []) do
+    PageStream.new(&list_suites_for_ref(client, owner, repo, ref, &1), opts,
+      items: [:check_suites],
+      next: {:page, :page, []}
+    )
   end
 end

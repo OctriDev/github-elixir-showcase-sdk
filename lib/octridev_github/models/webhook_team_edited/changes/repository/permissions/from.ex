@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookTeamEdited.Changes.Repository.Permissions.From do
   @moduledoc """
-  The from object of the API.
-
   ## Fields
 
     * `:admin` - The previous version of the team member's `admin` permission on a

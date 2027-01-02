@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookStatus.Commit.Commit.Verification do
-  @moduledoc """
-  The verification object of the API.
-
-  ## Fields
-
-    * `:payload`
-    * `:reason`
-    * `:signature`
-    * `:verified`
-    * `:verified_at`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

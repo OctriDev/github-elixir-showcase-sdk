@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.EnvironmentProtectionRulesItem.ItemWithoutWaitTimerWithoutPreventSelfReview do
-  @moduledoc """
-  The item without wait timer without prevent self review object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

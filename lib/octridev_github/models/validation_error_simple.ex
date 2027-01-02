@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ValidationErrorSimple do
-  @moduledoc """
-  Validation Error Simple
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:errors`
-  """
+  @moduledoc "Validation Error Simple"
 
   alias OctridevGithub.Internal.Codec
 

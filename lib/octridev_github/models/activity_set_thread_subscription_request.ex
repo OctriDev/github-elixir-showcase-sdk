@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActivitySetThreadSubscriptionRequest do
   @moduledoc """
-  The activity set thread subscription request object of the API.
-
   ## Fields
 
     * `:ignored` - Whether to block all notifications from a thread.

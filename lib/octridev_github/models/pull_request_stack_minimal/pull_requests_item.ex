@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStackMinimal.PullRequestsItem do
-  @moduledoc """
-  The pull requests item object of the API.
-
-  ## Fields
-
-    * `:number`
-    * `:state`
-    * `:draft`
-    * `:merged_at`
-    * `:head`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.PullRequestStackMinimal.PullRequestsItem.Head
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingUsageSummaryReportOrg.TimePeriod do
   @moduledoc """
-  The time period object of the API.
-
   ## Fields
 
     * `:year` - The year for the usage report.

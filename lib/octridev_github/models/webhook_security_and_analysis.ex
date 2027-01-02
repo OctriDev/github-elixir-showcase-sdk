@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAndAnalysis do
-  @moduledoc """
-  security_and_analysis event
-
-  ## Fields
-
-    * `:changes`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "security_and_analysis event"
 
   alias OctridevGithub.Internal.Codec
 

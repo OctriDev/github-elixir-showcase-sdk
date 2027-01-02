@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsOrganizationPermissions do
   @moduledoc """
-  The actions organization permissions object of the API.
-
   ## Fields
 
     * `:enabled_repositories`

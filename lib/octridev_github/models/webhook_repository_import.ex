@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryImport do
-  @moduledoc """
-  repository_import event
-
-  ## Fields
-
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:status`
-  """
+  @moduledoc "repository_import event"
 
   alias OctridevGithub.Internal.Codec
 

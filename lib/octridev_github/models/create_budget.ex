@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CreateBudget do
   @moduledoc """
-  The create budget object of the API.
-
   ## Fields
 
     * `:message` - A message indicating the result of the create operation

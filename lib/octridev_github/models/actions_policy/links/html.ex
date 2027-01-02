@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsPolicy.Links.Html do
   @moduledoc """
-  The html object of the API.
-
   ## Fields
 
     * `:href` - The html URL of the policy

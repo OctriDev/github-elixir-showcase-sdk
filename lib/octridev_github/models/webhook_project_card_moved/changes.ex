@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectCardMoved.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:column_id`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectCardMoved.Changes.ColumnId
 

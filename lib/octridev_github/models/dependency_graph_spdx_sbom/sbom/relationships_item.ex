@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependencyGraphSpdxSbom.Sbom.RelationshipsItem do
   @moduledoc """
-  The relationships item object of the API.
-
   ## Fields
 
     * `:relationship_type` - The type of relationship between the two SPDX elements.

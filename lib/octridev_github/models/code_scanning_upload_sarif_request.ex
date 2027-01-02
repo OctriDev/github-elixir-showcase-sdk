@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningUploadSarifRequest do
   @moduledoc """
-  The code scanning upload sarif request object of the API.
-
   ## Fields
 
     * `:commit_sha`

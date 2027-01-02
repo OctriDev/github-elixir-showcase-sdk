@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesTransferred do
-  @moduledoc """
-  issues transferred event
-
-  ## Fields
-
-    * `:action`
-    * `:changes`
-    * `:enterprise`
-    * `:installation`
-    * `:issue`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "issues transferred event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateArtifactDeploymentRecordRequest do
   @moduledoc """
-  The orgs create artifact deployment record request object of the API.
-
   ## Fields
 
     * `:name` - The name of the artifact.

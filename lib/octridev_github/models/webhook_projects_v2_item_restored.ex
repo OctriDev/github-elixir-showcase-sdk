@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ItemRestored do
-  @moduledoc """
-  Projects v2 Item Restored Event
-
-  ## Fields
-
-    * `:action`
-    * `:changes`
-    * `:installation`
-    * `:organization`
-    * `:projects_v2_item`
-    * `:sender`
-  """
+  @moduledoc "Projects v2 Item Restored Event"
 
   alias OctridevGithub.Internal.Codec
 

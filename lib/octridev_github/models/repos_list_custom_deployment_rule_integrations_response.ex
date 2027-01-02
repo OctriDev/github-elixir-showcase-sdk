@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposListCustomDeploymentRuleIntegrationsResponse do
   @moduledoc """
-  The repos list custom deployment rule integrations response object of the API.
-
   ## Fields
 
     * `:total_count` - The total number of custom deployment protection rule integrations

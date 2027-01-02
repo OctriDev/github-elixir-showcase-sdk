@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsRuleRestrictActionsActors.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:allowed_actors` - Select the actors who can run Actions workflows.

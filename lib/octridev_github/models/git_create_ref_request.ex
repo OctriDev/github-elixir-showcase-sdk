@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateRefRequest do
   @moduledoc """
-  The git create ref request object of the API.
-
   ## Fields
 
     * `:ref` - The name of the fully qualified reference (ie: `refs/heads/master`). If

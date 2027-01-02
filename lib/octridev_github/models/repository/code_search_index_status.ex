@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Repository.CodeSearchIndexStatus do
-  @moduledoc """
-  The status of the code search index for this repository
-
-  ## Fields
-
-    * `:lexical_search_ok`
-    * `:lexical_commit_sha`
-  """
+  @moduledoc "The status of the code search index for this repository"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsSetGithubActionsPermissionsRepositoryRequest do
-  @moduledoc """
-  The actions set github actions permissions repository request object of the API.
-
-  ## Fields
-
-    * `:enabled`
-    * `:allowed_actions`
-    * `:sha_pinning_required`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.AllowedActions
 

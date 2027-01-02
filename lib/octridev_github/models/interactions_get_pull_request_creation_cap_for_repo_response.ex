@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.InteractionsGetPullRequestCreationCapForRepoResponse do
   @moduledoc """
-  The interactions get pull request creation cap for repo response object of the API.
-
   ## Fields
 
     * `:enabled` - Whether the pull request creation cap is enabled

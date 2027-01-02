@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateReleaseAssetRequest do
   @moduledoc """
-  The repos update release asset request object of the API.
-
   ## Fields
 
     * `:name` - The file name of the asset.

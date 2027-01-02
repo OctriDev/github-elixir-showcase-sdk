@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsV2FieldSingleSelectOption do
   @moduledoc """
-  The projects v2 field single select option object of the API.
-
   ## Fields
 
     * `:name` - The display name of the option.

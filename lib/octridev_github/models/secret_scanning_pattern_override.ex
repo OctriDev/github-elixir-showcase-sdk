@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningPatternOverride do
   @moduledoc """
-  The secret scanning pattern override object of the API.
-
   ## Fields
 
     * `:token_type` - The ID of the pattern.

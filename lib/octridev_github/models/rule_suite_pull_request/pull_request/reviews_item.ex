@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RuleSuitePullRequest.PullRequest.ReviewsItem do
   @moduledoc """
-  The reviews item object of the API.
-
   ## Fields
 
     * `:id` - The unique identifier of the review.

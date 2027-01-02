@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Event do
-  @moduledoc """
-  Event
-
-  ## Fields
-
-    * `:id`
-    * `:type`
-    * `:actor`
-    * `:repo`
-    * `:org`
-    * `:payload`
-    * `:public`
-    * `:created_at`
-  """
+  @moduledoc "Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Actor, EventPayload}

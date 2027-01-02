@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateWebhookRequest do
   @moduledoc """
-  The repos create webhook request object of the API.
-
   ## Fields
 
     * `:name` - Use `web` to create a webhook. Default: `web`. This parameter only

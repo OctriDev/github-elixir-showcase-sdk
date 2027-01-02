@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ShortBlob do
-  @moduledoc """
-  Short Blob
-
-  ## Fields
-
-    * `:url`
-    * `:sha`
-  """
+  @moduledoc "Short Blob"
 
   alias OctridevGithub.Internal.Codec
 

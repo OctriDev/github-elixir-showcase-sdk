@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDeploymentRequest do
   @moduledoc """
-  The repos create deployment request object of the API.
-
   ## Fields
 
     * `:ref` - The ref to deploy. This can be a branch, tag, or SHA.

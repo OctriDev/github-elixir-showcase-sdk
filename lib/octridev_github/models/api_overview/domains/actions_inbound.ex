@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiOverview.Domains.ActionsInbound do
-  @moduledoc """
-  The actions inbound object of the API.
-
-  ## Fields
-
-    * `:full_domains`
-    * `:wildcard_domains`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

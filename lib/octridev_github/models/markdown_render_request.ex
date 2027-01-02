@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MarkdownRenderRequest do
   @moduledoc """
-  The markdown render request object of the API.
-
   ## Fields
 
     * `:text` - The Markdown text to render in HTML.

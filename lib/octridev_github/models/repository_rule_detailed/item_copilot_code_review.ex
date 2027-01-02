@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemCopilotCodeReview do
   @moduledoc """
-  The item copilot code review object of the API.
-
   ## Fields
 
     * `:type`

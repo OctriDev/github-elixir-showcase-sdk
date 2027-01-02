@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMilestoneEdited.Changes.Description do
   @moduledoc """
-  The description object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the description if the action was `edited`.

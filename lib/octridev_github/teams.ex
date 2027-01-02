@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Teams do
   @moduledoc "Interact with GitHub Teams."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -74,6 +74,21 @@ defmodule OctridevGithub.Teams do
   @spec list!(Client.t(), String.t(), list_options()) :: [Team.t()]
   def list!(%Client{} = client, org, opts \\ []) do
     client |> list(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list/3` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), String.t(), list_options()) :: PageStream.t(Team.t())
+  def list_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -308,6 +323,30 @@ defmodule OctridevGithub.Teams do
     client |> list_pending_invitations_in_org(org, team_slug, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_pending_invitations_in_org/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_pending_invitations_in_org_stream!("org", "team_slug")
+      |> Enum.take(100)
+  """
+  @spec list_pending_invitations_in_org_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_pending_invitations_in_org_options()
+        ) :: PageStream.t(OrganizationInvitation.t())
+  def list_pending_invitations_in_org_stream!(%Client{} = client, org, team_slug, opts \\ []) do
+    PageStream.new(&list_pending_invitations_in_org(client, org, team_slug, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
+  end
+
   @typedoc "Options of `list_members_in_org/4`."
   @type list_members_in_org_options :: [
           role: :member | :maintainer | :all | String.t(),
@@ -367,6 +406,23 @@ defmodule OctridevGithub.Teams do
   @spec list_members_in_org!(Client.t(), String.t(), String.t(), list_members_in_org_options()) :: [TeamMember.t()]
   def list_members_in_org!(%Client{} = client, org, team_slug, opts \\ []) do
     client |> list_members_in_org(org, team_slug, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_members_in_org/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_members_in_org_stream!("org", "team_slug")
+      |> Enum.take(100)
+  """
+  @spec list_members_in_org_stream!(Client.t(), String.t(), String.t(), list_members_in_org_options()) ::
+          PageStream.t(TeamMember.t())
+  def list_members_in_org_stream!(%Client{} = client, org, team_slug, opts \\ []) do
+    PageStream.new(&list_members_in_org(client, org, team_slug, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -640,6 +696,23 @@ defmodule OctridevGithub.Teams do
   end
 
   @doc """
+  The items of `list_repos_in_org/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_repos_in_org_stream!("org", "team_slug")
+      |> Enum.take(100)
+  """
+  @spec list_repos_in_org_stream!(Client.t(), String.t(), String.t(), list_repos_in_org_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_repos_in_org_stream!(%Client{} = client, org, team_slug, opts \\ []) do
+    PageStream.new(&list_repos_in_org(client, org, team_slug, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull`
   permission for a repository. Repositories inherited through a parent team will
   also be checked.
@@ -907,6 +980,23 @@ defmodule OctridevGithub.Teams do
   end
 
   @doc """
+  The items of `list_child_in_org/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_child_in_org_stream!("org", "team_slug")
+      |> Enum.take(100)
+  """
+  @spec list_child_in_org_stream!(Client.t(), String.t(), String.t(), list_child_in_org_options()) ::
+          PageStream.t(Team.t())
+  def list_child_in_org_stream!(%Client{} = client, org, team_slug, opts \\ []) do
+    PageStream.new(&list_child_in_org(client, org, team_slug, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   > [!WARNING] > **Endpoint closing down notice:** This endpoint route is
   closing down and will be removed from the Teams API. We recommend migrating
   your existing code to use the [Get a team by
@@ -1094,6 +1184,23 @@ defmodule OctridevGithub.Teams do
     client |> list_pending_invitations_legacy(team_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_pending_invitations_legacy/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_pending_invitations_legacy_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_pending_invitations_legacy_stream!(Client.t(), integer(), list_pending_invitations_legacy_options()) ::
+          PageStream.t(OrganizationInvitation.t())
+  def list_pending_invitations_legacy_stream!(%Client{} = client, team_id, opts \\ []) do
+    PageStream.new(&list_pending_invitations_legacy(client, team_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_members_legacy/3`."
   @type list_members_legacy_options :: [
           role: :member | :maintainer | :all | String.t(),
@@ -1153,6 +1260,23 @@ defmodule OctridevGithub.Teams do
   @spec list_members_legacy!(Client.t(), integer(), list_members_legacy_options()) :: [TeamMember.t()]
   def list_members_legacy!(%Client{} = client, team_id, opts \\ []) do
     client |> list_members_legacy(team_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_members_legacy/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_members_legacy_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_members_legacy_stream!(Client.t(), integer(), list_members_legacy_options()) ::
+          PageStream.t(TeamMember.t())
+  def list_members_legacy_stream!(%Client{} = client, team_id, opts \\ []) do
+    PageStream.new(&list_members_legacy(client, team_id, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @doc """
@@ -1560,6 +1684,23 @@ defmodule OctridevGithub.Teams do
   end
 
   @doc """
+  The items of `list_repos_legacy/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_repos_legacy_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_repos_legacy_stream!(Client.t(), integer(), list_repos_legacy_options()) ::
+          PageStream.t(MinimalRepository.t())
+  def list_repos_legacy_stream!(%Client{} = client, team_id, opts \\ []) do
+    PageStream.new(&list_repos_legacy(client, team_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
+  @doc """
   > [!WARNING] > **Endpoint closing down notice:** This endpoint route is
   closing down and will be removed from the Teams API. We recommend migrating
   your existing code to use the new [Check team permissions for a
@@ -1792,6 +1933,22 @@ defmodule OctridevGithub.Teams do
     client |> list_child_legacy(team_id, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_child_legacy/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_child_legacy_stream!(1)
+      |> Enum.take(100)
+  """
+  @spec list_child_legacy_stream!(Client.t(), integer(), list_child_legacy_options()) :: PageStream.t(Team.t())
+  def list_child_legacy_stream!(%Client{} = client, team_id, opts \\ []) do
+    PageStream.new(&list_child_legacy(client, team_id, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `list_for_authenticated_user/2`."
   @type list_for_authenticated_user_options :: [
           per_page: integer(),
@@ -1841,5 +1998,22 @@ defmodule OctridevGithub.Teams do
   @spec list_for_authenticated_user!(Client.t(), list_for_authenticated_user_options()) :: [TeamFull.t()]
   def list_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Teams.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(TeamFull.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [], next: {:page, :page, []})
   end
 end

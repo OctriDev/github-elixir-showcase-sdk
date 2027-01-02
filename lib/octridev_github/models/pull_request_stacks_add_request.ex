@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequestStacksAddRequest do
   @moduledoc """
-  The pull request stacks add request object of the API.
-
   ## Fields
 
     * `:pull_requests` - An ordered list of pull request numbers to append to the stack, from the

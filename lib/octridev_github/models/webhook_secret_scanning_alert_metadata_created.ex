@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecretScanningAlertMetadataCreated do
-  @moduledoc """
-  secret_scanning_alert metadata created event
-
-  ## Fields
-
-    * `:action`
-    * `:alert`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "secret_scanning_alert metadata created event"
 
   alias OctridevGithub.Internal.Codec
 

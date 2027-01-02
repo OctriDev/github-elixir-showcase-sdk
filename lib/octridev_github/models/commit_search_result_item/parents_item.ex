@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitSearchResultItem.ParentsItem do
-  @moduledoc """
-  The parents item object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:html_url`
-    * `:sha`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

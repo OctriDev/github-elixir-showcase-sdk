@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningVariantAnalysis.SkippedRepositories.NotFoundRepos do
   @moduledoc """
-  The not found repos object of the API.
-
   ## Fields
 
     * `:repository_count` - The total number of repositories that were skipped for this reason.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhooksChanges8.Tier do
   @moduledoc """
-  The tier object of the API.
-
   ## Fields
 
     * `:from` - The `tier_changed` and `pending_tier_change` will include the original

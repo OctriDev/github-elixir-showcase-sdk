@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequest do
   @moduledoc """
-  The actions set selected repositories enabled github actions organization request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - List of repository IDs to enable for GitHub Actions.

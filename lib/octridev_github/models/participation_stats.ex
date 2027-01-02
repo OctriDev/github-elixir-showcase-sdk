@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ParticipationStats do
-  @moduledoc """
-  Participation Stats
-
-  ## Fields
-
-    * `:all`
-    * `:owner`
-  """
+  @moduledoc "Participation Stats"
 
   alias OctridevGithub.Internal.Codec
 

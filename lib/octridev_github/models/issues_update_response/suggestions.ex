@@ -8,14 +8,6 @@ defmodule OctridevGithub.Models.IssuesUpdateResponse.Suggestions do
   the request or with no pending or ignored suggestions. Items tagged `ignored`
   are echoes of the current request's inputs that were not persisted as pending
   suggestions.
-
-  ## Fields
-
-    * `:type`
-    * `:issue_field_values`
-    * `:labels`
-    * `:assignees`
-    * `:state`
   """
 
   alias OctridevGithub.Internal.Codec

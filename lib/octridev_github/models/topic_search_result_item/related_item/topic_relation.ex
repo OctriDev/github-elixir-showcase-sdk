@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.TopicSearchResultItem.RelatedItem.TopicRelation do
-  @moduledoc """
-  The topic relation object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:topic_id`
-    * `:relation_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

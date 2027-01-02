@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListSelfHostedRunnerGroupsForOrgResponse do
-  @moduledoc """
-  The actions list self hosted runner groups for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:runner_groups`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RunnerGroupsOrg
 

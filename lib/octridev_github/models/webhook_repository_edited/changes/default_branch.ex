@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryEdited.Changes.DefaultBranch do
-  @moduledoc """
-  The default branch object of the API.
-
-  ## Fields
-
-    * `:from`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

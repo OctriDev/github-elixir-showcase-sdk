@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposGenerateReleaseNotesRequest do
   @moduledoc """
-  The repos generate release notes request object of the API.
-
   ## Fields
 
     * `:tag_name` - The tag name for the release. This can be an existing tag or a new one.

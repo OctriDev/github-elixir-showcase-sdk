@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ItemReordered.Changes.PreviousProjectsV2ItemNodeId do
-  @moduledoc """
-  The previous projects v2 item node id object of the API.
-
-  ## Fields
-
-    * `:from`
-    * `:to`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

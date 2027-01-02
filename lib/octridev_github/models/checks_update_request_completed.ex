@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksUpdateRequestCompleted do
   @moduledoc """
-  The checks update request completed object of the API.
-
   ## Fields
 
     * `:name` - The name of the check. For example, "code-coverage".

@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableLicenseSimple do
-  @moduledoc """
-  License Simple
-
-  ## Fields
-
-    * `:key`
-    * `:name`
-    * `:url`
-    * `:spdx_id`
-    * `:node_id`
-    * `:html_url`
-  """
+  @moduledoc "License Simple"
 
   alias OctridevGithub.Internal.Codec
 

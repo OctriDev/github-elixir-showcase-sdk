@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssuesUnlabeled do
-  @moduledoc """
-  issues unlabeled event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:issue`
-    * `:label`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "issues unlabeled event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CheckRun.Output do
-  @moduledoc """
-  The output object of the API.
-
-  ## Fields
-
-    * `:title`
-    * `:summary`
-    * `:text`
-    * `:annotations_count`
-    * `:annotations_url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

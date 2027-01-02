@@ -2,34 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SimpleUser do
-  @moduledoc """
-  A GitHub user.
-
-  ## Fields
-
-    * `:name`
-    * `:email`
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:starred_at`
-    * `:user_view_type`
-  """
+  @moduledoc "A GitHub user."
 
   alias OctridevGithub.Internal.Codec
 

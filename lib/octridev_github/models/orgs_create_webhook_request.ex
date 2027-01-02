@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCreateWebhookRequest do
   @moduledoc """
-  The orgs create webhook request object of the API.
-
   ## Fields
 
     * `:name` - Must be passed as "web".

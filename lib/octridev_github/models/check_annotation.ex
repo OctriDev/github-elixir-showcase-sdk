@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CheckAnnotation do
-  @moduledoc """
-  Check Annotation
-
-  ## Fields
-
-    * `:path`
-    * `:start_line`
-    * `:end_line`
-    * `:start_column`
-    * `:end_column`
-    * `:annotation_level`
-    * `:title`
-    * `:message`
-    * `:raw_details`
-    * `:blob_href`
-  """
+  @moduledoc "Check Annotation"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDeploymentStatusRequest do
   @moduledoc """
-  The repos create deployment status request object of the API.
-
   ## Fields
 
     * `:state` - The state of the status. When you set a transient deployment to

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.AppsListReposAccessibleToInstallationResponse do
-  @moduledoc """
-  The apps list repos accessible to installation response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:repositories`
-    * `:repository_selection`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.AppsListReposAccessibleToInstallationResponse.RepositoriesItem
 

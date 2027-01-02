@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDiscussionDeleted do
-  @moduledoc """
-  discussion deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:discussion`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "discussion deleted event"
 
   alias OctridevGithub.Internal.Codec
 

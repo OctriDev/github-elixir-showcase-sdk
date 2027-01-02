@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ProjectEdited.Changes do
-  @moduledoc """
-  The changes object of the API.
-
-  ## Fields
-
-    * `:description`
-    * `:public`
-    * `:short_description`
-    * `:title`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectsV2ProjectEdited.Changes.{Description, Public, ShortDescription, Title}
 

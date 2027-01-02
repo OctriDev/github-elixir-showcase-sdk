@@ -10,10 +10,6 @@ defmodule OctridevGithub.Models.ActionsPolicyWorkflowPathCondition do
   requires at least one included or excluded pattern. This is validated
   server-side rather than by this schema, which can also describe existing
   stored conditions.
-
-  ## Fields
-
-    * `:workflow_path`
   """
 
   alias OctridevGithub.Internal.Codec

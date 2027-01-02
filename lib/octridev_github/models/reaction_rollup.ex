@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReactionRollup do
-  @moduledoc """
-  Reaction Rollup
-
-  ## Fields
-
-    * `:url`
-    * `:total_count`
-    * `:plus_1`
-    * `:minus_1`
-    * `:laugh`
-    * `:confused`
-    * `:heart`
-    * `:hooray`
-    * `:eyes`
-    * `:rocket`
-  """
+  @moduledoc "Reaction Rollup"
 
   alias OctridevGithub.Internal.Codec
 

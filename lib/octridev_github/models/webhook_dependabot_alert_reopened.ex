@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDependabotAlertReopened do
-  @moduledoc """
-  Dependabot alert reopened event
-
-  ## Fields
-
-    * `:action`
-    * `:alert`
-    * `:installation`
-    * `:organization`
-    * `:enterprise`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "Dependabot alert reopened event"
 
   alias OctridevGithub.Internal.Codec
 

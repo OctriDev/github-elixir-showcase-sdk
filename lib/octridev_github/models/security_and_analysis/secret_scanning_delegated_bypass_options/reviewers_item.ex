@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecurityAndAnalysis.SecretScanningDelegatedBypassOptions.ReviewersItem do
   @moduledoc """
-  The reviewers item object of the API.
-
   ## Fields
 
     * `:reviewer_id` - The ID of the team or role selected as a bypass reviewer

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateForAuthenticatedUserRequest do
   @moduledoc """
-  The repos create for authenticated user request object of the API.
-
   ## Fields
 
     * `:name` - The name of the repository.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateWithPrForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces create with pr for authenticated user request object of the API.
-
   ## Fields
 
     * `:location` - The requested location for a new codespace. Best efforts are made to

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentTasksCreateTaskInRepoRequest do
   @moduledoc """
-  The agent tasks create task in repo request object of the API.
-
   ## Fields
 
     * `:prompt` - The user's prompt for the agent

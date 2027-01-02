@@ -2,22 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookInstallationTargetRenamed do
-  @moduledoc """
-  The webhook installation target renamed object of the API.
-
-  ## Fields
-
-    * `:account`
-    * `:action`
-    * `:changes`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:target_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.{

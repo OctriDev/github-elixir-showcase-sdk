@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleCommitAuthorEmailPattern do
-  @moduledoc """
-  Parameters to be used for the commit_author_email_pattern rule
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Parameters to be used for the commit_author_email_pattern rule"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleCommitAuthorEmailPattern.Parameters

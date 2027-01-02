@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsUpdatePatAccessesRequest do
   @moduledoc """
-  The orgs update pat accesses request object of the API.
-
   ## Fields
 
     * `:action` - Action to apply to the fine-grained personal access token.

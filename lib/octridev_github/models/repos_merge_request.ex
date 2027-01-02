@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposMergeRequest do
   @moduledoc """
-  The repos merge request object of the API.
-
   ## Fields
 
     * `:base` - The name of the base branch that the head will be merged into.

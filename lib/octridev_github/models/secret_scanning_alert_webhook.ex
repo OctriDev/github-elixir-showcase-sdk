@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningAlertWebhook do
   @moduledoc """
-  The secret scanning alert webhook object of the API.
-
   ## Fields
 
     * `:number`

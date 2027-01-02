@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.Artifact.WorkflowRun do
-  @moduledoc """
-  The workflow run object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:repository_id`
-    * `:head_repository_id`
-    * `:head_branch`
-    * `:head_sha`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

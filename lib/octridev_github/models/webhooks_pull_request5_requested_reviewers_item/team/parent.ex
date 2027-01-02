@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhooksPullRequest5RequestedReviewersItem.Team.Parent do
   @moduledoc """
-  The parent object of the API.
-
   ## Fields
 
     * `:description` - Description of the team

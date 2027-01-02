@@ -4,7 +4,7 @@
 defmodule OctridevGithub.AgentTasks do
   @moduledoc "Endpoints to manage and interact with agent tasks."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, Models, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -141,6 +141,23 @@ defmodule OctridevGithub.AgentTasks do
           AgentTasksListTasksForRepoResponse.t()
   def list_tasks_for_repo!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_tasks_for_repo(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_tasks_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.AgentTasks.list_tasks_for_repo_stream!("owner", "repo")
+      |> Enum.take(100)
+  """
+  @spec list_tasks_for_repo_stream!(Client.t(), String.t(), String.t(), list_tasks_for_repo_options()) ::
+          PageStream.t(Models.AgentTasksListTasksForRepoResponse.TasksItem.t())
+  def list_tasks_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_tasks_for_repo(client, owner, repo, &1), opts, items: [:tasks], next: {:page, :page, []})
   end
 
   @doc """
@@ -354,6 +371,22 @@ defmodule OctridevGithub.AgentTasks do
   @spec list_tasks!(Client.t(), list_tasks_options()) :: AgentTasksListTasksResponse.t()
   def list_tasks!(%Client{} = client, opts \\ []) do
     client |> list_tasks(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_tasks/2` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.AgentTasks.list_tasks_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_tasks_stream!(Client.t(), list_tasks_options()) ::
+          PageStream.t(Models.AgentTasksListTasksResponse.TasksItem.t())
+  def list_tasks_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_tasks(client, &1), opts, items: [:tasks], next: {:page, :page, []})
   end
 
   @doc """

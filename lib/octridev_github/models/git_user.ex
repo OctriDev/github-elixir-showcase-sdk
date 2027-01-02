@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GitUser do
-  @moduledoc """
-  Metaproperties for Git author/committer information.
-
-  ## Fields
-
-    * `:name`
-    * `:email`
-    * `:date`
-  """
+  @moduledoc "Metaproperties for Git author/committer information."
 
   alias OctridevGithub.Internal.Codec
 

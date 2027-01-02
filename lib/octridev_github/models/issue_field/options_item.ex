@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssueField.OptionsItem do
   @moduledoc """
-  The options item object of the API.
-
   ## Fields
 
     * `:id` - The unique identifier of the option.

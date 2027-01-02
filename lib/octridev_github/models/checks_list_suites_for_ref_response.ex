@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ChecksListSuitesForRefResponse do
-  @moduledoc """
-  The checks list suites for ref response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:check_suites`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CheckSuite
 

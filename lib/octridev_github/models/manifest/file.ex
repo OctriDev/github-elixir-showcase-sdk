@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.Manifest.File do
   @moduledoc """
-  The file object of the API.
-
   ## Fields
 
     * `:source_location` - The path of the manifest file relative to the root of the Git

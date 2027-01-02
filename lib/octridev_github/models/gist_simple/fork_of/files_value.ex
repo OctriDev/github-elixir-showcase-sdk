@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GistSimple.ForkOf.FilesValue do
-  @moduledoc """
-  The files value object of the API.
-
-  ## Fields
-
-    * `:filename`
-    * `:type`
-    * `:language`
-    * `:raw_url`
-    * `:size`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

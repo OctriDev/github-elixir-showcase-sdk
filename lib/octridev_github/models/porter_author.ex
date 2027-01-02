@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PorterAuthor do
-  @moduledoc """
-  Porter Author
-
-  ## Fields
-
-    * `:id`
-    * `:remote_id`
-    * `:remote_name`
-    * `:email`
-    * `:name`
-    * `:url`
-    * `:import_url`
-  """
+  @moduledoc "Porter Author"
 
   alias OctridevGithub.Internal.Codec
 

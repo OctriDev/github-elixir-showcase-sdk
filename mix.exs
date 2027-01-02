@@ -5,6 +5,7 @@ defmodule OctridevGithub.MixProject do
   use Mix.Project
 
   @version "1.1.4"
+  @source_url "https://github.com/OctriDev/github-elixir-showcase-sdk"
 
   def project do
     [
@@ -17,7 +18,12 @@ defmodule OctridevGithub.MixProject do
       description: "Elixir client for the GitHub API",
       package: package(),
       docs: docs(),
-      dialyzer: [plt_add_apps: [:mix, :ex_unit]]
+      escript: [main_module: OctridevGithub.CLI, name: "octridev-github-cli", emu_args: "+Bd"],
+      dialyzer: [
+        plt_add_apps: [:mix, :ex_unit],
+        # Dialyzer checks this package itself, so its cache holds only the dependencies.
+        plt_ignore_apps: [:octridev_github]
+      ]
     ]
   end
 
@@ -45,6 +51,7 @@ defmodule OctridevGithub.MixProject do
     [
       licenses: ["MIT"],
       links: %{
+        "Source" => @source_url,
         "Documentation" => "https://docs.github.com/rest/",
         "Website" => "https://support.github.com/contact?tags=dotcom-rest-api"
       },
@@ -57,6 +64,7 @@ defmodule OctridevGithub.MixProject do
       main: "readme",
       extras: ["README.md", "CHANGELOG.md", "LICENSE"],
       source_ref: "v#{@version}",
+      source_url: @source_url,
       groups_for_modules: [
         Models: ~r/^OctridevGithub\.Models\./,
         Errors: ~r/Error$/

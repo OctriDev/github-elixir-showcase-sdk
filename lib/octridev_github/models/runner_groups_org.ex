@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RunnerGroupsOrg do
   @moduledoc """
-  The runner groups org object of the API.
-
   ## Fields
 
     * `:id`

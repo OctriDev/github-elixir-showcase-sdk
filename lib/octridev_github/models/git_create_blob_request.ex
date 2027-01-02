@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateBlobRequest do
   @moduledoc """
-  The git create blob request object of the API.
-
   ## Fields
 
     * `:content` - The new blob's content.

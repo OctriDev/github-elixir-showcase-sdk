@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisory.Cvss do
   @moduledoc """
-  The cvss object of the API.
-
   ## Fields
 
     * `:vector_string` - The CVSS vector.

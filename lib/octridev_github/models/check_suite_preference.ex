@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CheckSuitePreference do
-  @moduledoc """
-  Check suite configuration preferences for a repository.
-
-  ## Fields
-
-    * `:preferences`
-    * `:repository`
-  """
+  @moduledoc "Check suite configuration preferences for a repository."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CheckSuitePreference.Preferences

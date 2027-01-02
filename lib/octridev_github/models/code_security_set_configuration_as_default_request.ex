@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecuritySetConfigurationAsDefaultRequest do
   @moduledoc """
-  The code security set configuration as default request object of the API.
-
   ## Fields
 
     * `:default_for_new_repos` - Specify which types of repository this security configuration should be

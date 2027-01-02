@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddItemForUserRequest do
   @moduledoc """
-  The projects add item for user request object of the API.
-
   ## Fields
 
     * `:type` - The type of item to add to the project. Must be either Issue or

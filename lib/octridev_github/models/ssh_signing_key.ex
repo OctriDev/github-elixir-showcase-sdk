@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SshSigningKey do
-  @moduledoc """
-  A public SSH key used to sign Git commits
-
-  ## Fields
-
-    * `:key`
-    * `:id`
-    * `:title`
-    * `:created_at`
-  """
+  @moduledoc "A public SSH key used to sign Git commits"
 
   alias OctridevGithub.Internal.Codec
 

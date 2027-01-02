@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateCommitStatusRequest do
   @moduledoc """
-  The repos create commit status request object of the API.
-
   ## Fields
 
     * `:state` - The state of the status.

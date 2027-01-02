@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectCardCreated do
-  @moduledoc """
-  project_card created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:project_card`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "project_card created event"
 
   alias OctridevGithub.Internal.Codec
 

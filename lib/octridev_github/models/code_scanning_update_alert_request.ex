@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeScanningUpdateAlertRequest do
-  @moduledoc """
-  The code scanning update alert request object of the API.
-
-  ## Fields
-
-    * `:state`
-    * `:dismissed_reason`
-    * `:dismissed_comment`
-    * `:create_request`
-    * `:assignees`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{CodeScanningAlertDismissedReason, CodeScanningAlertSetState}
 

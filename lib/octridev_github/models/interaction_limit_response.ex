@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.InteractionLimitResponse do
-  @moduledoc """
-  Interaction limit settings.
-
-  ## Fields
-
-    * `:limit`
-    * `:origin`
-    * `:expires_at`
-  """
+  @moduledoc "Interaction limit settings."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.InteractionGroup

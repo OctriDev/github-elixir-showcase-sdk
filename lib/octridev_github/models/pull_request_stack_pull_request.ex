@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStackPullRequest do
-  @moduledoc """
-  Pull Request Stack Pull Request
-
-  ## Fields
-
-    * `:id`
-    * `:number`
-    * `:url`
-    * `:head`
-    * `:base`
-    * `:node_id`
-    * `:title`
-    * `:state`
-    * `:merged_at`
-    * `:draft`
-    * `:html_url`
-    * `:user`
-  """
+  @moduledoc "Pull Request Stack Pull Request"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models

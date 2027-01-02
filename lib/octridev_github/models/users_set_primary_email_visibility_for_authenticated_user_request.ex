@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequest do
   @moduledoc """
-  The users set primary email visibility for authenticated user request object of the API.
-
   ## Fields
 
     * `:visibility` - Denotes whether an email is publicly visible.

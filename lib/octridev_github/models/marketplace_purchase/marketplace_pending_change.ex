@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MarketplacePurchase.MarketplacePendingChange do
-  @moduledoc """
-  The marketplace pending change object of the API.
-
-  ## Fields
-
-    * `:is_installed`
-    * `:effective_date`
-    * `:unit_count`
-    * `:id`
-    * `:plan`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.MarketplaceListingPlan
 

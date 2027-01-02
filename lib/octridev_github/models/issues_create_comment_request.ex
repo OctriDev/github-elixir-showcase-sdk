@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesCreateCommentRequest do
   @moduledoc """
-  The issues create comment request object of the API.
-
   ## Fields
 
     * `:body` - The contents of the comment.

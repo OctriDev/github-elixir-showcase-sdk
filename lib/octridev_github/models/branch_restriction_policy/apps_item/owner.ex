@@ -2,37 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchRestrictionPolicy.AppsItem.Owner do
-  @moduledoc """
-  The owner object of the API.
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:repos_url`
-    * `:events_url`
-    * `:hooks_url`
-    * `:issues_url`
-    * `:members_url`
-    * `:public_members_url`
-    * `:avatar_url`
-    * `:description`
-    * `:gravatar_id`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:user_view_type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

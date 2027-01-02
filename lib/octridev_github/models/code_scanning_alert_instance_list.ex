@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeScanningAlertInstanceList do
   @moduledoc """
-  The code scanning alert instance list object of the API.
-
   ## Fields
 
     * `:ref`

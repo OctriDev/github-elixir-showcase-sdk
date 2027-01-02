@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryUpdated do
-  @moduledoc """
-  security_advisory updated event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:security_advisory`
-    * `:sender`
-  """
+  @moduledoc "security_advisory updated event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleRequiredSignatures do
-  @moduledoc """
-  Commits pushed to matching refs must have verified signatures.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Commits pushed to matching refs must have verified signatures."
 
   alias OctridevGithub.Internal.Codec
 

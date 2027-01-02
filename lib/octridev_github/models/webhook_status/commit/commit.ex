@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookStatus.Commit.Commit do
-  @moduledoc """
-  The commit object of the API.
-
-  ## Fields
-
-    * `:author`
-    * `:comment_count`
-    * `:committer`
-    * `:message`
-    * `:tree`
-    * `:url`
-    * `:verification`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookStatus.Commit.Commit.{Author, Committer, Tree, Verification}
 

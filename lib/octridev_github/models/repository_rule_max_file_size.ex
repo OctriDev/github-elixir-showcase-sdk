@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleMaxFileSize do
   @moduledoc """
   Prevent commits with individual files that exceed the specified limit from
   being pushed to the commit graph.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

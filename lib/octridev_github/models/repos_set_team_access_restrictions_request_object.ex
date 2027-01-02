@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposSetTeamAccessRestrictionsRequestObject do
   @moduledoc """
-  The repos set team access restrictions request object object of the API.
-
   ## Fields
 
     * `:teams` - The slug values for teams

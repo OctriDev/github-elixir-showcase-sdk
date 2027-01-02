@@ -2,21 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MarketplacePurchase.MarketplacePurchase do
-  @moduledoc """
-  The marketplace purchase object of the API.
-
-  ## Fields
-
-    * `:billing_cycle`
-    * `:next_billing_date`
-    * `:is_installed`
-    * `:unit_count`
-    * `:on_free_trial`
-    * `:free_trial_ends_on`
-    * `:updated_at`
-    * `:plan`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.MarketplaceListingPlan
 

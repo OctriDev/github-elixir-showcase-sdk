@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GistsUpdateRequest do
   @moduledoc """
-  The gists update request object of the API.
-
   ## Fields
 
     * `:description` - The description of the gist.

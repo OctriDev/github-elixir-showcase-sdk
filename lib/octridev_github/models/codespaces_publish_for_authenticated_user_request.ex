@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesPublishForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces publish for authenticated user request object of the API.
-
   ## Fields
 
     * `:name` - A name for the new repository.

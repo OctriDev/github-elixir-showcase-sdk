@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateOrUpdateOrgSecretRequest do
   @moduledoc """
-  The codespaces create or update org secret request object of the API.
-
   ## Fields
 
     * `:encrypted_value` - The value for your secret, encrypted with

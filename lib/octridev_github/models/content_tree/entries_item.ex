@@ -2,23 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ContentTree.EntriesItem do
-  @moduledoc """
-  The entries item object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:size`
-    * `:name`
-    * `:path`
-    * `:sha`
-    * `:url`
-    * `:git_url`
-    * `:html_url`
-    * `:download_url`
-    * `:links`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ContentTree.EntriesItem.Links
 

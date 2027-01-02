@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateForAuthenticatedUserRequestWithRepositoryId do
   @moduledoc """
-  The codespaces create for authenticated user request with repository id object of the API.
-
   ## Fields
 
     * `:repository_id` - Repository id for this codespace

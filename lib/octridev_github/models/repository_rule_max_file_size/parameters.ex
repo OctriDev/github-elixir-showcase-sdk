@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleMaxFileSize.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:max_file_size` - The maximum file size allowed in megabytes. This limit does not apply to

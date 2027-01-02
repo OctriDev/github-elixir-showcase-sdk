@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GitignoreTemplate do
-  @moduledoc """
-  Gitignore Template
-
-  ## Fields
-
-    * `:name`
-    * `:source`
-  """
+  @moduledoc "Gitignore Template"
 
   alias OctridevGithub.Internal.Codec
 

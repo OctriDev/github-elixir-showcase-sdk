@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullRequest.LabelsItem do
   @moduledoc """
-  The labels item object of the API.
-
   ## Fields
 
     * `:id`

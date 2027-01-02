@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsAddOrUpdateMembershipForUserLegacyRequest do
   @moduledoc """
-  The teams add or update membership for user legacy request object of the API.
-
   ## Fields
 
     * `:role` - The role that this user should have in the team.

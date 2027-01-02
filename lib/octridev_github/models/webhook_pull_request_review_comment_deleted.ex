@@ -2,20 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewCommentDeleted do
-  @moduledoc """
-  pull_request_review_comment deleted event
-
-  ## Fields
-
-    * `:action`
-    * `:comment`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:pull_request`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "pull_request_review_comment deleted event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ThreadSubscription do
-  @moduledoc """
-  Thread Subscription
-
-  ## Fields
-
-    * `:subscribed`
-    * `:ignored`
-    * `:reason`
-    * `:created_at`
-    * `:url`
-    * `:thread_url`
-    * `:repository_url`
-  """
+  @moduledoc "Thread Subscription"
 
   alias OctridevGithub.Internal.Codec
 

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchProtection.BlockCreations do
-  @moduledoc """
-  The block creations object of the API.
-
-  ## Fields
-
-    * `:enabled`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

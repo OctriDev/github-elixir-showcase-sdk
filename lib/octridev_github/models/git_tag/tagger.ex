@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GitTag.Tagger do
-  @moduledoc """
-  The tagger object of the API.
-
-  ## Fields
-
-    * `:date`
-    * `:email`
-    * `:name`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

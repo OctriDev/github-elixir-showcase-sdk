@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListRepoAutomationsResponse.AutomationsItem.Triggers.PullRequestLabeled do
   @moduledoc """
-  The pull request labeled object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

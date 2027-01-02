@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMarketplacePurchasePendingChange.PreviousMarketplacePurchase.Account do
-  @moduledoc """
-  The account object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:login`
-    * `:node_id`
-    * `:organization_billing_email`
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

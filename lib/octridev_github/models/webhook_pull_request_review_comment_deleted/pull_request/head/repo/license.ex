@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewCommentDeleted.PullRequest.Head.Repo.License do
-  @moduledoc """
-  License
-
-  ## Fields
-
-    * `:key`
-    * `:name`
-    * `:node_id`
-    * `:spdx_id`
-    * `:url`
-  """
+  @moduledoc "License"
 
   alias OctridevGithub.Internal.Codec
 

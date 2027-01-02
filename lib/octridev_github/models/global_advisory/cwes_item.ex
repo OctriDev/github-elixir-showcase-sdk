@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GlobalAdvisory.CwesItem do
   @moduledoc """
-  The cwes item object of the API.
-
   ## Fields
 
     * `:cwe_id` - The Common Weakness Enumeration (CWE) identifier.

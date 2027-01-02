@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WorkflowRunUsage.Billable.MACOS.JobRunsItem do
-  @moduledoc """
-  The job runs item object of the API.
-
-  ## Fields
-
-    * `:job_id`
-    * `:duration_ms`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

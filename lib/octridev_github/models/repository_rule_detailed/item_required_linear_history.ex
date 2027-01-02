@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemRequiredLinearHistory do
   @moduledoc """
-  The item required linear history object of the API.
-
   ## Fields
 
     * `:type`

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesSetRepositoriesForSecretForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces set repositories for secret for authenticated user request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - An array of repository ids for which a codespace can access the secret.

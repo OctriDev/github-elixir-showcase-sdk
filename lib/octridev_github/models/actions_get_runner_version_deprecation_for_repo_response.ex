@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsGetRunnerVersionDeprecationForRepoResponse do
   @moduledoc """
-  The actions get runner version deprecation for repo response object of the API.
-
   ## Fields
 
     * `:runner_version` - The runner version string.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesAddAssigneesRequestAssigneesItem.ItemObject do
   @moduledoc """
-  The item object object of the API.
-
   ## Fields
 
     * `:login` - The login of the user to assign.

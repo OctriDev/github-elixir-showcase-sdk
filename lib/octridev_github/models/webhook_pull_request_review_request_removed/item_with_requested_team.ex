@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewRequestRemoved.ItemWithRequestedTeam do
   @moduledoc """
-  The item with requested team object of the API.
-
   ## Fields
 
     * `:action`

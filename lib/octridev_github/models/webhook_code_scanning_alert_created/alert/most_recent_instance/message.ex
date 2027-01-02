@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCodeScanningAlertCreated.Alert.MostRecentInstance.Message do
-  @moduledoc """
-  The message object of the API.
-
-  ## Fields
-
-    * `:text`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

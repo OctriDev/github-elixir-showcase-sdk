@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMemberAdded.Changes.RoleName do
-  @moduledoc """
-  The role assigned to the collaborator.
-
-  ## Fields
-
-    * `:to`
-  """
+  @moduledoc "The role assigned to the collaborator."
 
   alias OctridevGithub.Internal.Codec
 

@@ -4,7 +4,7 @@
 defmodule OctridevGithub.SecretScanning do
   @moduledoc "Retrieve secret scanning alerts from a repository."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -217,6 +217,23 @@ defmodule OctridevGithub.SecretScanning do
         ]
   def list_alerts_for_org!(%Client{} = client, org, opts \\ []) do
     client |> list_alerts_for_org(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_alerts_for_org/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.SecretScanning.list_alerts_for_org_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_alerts_for_org_stream!(Client.t(), String.t(), list_alerts_for_org_options()) ::
+          PageStream.t(OrganizationSecretScanningAlert.t())
+  def list_alerts_for_org_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_alerts_for_org(client, org, &1), opts, items: [], next: {:page, :page, []})
   end
 
   @typedoc "Options of `list_org_custom_patterns/3`."
@@ -748,6 +765,23 @@ defmodule OctridevGithub.SecretScanning do
     client |> list_alerts_for_repo(owner, repo, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  The items of `list_alerts_for_repo/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.SecretScanning.list_alerts_for_repo_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_alerts_for_repo_stream!(Client.t(), String.t(), String.t(), list_alerts_for_repo_options()) ::
+          PageStream.t(SecretScanningAlert.t())
+  def list_alerts_for_repo_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_alerts_for_repo(client, owner, repo, &1), opts, items: [], next: {:page, :page, []})
+  end
+
   @typedoc "Options of `get_alert/5`."
   @type get_alert_options :: [hide_secret: boolean(), request_options: Client.request_options()]
 
@@ -943,6 +977,35 @@ defmodule OctridevGithub.SecretScanning do
           [SecretScanningLocation.t()]
   def list_locations_for_alert!(%Client{} = client, owner, repo, alert_number, opts \\ []) do
     client |> list_locations_for_alert(owner, repo, alert_number, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_locations_for_alert/5` across every page, fetched as they
+  are read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.SecretScanning.list_locations_for_alert_stream!(
+        "octocat",
+        "Hello-World",
+        1
+      )
+      |> Enum.take(100)
+  """
+  @spec list_locations_for_alert_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          integer(),
+          list_locations_for_alert_options()
+        ) :: PageStream.t(SecretScanningLocation.t())
+  def list_locations_for_alert_stream!(%Client{} = client, owner, repo, alert_number, opts \\ []) do
+    PageStream.new(&list_locations_for_alert(client, owner, repo, alert_number, &1), opts,
+      items: [],
+      next: {:page, :page, []}
+    )
   end
 
   @typedoc "Options of `list_repo_custom_patterns/4`."

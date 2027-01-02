@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MarketplaceAccount do
-  @moduledoc """
-  Marketplace Account
-
-  ## Fields
-
-    * `:url`
-    * `:id`
-    * `:type`
-    * `:node_id`
-    * `:login`
-    * `:email`
-    * `:organization_billing_email`
-  """
+  @moduledoc "Marketplace Account"
 
   alias OctridevGithub.Internal.Codec
 

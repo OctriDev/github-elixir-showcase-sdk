@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsRerequestReviewersRequest do
   @moduledoc """
-  The pulls rerequest reviewers request object of the API.
-
   ## Fields
 
     * `:reviewers` - An array of user `login`s whose reviews will be rerequested.

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestStackMinimal.PullRequestsItem.Head do
-  @moduledoc """
-  The head object of the API.
-
-  ## Fields
-
-    * `:ref`
-    * `:sha`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -2,31 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableRepositoryWebhooks.TemplateRepository.Owner do
-  @moduledoc """
-  The owner object of the API.
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

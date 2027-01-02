@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookRepositoryTransferred.Changes.Owner.From do
   @moduledoc """
-  The from object of the API.
-
   ## Fields
 
     * `:organization` - Organization

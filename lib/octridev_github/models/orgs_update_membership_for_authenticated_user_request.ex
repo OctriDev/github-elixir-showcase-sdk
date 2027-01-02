@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsUpdateMembershipForAuthenticatedUserRequest do
   @moduledoc """
-  The orgs update membership for authenticated user request object of the API.
-
   ## Fields
 
     * `:state` - The state that the membership should be in. Only `"active"` will be

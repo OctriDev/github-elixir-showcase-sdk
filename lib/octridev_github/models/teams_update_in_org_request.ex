@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.TeamsUpdateInOrgRequest do
   @moduledoc """
-  The teams update in org request object of the API.
-
   ## Fields
 
     * `:name` - The name of the team.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateStatusCheckProtectionRequest do
   @moduledoc """
-  The repos update status check protection request object of the API.
-
   ## Fields
 
     * `:strict` - Require branches to be up to date before merging.

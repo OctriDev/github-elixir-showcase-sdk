@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MilestonedIssueEvent do
-  @moduledoc """
-  Milestoned Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:milestone`
-  """
+  @moduledoc "Milestoned Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.MilestonedIssueEvent.Milestone

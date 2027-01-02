@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CredentialsRevokeRequest do
   @moduledoc """
-  The credentials revoke request object of the API.
-
   ## Fields
 
     * `:credentials` - A list of credentials to be revoked, up to 1000 per request.

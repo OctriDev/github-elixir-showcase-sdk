@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReferencedWorkflow do
-  @moduledoc """
-  A workflow referenced/reused by the initial caller workflow
-
-  ## Fields
-
-    * `:path`
-    * `:sha`
-    * `:ref`
-  """
+  @moduledoc "A workflow referenced/reused by the initial caller workflow"
 
   alias OctridevGithub.Internal.Codec
 

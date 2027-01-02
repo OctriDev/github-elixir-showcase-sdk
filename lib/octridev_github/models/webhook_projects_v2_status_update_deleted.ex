@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2StatusUpdateDeleted do
-  @moduledoc """
-  Projects v2 Status Update Deleted Event
-
-  ## Fields
-
-    * `:action`
-    * `:installation`
-    * `:organization`
-    * `:projects_v2_status_update`
-    * `:sender`
-  """
+  @moduledoc "Projects v2 Status Update Deleted Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{OrganizationSimpleWebhooks, ProjectsV2StatusUpdate, SimpleInstallation, SimpleUser}

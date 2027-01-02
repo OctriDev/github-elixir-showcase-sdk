@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingAiCreditUsageReportOrg.UsageItemsItem do
   @moduledoc """
-  The usage items item object of the API.
-
   ## Fields
 
     * `:product` - Product name.

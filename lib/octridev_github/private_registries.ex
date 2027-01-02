@@ -4,7 +4,7 @@
 defmodule OctridevGithub.PrivateRegistries do
   @moduledoc "Manage private registry configurations."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -70,6 +70,26 @@ defmodule OctridevGithub.PrivateRegistries do
           PrivateRegistriesListOrgPrivateRegistriesResponse.t()
   def list_org_private_registries!(%Client{} = client, org, opts \\ []) do
     client |> list_org_private_registries(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_private_registries/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.PrivateRegistries.list_org_private_registries_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_private_registries_stream!(Client.t(), String.t(), list_org_private_registries_options()) ::
+          PageStream.t(OrgPrivateRegistryConfiguration.t())
+  def list_org_private_registries_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_private_registries(client, org, &1), opts,
+      items: [:configurations],
+      next: {:page, :page, []}
+    )
   end
 
   @doc """

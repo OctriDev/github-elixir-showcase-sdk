@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsStartForOrgRequest do
   @moduledoc """
-  The migrations start for org request object of the API.
-
   ## Fields
 
     * `:repositories` - A list of arrays indicating which repositories should be migrated.

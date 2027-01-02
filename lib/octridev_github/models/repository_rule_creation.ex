@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleCreation do
-  @moduledoc """
-  Only allow users with bypass permission to create matching refs.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Only allow users with bypass permission to create matching refs."
 
   alias OctridevGithub.Internal.Codec
 

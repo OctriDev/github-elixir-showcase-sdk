@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookDeploymentStatusCreated.CheckRun do
   @moduledoc """
-  The check run object of the API.
-
   ## Fields
 
     * `:completed_at`

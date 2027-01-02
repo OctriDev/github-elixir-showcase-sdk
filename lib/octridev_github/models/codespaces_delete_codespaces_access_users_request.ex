@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesDeleteCodespacesAccessUsersRequest do
   @moduledoc """
-  The codespaces delete codespaces access users request object of the API.
-
   ## Fields
 
     * `:selected_usernames` - The usernames of the organization members and outside collaborators

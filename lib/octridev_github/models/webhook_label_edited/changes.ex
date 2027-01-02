@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookLabelEdited.Changes do
-  @moduledoc """
-  The changes to the label if the action was `edited`.
-
-  ## Fields
-
-    * `:color`
-    * `:description`
-    * `:name`
-  """
+  @moduledoc "The changes to the label if the action was `edited`."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookLabelEdited.Changes.{Color, Description, Name}

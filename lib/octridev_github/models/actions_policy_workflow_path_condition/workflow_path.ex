@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsPolicyWorkflowPathCondition.WorkflowPath do
   @moduledoc """
-  The workflow path object of the API.
-
   ## Fields
 
     * `:include` - Array of workflow file paths or glob patterns to include. An empty array

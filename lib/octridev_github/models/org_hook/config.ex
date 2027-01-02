@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgHook.Config do
-  @moduledoc """
-  The config object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:insecure_ssl`
-    * `:content_type`
-    * `:secret`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

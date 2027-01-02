@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.LinkWithType do
-  @moduledoc """
-  Hypermedia Link with Type
-
-  ## Fields
-
-    * `:href`
-    * `:type`
-  """
+  @moduledoc "Hypermedia Link with Type"
 
   alias OctridevGithub.Internal.Codec
 

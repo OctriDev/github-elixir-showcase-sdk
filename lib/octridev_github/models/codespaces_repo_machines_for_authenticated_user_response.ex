@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesRepoMachinesForAuthenticatedUserResponse do
-  @moduledoc """
-  The codespaces repo machines for authenticated user response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:machines`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodespaceMachine
 

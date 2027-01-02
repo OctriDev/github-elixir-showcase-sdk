@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisoryCreate.VulnerabilitiesItem do
   @moduledoc """
-  The vulnerabilities item object of the API.
-
   ## Fields
 
     * `:package` - The name of the package affected by the vulnerability.

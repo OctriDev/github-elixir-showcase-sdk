@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposUpdateRequest.ReviewersItem do
   @moduledoc """
-  The reviewers item object of the API.
-
   ## Fields
 
     * `:reviewer_id` - The ID of the team or role selected as a bypass reviewer

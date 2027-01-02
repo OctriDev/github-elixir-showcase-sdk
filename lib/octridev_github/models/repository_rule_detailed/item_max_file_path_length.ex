@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemMaxFilePathLength do
   @moduledoc """
-  The item max file path length object of the API.
-
   ## Fields
 
     * `:type`

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgMembership.Permissions do
-  @moduledoc """
-  The permissions object of the API.
-
-  ## Fields
-
-    * `:can_create_repository`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

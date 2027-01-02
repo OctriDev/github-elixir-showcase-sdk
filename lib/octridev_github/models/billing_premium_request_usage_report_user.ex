@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingPremiumRequestUsageReportUser do
   @moduledoc """
-  The billing premium request usage report user object of the API.
-
   ## Fields
 
     * `:time_period`

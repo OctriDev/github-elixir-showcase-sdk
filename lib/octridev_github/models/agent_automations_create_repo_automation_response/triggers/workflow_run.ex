@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsCreateRepoAutomationResponse.Triggers.WorkflowRun do
   @moduledoc """
-  The workflow run object of the API.
-
   ## Fields
 
     * `:workflows` - Workflow names matched against the name in each workflow YAML file.

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.PullsDismissReviewRequest do
   @moduledoc """
-  The pulls dismiss review request object of the API.
-
   ## Fields
 
     * `:message` - The message for the pull request review dismissal

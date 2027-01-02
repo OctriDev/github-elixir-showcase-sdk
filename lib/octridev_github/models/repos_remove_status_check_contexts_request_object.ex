@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposRemoveStatusCheckContextsRequestObject do
   @moduledoc """
-  The repos remove status check contexts request object object of the API.
-
   ## Fields
 
     * `:contexts` - The name of the status checks

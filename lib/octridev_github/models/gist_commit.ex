@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GistCommit do
-  @moduledoc """
-  Gist Commit
-
-  ## Fields
-
-    * `:url`
-    * `:version`
-    * `:user`
-    * `:change_status`
-    * `:committed_at`
-  """
+  @moduledoc "Gist Commit"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.GistCommit.ChangeStatus

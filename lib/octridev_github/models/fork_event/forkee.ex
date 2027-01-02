@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ForkEvent.Forkee do
   @moduledoc """
-  The forkee object of the API.
-
   ## Fields
 
     * `:id`

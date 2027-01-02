@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSetEnterpriseCodingAgentPolicyRequest do
   @moduledoc """
-  The copilot set enterprise coding agent policy request object of the API.
-
   ## Fields
 
     * `:policy_state` - The policy state for Copilot cloud agent in the enterprise. Can be one

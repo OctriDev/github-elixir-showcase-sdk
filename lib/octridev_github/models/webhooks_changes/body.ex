@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhooksChanges.Body do
   @moduledoc """
-  The body object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the body.

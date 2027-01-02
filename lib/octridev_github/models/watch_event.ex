@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WatchEvent do
-  @moduledoc """
-  WatchEvent
-
-  ## Fields
-
-    * `:action`
-  """
+  @moduledoc "WatchEvent"
 
   alias OctridevGithub.Internal.Codec
 

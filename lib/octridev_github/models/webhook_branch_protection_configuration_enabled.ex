@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookBranchProtectionConfigurationEnabled do
-  @moduledoc """
-  branch protection configuration enabled event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "branch protection configuration enabled event"
 
   alias OctridevGithub.Internal.Codec
 

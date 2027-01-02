@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersCreateGpgKeyForAuthenticatedUserRequest do
   @moduledoc """
-  The users create gpg key for authenticated user request object of the API.
-
   ## Fields
 
     * `:name` - A descriptive name for the new key.

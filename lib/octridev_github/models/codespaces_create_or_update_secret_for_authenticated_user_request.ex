@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesCreateOrUpdateSecretForAuthenticatedUserRequest do
   @moduledoc """
-  The codespaces create or update secret for authenticated user request object of the API.
-
   ## Fields
 
     * `:encrypted_value` - Value for your secret, encrypted with

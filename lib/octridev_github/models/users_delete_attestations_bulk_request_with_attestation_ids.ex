@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersDeleteAttestationsBulkRequestWithAttestationIds do
   @moduledoc """
-  The users delete attestations bulk request with attestation ids object of the API.
-
   ## Fields
 
     * `:attestation_ids` - List of unique IDs associated with the artifact attestations to delete.

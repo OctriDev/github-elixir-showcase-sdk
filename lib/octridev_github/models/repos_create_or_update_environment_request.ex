@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateOrUpdateEnvironmentRequest do
   @moduledoc """
-  The repos create or update environment request object of the API.
-
   ## Fields
 
     * `:wait_timer`

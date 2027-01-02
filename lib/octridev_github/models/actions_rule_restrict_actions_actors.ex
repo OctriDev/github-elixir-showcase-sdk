@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsRuleRestrictActionsActors do
-  @moduledoc """
-  Choose specific actors that are authorized to trigger Actions workflows.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Choose specific actors that are authorized to trigger Actions workflows."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsRuleRestrictActionsActors.Parameters

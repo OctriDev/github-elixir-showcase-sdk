@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsSetSelfHostedRunnersPermissionsOrganizationRequest do
   @moduledoc """
-  The actions set self hosted runners permissions organization request object of the API.
-
   ## Fields
 
     * `:enabled_repositories` - The policy that controls whether self-hosted runners can be used in the

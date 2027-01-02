@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemNonFastForward do
   @moduledoc """
-  The item non fast forward object of the API.
-
   ## Fields
 
     * `:type`

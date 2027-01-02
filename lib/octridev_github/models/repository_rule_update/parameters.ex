@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleUpdate.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:update_allows_fetch_and_merge` - Branch can pull changes from its upstream repository

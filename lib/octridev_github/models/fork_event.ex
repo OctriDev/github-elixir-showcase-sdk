@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ForkEvent do
-  @moduledoc """
-  ForkEvent
-
-  ## Fields
-
-    * `:action`
-    * `:forkee`
-  """
+  @moduledoc "ForkEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ForkEvent.Forkee

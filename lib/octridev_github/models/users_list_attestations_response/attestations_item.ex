@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersListAttestationsResponse.AttestationsItem do
   @moduledoc """
-  The attestations item object of the API.
-
   ## Fields
 
     * `:bundle` - The attestation's Sigstore Bundle. Refer to the [Sigstore Bundle

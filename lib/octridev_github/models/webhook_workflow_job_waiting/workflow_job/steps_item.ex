@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookWorkflowJobWaiting.WorkflowJob.StepsItem do
-  @moduledoc """
-  Workflow Step
-
-  ## Fields
-
-    * `:completed_at`
-    * `:conclusion`
-    * `:name`
-    * `:number`
-    * `:started_at`
-    * `:status`
-  """
+  @moduledoc "Workflow Step"
 
   alias OctridevGithub.Internal.Codec
 

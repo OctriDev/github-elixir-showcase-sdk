@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueCommentEvent do
-  @moduledoc """
-  IssueCommentEvent
-
-  ## Fields
-
-    * `:action`
-    * `:issue`
-    * `:comment`
-  """
+  @moduledoc "IssueCommentEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Issue, IssueComment}

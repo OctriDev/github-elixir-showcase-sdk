@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookReleaseEdited.Changes.TagName do
   @moduledoc """
-  The tag name object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the tag_name if the action was `edited`.

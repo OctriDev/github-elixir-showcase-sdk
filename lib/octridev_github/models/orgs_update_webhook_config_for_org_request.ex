@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgsUpdateWebhookConfigForOrgRequest do
-  @moduledoc """
-  The orgs update webhook config for org request object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:content_type`
-    * `:secret`
-    * `:insecure_ssl`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookConfigInsecureSsl
 

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse do
-  @moduledoc """
-  The actions list selected repositories self hosted runners organization response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:repositories`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Repository
 

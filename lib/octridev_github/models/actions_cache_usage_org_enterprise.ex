@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsCacheUsageOrgEnterprise do
   @moduledoc """
-  The actions cache usage org enterprise object of the API.
-
   ## Fields
 
     * `:total_active_caches_count` - The count of active caches across all repositories of an enterprise or

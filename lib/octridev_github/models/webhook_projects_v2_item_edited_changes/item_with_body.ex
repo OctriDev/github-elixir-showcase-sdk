@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectsV2ItemEditedChanges.ItemWithBody do
-  @moduledoc """
-  The item with body object of the API.
-
-  ## Fields
-
-    * `:body`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectsV2ItemEditedChanges.ItemWithBody.Body
 

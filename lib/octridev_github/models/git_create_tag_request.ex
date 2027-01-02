@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateTagRequest do
   @moduledoc """
-  The git create tag request object of the API.
-
   ## Fields
 
     * `:tag` - The tag's name. This is typically a version (e.g., "v0.0.1").

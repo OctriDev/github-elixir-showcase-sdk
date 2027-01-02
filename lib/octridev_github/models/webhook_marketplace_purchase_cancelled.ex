@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookMarketplacePurchaseCancelled do
-  @moduledoc """
-  marketplace_purchase cancelled event
-
-  ## Fields
-
-    * `:action`
-    * `:effective_date`
-    * `:enterprise`
-    * `:installation`
-    * `:marketplace_purchase`
-    * `:organization`
-    * `:previous_marketplace_purchase`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "marketplace_purchase cancelled event"
 
   alias OctridevGithub.Internal.Codec
 

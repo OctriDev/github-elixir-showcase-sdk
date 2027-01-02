@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotCancelCopilotSeatAssignmentForTeamsRequest do
   @moduledoc """
-  The copilot cancel copilot seat assignment for teams request object of the API.
-
   ## Fields
 
     * `:selected_teams` - The names of teams from which to revoke access to GitHub Copilot.

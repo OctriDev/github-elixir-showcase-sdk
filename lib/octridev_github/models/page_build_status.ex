@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PageBuildStatus do
-  @moduledoc """
-  Page Build Status
-
-  ## Fields
-
-    * `:url`
-    * `:status`
-  """
+  @moduledoc "Page Build Status"
 
   alias OctridevGithub.Internal.Codec
 

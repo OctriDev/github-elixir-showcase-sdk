@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.NullableRepositoryWebhooks.TemplateRepository do
   @moduledoc """
-  The template repository object of the API.
-
   ## Fields
 
     * `:id`

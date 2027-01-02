@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookWorkflowRunCompleted.WorkflowRun.PullRequestsItem do
-  @moduledoc """
-  The pull requests item object of the API.
-
-  ## Fields
-
-    * `:base`
-    * `:head`
-    * `:id`
-    * `:number`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models
   alias OctridevGithub.Models.WebhookWorkflowRunCompleted.WorkflowRun.PullRequestsItem.Head

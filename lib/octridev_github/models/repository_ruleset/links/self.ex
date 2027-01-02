@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleset.Links.Self do
   @moduledoc """
-  The self object of the API.
-
   ## Fields
 
     * `:href` - The URL of the ruleset

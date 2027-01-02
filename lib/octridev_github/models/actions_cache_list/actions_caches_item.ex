@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsCacheList.ActionsCachesItem do
-  @moduledoc """
-  The actions caches item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:ref`
-    * `:key`
-    * `:version`
-    * `:last_accessed_at`
-    * `:created_at`
-    * `:size_in_bytes`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

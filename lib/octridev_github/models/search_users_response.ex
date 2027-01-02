@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SearchUsersResponse do
-  @moduledoc """
-  The search users response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:incomplete_results`
-    * `:items`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.UserSearchResultItem
 

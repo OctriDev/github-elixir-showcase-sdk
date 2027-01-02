@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhooksSponsorship do
   @moduledoc """
-  The webhooks sponsorship object of the API.
-
   ## Fields
 
     * `:created_at`

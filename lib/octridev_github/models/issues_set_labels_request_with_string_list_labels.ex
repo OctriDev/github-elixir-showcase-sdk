@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesSetLabelsRequestWithStringListLabels do
   @moduledoc """
-  The issues set labels request with string list labels object of the API.
-
   ## Fields
 
     * `:labels` - The names of the labels to set for the issue. The labels you set replace

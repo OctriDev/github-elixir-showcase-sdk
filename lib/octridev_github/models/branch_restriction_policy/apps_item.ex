@@ -2,26 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchRestrictionPolicy.AppsItem do
-  @moduledoc """
-  The apps item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:slug`
-    * `:node_id`
-    * `:owner`
-    * `:name`
-    * `:client_id`
-    * `:description`
-    * `:external_url`
-    * `:html_url`
-    * `:created_at`
-    * `:updated_at`
-    * `:permissions`
-    * `:events`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.BranchRestrictionPolicy.AppsItem.{Owner, Permissions}
 

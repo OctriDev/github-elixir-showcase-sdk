@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsListRepoAutomationsResponse.AutomationsItem.Triggers.PullRequestMerged do
   @moduledoc """
-  The pull request merged object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

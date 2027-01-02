@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.GitCreateTreeRequest.TreeItem do
   @moduledoc """
-  The tree item object of the API.
-
   ## Fields
 
     * `:path` - The file referenced in the tree.

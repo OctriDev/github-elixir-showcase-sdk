@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodeSecurityUpdateConfigurationRequest do
   @moduledoc """
-  The code security update configuration request object of the API.
-
   ## Fields
 
     * `:name` - The name of the code security configuration. Must be unique within the

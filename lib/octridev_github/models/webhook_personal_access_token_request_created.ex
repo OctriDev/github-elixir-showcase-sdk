@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPersonalAccessTokenRequestCreated do
-  @moduledoc """
-  personal_access_token_request created event
-
-  ## Fields
-
-    * `:action`
-    * `:personal_access_token_request`
-    * `:enterprise`
-    * `:organization`
-    * `:sender`
-    * `:installation`
-  """
+  @moduledoc "personal_access_token_request created event"
 
   alias OctridevGithub.Internal.Codec
 

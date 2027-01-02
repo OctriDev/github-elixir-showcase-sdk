@@ -2,35 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullableCollaborator do
-  @moduledoc """
-  Collaborator
-
-  ## Fields
-
-    * `:login`
-    * `:id`
-    * `:email`
-    * `:name`
-    * `:node_id`
-    * `:avatar_url`
-    * `:gravatar_id`
-    * `:url`
-    * `:html_url`
-    * `:followers_url`
-    * `:following_url`
-    * `:gists_url`
-    * `:starred_url`
-    * `:subscriptions_url`
-    * `:organizations_url`
-    * `:repos_url`
-    * `:events_url`
-    * `:received_events_url`
-    * `:type`
-    * `:site_admin`
-    * `:permissions`
-    * `:role_name`
-    * `:user_view_type`
-  """
+  @moduledoc "Collaborator"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NullableCollaborator.Permissions

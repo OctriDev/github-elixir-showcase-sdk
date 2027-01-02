@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemRequiredDeployments do
   @moduledoc """
-  The item required deployments object of the API.
-
   ## Fields
 
     * `:type`

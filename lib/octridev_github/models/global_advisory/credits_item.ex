@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.GlobalAdvisory.CreditsItem do
-  @moduledoc """
-  The credits item object of the API.
-
-  ## Fields
-
-    * `:user`
-    * `:type`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{SecurityAdvisoryCreditTypes, SimpleUser}
 

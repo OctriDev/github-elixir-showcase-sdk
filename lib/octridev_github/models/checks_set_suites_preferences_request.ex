@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksSetSuitesPreferencesRequest do
   @moduledoc """
-  The checks set suites preferences request object of the API.
-
   ## Fields
 
     * `:auto_trigger_checks` - Enables or disables automatic creation of CheckSuite events upon pushes

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPackagePublished.Package.PackageVersion do
   @moduledoc """
-  The package version object of the API.
-
   ## Fields
 
     * `:author` - User

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitSearchResultItem.Commit.Tree do
-  @moduledoc """
-  The tree object of the API.
-
-  ## Fields
-
-    * `:sha`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

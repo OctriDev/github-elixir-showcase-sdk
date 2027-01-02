@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewThreadUnresolved.Thread do
-  @moduledoc """
-  The thread object of the API.
-
-  ## Fields
-
-    * `:comments`
-    * `:node_id`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookPullRequestReviewThreadUnresolved.Thread.CommentsItem
 

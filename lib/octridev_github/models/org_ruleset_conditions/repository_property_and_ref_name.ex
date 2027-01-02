@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.OrgRulesetConditions.RepositoryPropertyAndRefName do
-  @moduledoc """
-  Conditions to target repositories by property and refs by name
-
-  ## Fields
-
-    * `:ref_name`
-    * `:repository_property`
-  """
+  @moduledoc "Conditions to target repositories by property and refs by name"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRulesetConditions.RefName

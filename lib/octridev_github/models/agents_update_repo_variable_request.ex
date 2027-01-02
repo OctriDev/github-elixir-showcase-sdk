@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentsUpdateRepoVariableRequest do
   @moduledoc """
-  The agents update repo variable request object of the API.
-
   ## Fields
 
     * `:name` - The name of the variable.

@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSecurityAdvisoryWithdrawn.SecurityAdvisory.IdentifiersItem do
-  @moduledoc """
-  The identifiers item object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:value`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

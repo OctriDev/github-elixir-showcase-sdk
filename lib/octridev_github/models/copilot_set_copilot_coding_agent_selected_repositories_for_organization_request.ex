@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest do
   @moduledoc """
-  The copilot set copilot coding agent selected repositories for organization request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - List of repository IDs to enable for Copilot cloud agent.

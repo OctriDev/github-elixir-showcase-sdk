@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemBranchNamePattern do
   @moduledoc """
-  The item branch name pattern object of the API.
-
   ## Fields
 
     * `:type`

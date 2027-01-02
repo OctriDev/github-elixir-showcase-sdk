@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.LabeledIssueEvent do
-  @moduledoc """
-  Labeled Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:label`
-    * `:intent`
-  """
+  @moduledoc "Labeled Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.LabeledIssueEvent.Label

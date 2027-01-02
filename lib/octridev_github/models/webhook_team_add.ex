@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookTeamAdd do
-  @moduledoc """
-  team_add event
-
-  ## Fields
-
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:team`
-  """
+  @moduledoc "team_add event"
 
   alias OctridevGithub.Internal.Codec
 

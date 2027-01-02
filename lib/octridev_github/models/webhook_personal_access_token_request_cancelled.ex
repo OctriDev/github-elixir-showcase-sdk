@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookPersonalAccessTokenRequestCancelled do
-  @moduledoc """
-  personal_access_token_request cancelled event
-
-  ## Fields
-
-    * `:action`
-    * `:personal_access_token_request`
-    * `:enterprise`
-    * `:organization`
-    * `:sender`
-    * `:installation`
-  """
+  @moduledoc "personal_access_token_request cancelled event"
 
   alias OctridevGithub.Internal.Codec
 

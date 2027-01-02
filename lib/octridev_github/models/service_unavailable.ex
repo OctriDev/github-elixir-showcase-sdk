@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ServiceUnavailable do
-  @moduledoc """
-  The service unavailable object of the API.
-
-  ## Fields
-
-    * `:code`
-    * `:message`
-    * `:documentation_url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

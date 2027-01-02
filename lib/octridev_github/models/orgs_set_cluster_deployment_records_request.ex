@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsSetClusterDeploymentRecordsRequest do
   @moduledoc """
-  The orgs set cluster deployment records request object of the API.
-
   ## Fields
 
     * `:logical_environment` - The stage of the deployment.

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ApiInsightsGetTimeStatsResponseItem do
-  @moduledoc """
-  The api insights get time stats response item object of the API.
-
-  ## Fields
-
-    * `:timestamp`
-    * `:total_request_count`
-    * `:rate_limited_request_count`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

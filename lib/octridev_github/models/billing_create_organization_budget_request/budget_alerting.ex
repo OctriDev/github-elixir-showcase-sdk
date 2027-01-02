@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.BillingCreateOrganizationBudgetRequest.BudgetAlerting do
   @moduledoc """
-  The budget alerting object of the API.
-
   ## Fields
 
     * `:will_alert` - Whether alerts are enabled for this budget. Rejected for user-scope as

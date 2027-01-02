@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.SecurityAndAnalysis.SecretScanningAiDetection do
-  @moduledoc """
-  The secret scanning ai detection object of the API.
-
-  ## Fields
-
-    * `:status`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

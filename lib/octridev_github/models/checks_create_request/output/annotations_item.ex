@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ChecksCreateRequest.Output.AnnotationsItem do
   @moduledoc """
-  The annotations item object of the API.
-
   ## Fields
 
     * `:path` - The path of the file to add an annotation to. For example,

@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MinimalRepository.License do
-  @moduledoc """
-  The license object of the API.
-
-  ## Fields
-
-    * `:key`
-    * `:name`
-    * `:spdx_id`
-    * `:url`
-    * `:node_id`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

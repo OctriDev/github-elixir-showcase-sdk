@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.StarredRepository do
-  @moduledoc """
-  Starred Repository
-
-  ## Fields
-
-    * `:starred_at`
-    * `:repo`
-  """
+  @moduledoc "Starred Repository"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Repository

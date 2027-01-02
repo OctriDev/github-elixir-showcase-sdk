@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.HostedComputeListNetworkConfigurationsForOrgResponse do
-  @moduledoc """
-  The hosted compute list network configurations for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:network_configurations`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NetworkConfiguration
 

@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.PullRequestMergeAsyncResultDetails.ItemWithOnlyMessage do
-  @moduledoc """
-  When the pull request is in a merge queue
-
-  ## Fields
-
-    * `:message`
-  """
+  @moduledoc "When the pull request is in a merge queue"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryAdvisory.Submission do
   @moduledoc """
-  The submission object of the API.
-
   ## Fields
 
     * `:accepted` - Whether a private vulnerability report was accepted by the repository's

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentsSetSelectedReposForOrgSecretRequest do
   @moduledoc """
-  The agents set selected repos for org secret request object of the API.
-
   ## Fields
 
     * `:selected_repository_ids` - An array of repository ids that can access the organization secret. You

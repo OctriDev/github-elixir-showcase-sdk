@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.AppsListInstallationReposForAuthenticatedUserResponse do
-  @moduledoc """
-  The apps list installation repos for authenticated user response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:repository_selection`
-    * `:repositories`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.AppsListInstallationReposForAuthenticatedUserResponse.RepositoriesItem
 

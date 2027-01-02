@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequest do
   @moduledoc """
-  The orgs custom properties for repos create or update organization definitions request object of the API.
-
   ## Fields
 
     * `:properties` - The array of custom properties to create or update.

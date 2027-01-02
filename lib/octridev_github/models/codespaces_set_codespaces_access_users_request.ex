@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.CodespacesSetCodespacesAccessUsersRequest do
   @moduledoc """
-  The codespaces set codespaces access users request object of the API.
-
   ## Fields
 
     * `:selected_usernames` - The usernames of the organization members and outside collaborators

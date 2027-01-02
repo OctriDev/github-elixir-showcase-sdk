@@ -5,11 +5,6 @@ defmodule OctridevGithub.Models.RepositoryRuleRequiredStatusChecks do
   @moduledoc """
   Choose which status checks must pass before the ref is updated. When enabled,
   commits must first be pushed to another ref where the checks pass.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
   """
 
   alias OctridevGithub.Internal.Codec

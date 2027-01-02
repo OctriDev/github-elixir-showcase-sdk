@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.MemberEvent do
-  @moduledoc """
-  MemberEvent
-
-  ## Fields
-
-    * `:action`
-    * `:member`
-  """
+  @moduledoc "MemberEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.SimpleUser

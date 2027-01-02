@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningBulkDeleteOrgCustomPatternsRequest do
   @moduledoc """
-  The secret scanning bulk delete org custom patterns request object of the API.
-
   ## Fields
 
     * `:patterns` - The list of custom patterns to delete.

@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryAdvisoryDescriptionValidationError do
-  @moduledoc """
-  The description does not answer the repository's report template.
-
-  ## Fields
-
-    * `:message`
-    * `:documentation_url`
-    * `:errors`
-  """
+  @moduledoc "The description does not answer the repository's report template."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryAdvisoryDescriptionValidationError.ErrorsItem

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.NullablePinnedIssueComment do
-  @moduledoc """
-  Context around who pinned an issue comment and when it was pinned.
-
-  ## Fields
-
-    * `:pinned_at`
-    * `:pinned_by`
-  """
+  @moduledoc "Context around who pinned an issue comment and when it was pinned."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.NullableSimpleUser

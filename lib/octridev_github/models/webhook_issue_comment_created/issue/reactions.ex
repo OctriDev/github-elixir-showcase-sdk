@@ -2,23 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookIssueCommentCreated.Issue.Reactions do
-  @moduledoc """
-  The reactions object of the API.
-
-  ## Fields
-
-    * `:plus_1`
-    * `:minus_1`
-    * `:confused`
-    * `:eyes`
-    * `:heart`
-    * `:hooray`
-    * `:laugh`
-    * `:rocket`
-    * `:total_count`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

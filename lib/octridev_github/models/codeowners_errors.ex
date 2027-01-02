@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeownersErrors do
-  @moduledoc """
-  A list of errors found in a repo's CODEOWNERS file
-
-  ## Fields
-
-    * `:errors`
-  """
+  @moduledoc "A list of errors found in a repo's CODEOWNERS file"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.CodeownersErrors.ErrorsItem

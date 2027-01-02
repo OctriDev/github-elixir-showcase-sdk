@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleDetailed.ItemLicenseComplianceScanning do
   @moduledoc """
-  The item license compliance scanning object of the API.
-
   ## Fields
 
     * `:type`

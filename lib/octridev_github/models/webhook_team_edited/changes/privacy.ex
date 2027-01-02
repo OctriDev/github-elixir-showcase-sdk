@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookTeamEdited.Changes.Privacy do
   @moduledoc """
-  The privacy object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the team's privacy if the action was `edited`.

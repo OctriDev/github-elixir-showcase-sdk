@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesPreFlightWithRepoForAuthenticatedUserResponse.Defaults do
-  @moduledoc """
-  The defaults object of the API.
-
-  ## Fields
-
-    * `:location`
-    * `:devcontainer_path`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

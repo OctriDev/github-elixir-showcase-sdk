@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AppsCreateInstallationAccessTokenRequest do
   @moduledoc """
-  The apps create installation access token request object of the API.
-
   ## Fields
 
     * `:repositories` - List of repository names that the token should have access to

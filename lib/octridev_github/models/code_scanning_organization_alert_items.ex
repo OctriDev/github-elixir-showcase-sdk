@@ -2,31 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeScanningOrganizationAlertItems do
-  @moduledoc """
-  The code scanning organization alert items object of the API.
-
-  ## Fields
-
-    * `:number`
-    * `:created_at`
-    * `:updated_at`
-    * `:url`
-    * `:html_url`
-    * `:instances_url`
-    * `:state`
-    * `:fixed_at`
-    * `:dismissed_by`
-    * `:dismissed_at`
-    * `:dismissed_reason`
-    * `:dismissed_comment`
-    * `:rule`
-    * `:tool`
-    * `:most_recent_instance`
-    * `:repository`
-    * `:dismissal_approved_by`
-    * `:assignees`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.{

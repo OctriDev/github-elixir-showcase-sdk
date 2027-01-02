@@ -4,7 +4,7 @@
 defmodule OctridevGithub.Codespaces do
   @moduledoc "Endpoints to manage Codespaces using the REST API."
 
-  alias OctridevGithub.{Client, Error}
+  alias OctridevGithub.{Client, Error, PageStream}
   alias OctridevGithub.Internal.Operation
 
   alias OctridevGithub.Models.{
@@ -44,10 +44,13 @@ defmodule OctridevGithub.Codespaces do
     CodespacesUpdateForAuthenticatedUserRequest,
     CodespacesUserPublicKey,
     CodespaceWithFullRepository,
+    MinimalRepository,
     RepoCodespacesSecret,
     ServiceUnavailable,
     ValidationError
   }
+
+  alias OctridevGithub.Models.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse.DevcontainersItem
 
   @typedoc "Options of `list_in_organization/3`."
   @type list_in_organization_options :: [
@@ -100,6 +103,23 @@ defmodule OctridevGithub.Codespaces do
           CodespacesListInOrganizationResponse.t()
   def list_in_organization!(%Client{} = client, org, opts \\ []) do
     client |> list_in_organization(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_in_organization/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_in_organization_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_in_organization_stream!(Client.t(), String.t(), list_in_organization_options()) ::
+          PageStream.t(Codespace.t())
+  def list_in_organization_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_in_organization(client, org, &1), opts, items: [:codespaces], next: {:page, :page, []})
   end
 
   @doc """
@@ -312,6 +332,22 @@ defmodule OctridevGithub.Codespaces do
   @spec list_org_secrets!(Client.t(), String.t(), list_org_secrets_options()) :: CodespacesListOrgSecretsResponse.t()
   def list_org_secrets!(%Client{} = client, org, opts \\ []) do
     client |> list_org_secrets(org, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_org_secrets/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_org_secrets_stream!("org")
+      |> Enum.take(100)
+  """
+  @spec list_org_secrets_stream!(Client.t(), String.t(), list_org_secrets_options()) ::
+          PageStream.t(CodespacesOrgSecret.t())
+  def list_org_secrets_stream!(%Client{} = client, org, opts \\ []) do
+    PageStream.new(&list_org_secrets(client, org, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """
@@ -548,6 +584,33 @@ defmodule OctridevGithub.Codespaces do
   end
 
   @doc """
+  The items of `list_selected_repos_for_org_secret/4` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_selected_repos_for_org_secret_stream!(
+        "org",
+        "Example Name"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_selected_repos_for_org_secret_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_selected_repos_for_org_secret_options()
+        ) :: PageStream.t(MinimalRepository.t())
+  def list_selected_repos_for_org_secret_stream!(%Client{} = client, org, secret_name, opts \\ []) do
+    PageStream.new(&list_selected_repos_for_org_secret(client, org, secret_name, &1), opts,
+      items: [:repositories],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Replaces all repositories for an organization development environment secret
   when the `visibility` for repository access is set to `selected`. The
   visibility is set when you [Create or update an organization
@@ -775,6 +838,30 @@ defmodule OctridevGithub.Codespaces do
   end
 
   @doc """
+  The items of `get_codespaces_for_user_in_org/4` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.get_codespaces_for_user_in_org_stream!("org", "Example Name")
+      |> Enum.take(100)
+  """
+  @spec get_codespaces_for_user_in_org_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          get_codespaces_for_user_in_org_options()
+        ) :: PageStream.t(Codespace.t())
+  def get_codespaces_for_user_in_org_stream!(%Client{} = client, org, username, opts \\ []) do
+    PageStream.new(&get_codespaces_for_user_in_org(client, org, username, &1), opts,
+      items: [:codespaces],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Deletes a user's codespace.
 
   OAuth app tokens and personal access tokens (classic) need the `admin:org`
@@ -933,6 +1020,33 @@ defmodule OctridevGithub.Codespaces do
   end
 
   @doc """
+  The items of `list_in_repository_for_authenticated_user/4` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_in_repository_for_authenticated_user_stream!(
+        "octocat",
+        "Hello-World"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_in_repository_for_authenticated_user_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_in_repository_for_authenticated_user_options()
+        ) :: PageStream.t(Codespace.t())
+  def list_in_repository_for_authenticated_user_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_in_repository_for_authenticated_user(client, owner, repo, &1), opts,
+      items: [:codespaces],
+      next: {:page, :page, []}
+    )
+  end
+
+  @doc """
   Creates a codespace owned by the authenticated user in the specified
   repository.
 
@@ -1077,6 +1191,33 @@ defmodule OctridevGithub.Codespaces do
         ) :: CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse.t()
   def list_devcontainers_in_repository_for_authenticated_user!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_devcontainers_in_repository_for_authenticated_user(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_devcontainers_in_repository_for_authenticated_user/4`
+  across every page, fetched as they are read. Takes the same arguments, and
+  raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_devcontainers_in_repository_for_authenticated_user_stream!(
+        "octocat",
+        "Hello-World"
+      )
+      |> Enum.take(100)
+  """
+  @spec list_devcontainers_in_repository_for_authenticated_user_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_devcontainers_in_repository_for_authenticated_user_options()
+        ) :: PageStream.t(DevcontainersItem.t())
+  def list_devcontainers_in_repository_for_authenticated_user_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_devcontainers_in_repository_for_authenticated_user(client, owner, repo, &1), opts,
+      items: [:devcontainers],
+      next: {:page, :page, []}
+    )
   end
 
   @typedoc "Options of `repo_machines_for_authenticated_user/4`."
@@ -1347,6 +1488,23 @@ defmodule OctridevGithub.Codespaces do
           CodespacesListRepoSecretsResponse.t()
   def list_repo_secrets!(%Client{} = client, owner, repo, opts \\ []) do
     client |> list_repo_secrets(owner, repo, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_repo_secrets/4` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_repo_secrets_stream!("octocat", "Hello-World")
+      |> Enum.take(100)
+  """
+  @spec list_repo_secrets_stream!(Client.t(), String.t(), String.t(), list_repo_secrets_options()) ::
+          PageStream.t(RepoCodespacesSecret.t())
+  def list_repo_secrets_stream!(%Client{} = client, owner, repo, opts \\ []) do
+    PageStream.new(&list_repo_secrets(client, owner, repo, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """
@@ -1657,6 +1815,23 @@ defmodule OctridevGithub.Codespaces do
   end
 
   @doc """
+  The items of `list_for_authenticated_user/2` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_for_authenticated_user_stream!(Client.t(), list_for_authenticated_user_options()) ::
+          PageStream.t(Codespace.t())
+  def list_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_for_authenticated_user(client, &1), opts, items: [:codespaces], next: {:page, :page, []})
+  end
+
+  @doc """
   Creates a codespace owned by the authenticated user for a repository or pull
   request. Provide either `repository_id` or `pull_request`, but not both, and
   use `geo` to select a region when needed. A 202 response indicates that
@@ -1769,6 +1944,23 @@ defmodule OctridevGithub.Codespaces do
           CodespacesListSecretsForAuthenticatedUserResponse.t()
   def list_secrets_for_authenticated_user!(%Client{} = client, opts \\ []) do
     client |> list_secrets_for_authenticated_user(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_secrets_for_authenticated_user/2` across every page,
+  fetched as they are read. Takes the same arguments, and raises an error where
+  that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevGithub.Codespaces.list_secrets_for_authenticated_user_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_secrets_for_authenticated_user_stream!(Client.t(), list_secrets_for_authenticated_user_options()) ::
+          PageStream.t(CodespacesSecret.t())
+  def list_secrets_for_authenticated_user_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_secrets_for_authenticated_user(client, &1), opts, items: [:secrets], next: {:page, :page, []})
   end
 
   @doc """

@@ -2,41 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssueEvent do
-  @moduledoc """
-  Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:issue`
-    * `:label`
-    * `:assignee`
-    * `:assigner`
-    * `:review_requester`
-    * `:requested_reviewer`
-    * `:requested_team`
-    * `:dismissed_review`
-    * `:milestone`
-    * `:project_card`
-    * `:rename`
-    * `:issue_type`
-    * `:prev_issue_type`
-    * `:sub_issue`
-    * `:parent_issue`
-    * `:blocked_by`
-    * `:blocking`
-    * `:intent`
-    * `:author_association`
-    * `:lock_reason`
-    * `:performed_via_github_app`
-  """
+  @moduledoc "Issue Event"
 
   alias OctridevGithub.Internal.Codec
 

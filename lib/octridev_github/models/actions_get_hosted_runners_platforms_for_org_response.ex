@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsGetHostedRunnersPlatformsForOrgResponse do
-  @moduledoc """
-  The actions get hosted runners platforms for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:platforms`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

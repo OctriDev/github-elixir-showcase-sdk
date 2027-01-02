@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodespacesListInOrganizationResponse do
-  @moduledoc """
-  The codespaces list in organization response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:codespaces`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Codespace
 

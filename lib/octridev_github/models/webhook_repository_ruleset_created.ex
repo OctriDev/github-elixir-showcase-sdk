@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRepositoryRulesetCreated do
-  @moduledoc """
-  repository ruleset created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:repository_ruleset`
-    * `:sender`
-  """
+  @moduledoc "repository ruleset created event"
 
   alias OctridevGithub.Internal.Codec
 

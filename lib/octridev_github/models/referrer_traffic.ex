@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ReferrerTraffic do
-  @moduledoc """
-  Referrer Traffic
-
-  ## Fields
-
-    * `:referrer`
-    * `:count`
-    * `:uniques`
-  """
+  @moduledoc "Referrer Traffic"
 
   alias OctridevGithub.Internal.Codec
 

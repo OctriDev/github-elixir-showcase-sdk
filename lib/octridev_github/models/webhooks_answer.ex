@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhooksAnswer do
   @moduledoc """
-  The webhooks answer object of the API.
-
   ## Fields
 
     * `:author_association` - How the author is associated with the repository.

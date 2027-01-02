@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.InteractionsUpdatePullRequestCreationCapForOrgRequest do
   @moduledoc """
-  The interactions update pull request creation cap for org request object of the API.
-
   ## Fields
 
     * `:enabled` - Whether the pull request creation cap is enabled

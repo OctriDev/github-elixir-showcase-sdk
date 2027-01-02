@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPing do
   @moduledoc """
-  The webhook ping object of the API.
-
   ## Fields
 
     * `:hook` - The webhook that is being pinged

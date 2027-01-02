@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleMaxFilePathLength.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:max_file_path_length` - The maximum amount of characters allowed in file paths.

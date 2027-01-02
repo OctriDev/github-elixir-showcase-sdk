@@ -2,21 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookSponsorshipPendingTierChange do
-  @moduledoc """
-  sponsorship pending_tier_change event
-
-  ## Fields
-
-    * `:action`
-    * `:changes`
-    * `:effective_date`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-    * `:sponsorship`
-  """
+  @moduledoc "sponsorship pending_tier_change event"
 
   alias OctridevGithub.Internal.Codec
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsUpdateImportRequest do
   @moduledoc """
-  The migrations update import request object of the API.
-
   ## Fields
 
     * `:vcs_username` - The username to provide to the originating repository.

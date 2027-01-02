@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.MigrationsMapCommitAuthorRequest do
   @moduledoc """
-  The migrations map commit author request object of the API.
-
   ## Fields
 
     * `:email` - The new Git author email.

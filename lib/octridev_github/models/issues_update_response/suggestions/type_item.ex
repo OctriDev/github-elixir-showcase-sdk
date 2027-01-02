@@ -2,19 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssuesUpdateResponse.Suggestions.TypeItem do
-  @moduledoc """
-  The type item object of the API.
-
-  ## Fields
-
-    * `:value`
-    * `:rationale`
-    * `:suggest`
-    * `:confidence`
-    * `:ignored`
-    * `:ignored_reason`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookPullRequestReviewEditedPullRequestRequestedReviewersItem do
   @moduledoc """
-  The webhook pull request review edited pull request requested reviewers item object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

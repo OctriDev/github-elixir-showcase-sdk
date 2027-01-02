@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BranchProtection.RequiredLinearHistory do
-  @moduledoc """
-  The required linear history object of the API.
-
-  ## Fields
-
-    * `:enabled`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

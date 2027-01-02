@@ -5,10 +5,6 @@ defmodule OctridevGithub.Models.ProtectedBranch.AllowForkSyncing do
   @moduledoc """
   Whether users can pull changes from upstream when the branch is locked. Set to
   `true` to allow fork syncing. Set to `false` to prevent fork syncing.
-
-  ## Fields
-
-    * `:enabled`
   """
 
   alias OctridevGithub.Internal.Codec

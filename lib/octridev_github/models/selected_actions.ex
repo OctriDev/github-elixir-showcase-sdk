@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SelectedActions do
   @moduledoc """
-  The selected actions object of the API.
-
   ## Fields
 
     * `:github_owned_allowed` - Whether GitHub-owned actions are allowed. For example, this includes the

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.IssuesUpdateRequestAssigneesItem do
   @moduledoc """
-  The issues update request assignees item object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

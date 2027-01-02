@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCustomPropertyPromotedToEnterprise do
-  @moduledoc """
-  custom property promoted to business event
-
-  ## Fields
-
-    * `:action`
-    * `:definition`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:sender`
-  """
+  @moduledoc "custom property promoted to business event"
 
   alias OctridevGithub.Internal.Codec
 

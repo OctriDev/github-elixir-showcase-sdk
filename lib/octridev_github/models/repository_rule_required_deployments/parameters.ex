@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.RepositoryRuleRequiredDeployments.Parameters do
   @moduledoc """
-  The parameters object of the API.
-
   ## Fields
 
     * `:required_deployment_environments` - The environments that must be successfully deployed to before branches

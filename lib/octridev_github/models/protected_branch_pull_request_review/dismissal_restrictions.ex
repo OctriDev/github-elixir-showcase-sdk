@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProtectedBranchPullRequestReview.DismissalRestrictions do
   @moduledoc """
-  The dismissal restrictions object of the API.
-
   ## Fields
 
     * `:users` - The list of users with review dismissal access.

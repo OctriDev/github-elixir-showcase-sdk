@@ -2,37 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage.PackageVersion do
-  @moduledoc """
-  The package version object of the API.
-
-  ## Fields
-
-    * `:author`
-    * `:body`
-    * `:body_html`
-    * `:created_at`
-    * `:description`
-    * `:docker_metadata`
-    * `:draft`
-    * `:html_url`
-    * `:id`
-    * `:installation_command`
-    * `:manifest`
-    * `:metadata`
-    * `:name`
-    * `:package_files`
-    * `:package_url`
-    * `:prerelease`
-    * `:release`
-    * `:rubygems_metadata`
-    * `:summary`
-    * `:tag_name`
-    * `:target_commitish`
-    * `:target_oid`
-    * `:updated_at`
-    * `:version`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   alias OctridevGithub.Models.WebhookRegistryPackageUpdated.RegistryPackage.PackageVersion.{

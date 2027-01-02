@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.AgentAutomationsGetAutomationResponse.Triggers.PullRequestMergeConflict do
   @moduledoc """
-  The pull request merge conflict object of the API.
-
   ## Fields
 
     * `:query` - A GitHub issue or pull request search query.

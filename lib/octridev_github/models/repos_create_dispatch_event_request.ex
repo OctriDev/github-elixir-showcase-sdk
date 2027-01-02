@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDispatchEventRequest do
   @moduledoc """
-  The repos create dispatch event request object of the API.
-
   ## Fields
 
     * `:event_type` - A custom webhook event name. Must be 100 characters or fewer.

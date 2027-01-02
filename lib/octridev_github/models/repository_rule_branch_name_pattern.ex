@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RepositoryRuleBranchNamePattern do
-  @moduledoc """
-  Parameters to be used for the branch_name_pattern rule
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Parameters to be used for the branch_name_pattern rule"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.RepositoryRuleBranchNamePattern.Parameters

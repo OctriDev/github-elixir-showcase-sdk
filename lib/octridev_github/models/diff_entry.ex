@@ -2,23 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.DiffEntry do
-  @moduledoc """
-  Diff Entry
-
-  ## Fields
-
-    * `:sha`
-    * `:filename`
-    * `:status`
-    * `:additions`
-    * `:deletions`
-    * `:changes`
-    * `:blob_url`
-    * `:raw_url`
-    * `:contents_url`
-    * `:patch`
-    * `:previous_filename`
-  """
+  @moduledoc "Diff Entry"
 
   alias OctridevGithub.Internal.Codec
 

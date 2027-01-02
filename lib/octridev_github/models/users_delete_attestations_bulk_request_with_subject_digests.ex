@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.UsersDeleteAttestationsBulkRequestWithSubjectDigests do
   @moduledoc """
-  The users delete attestations bulk request with subject digests object of the API.
-
   ## Fields
 
     * `:subject_digests` - List of subject digests associated with the artifact attestations to

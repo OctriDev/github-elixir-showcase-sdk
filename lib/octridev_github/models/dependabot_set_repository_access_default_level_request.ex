@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.DependabotSetRepositoryAccessDefaultLevelRequest do
   @moduledoc """
-  The dependabot set repository access default level request object of the API.
-
   ## Fields
 
     * `:default_level` - The default repository access level for Dependabot updates.

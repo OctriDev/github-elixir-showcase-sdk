@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsReviewPendingDeploymentsForRunRequest do
   @moduledoc """
-  The actions review pending deployments for run request object of the API.
-
   ## Fields
 
     * `:environment_ids` - The list of environment ids to approve or reject

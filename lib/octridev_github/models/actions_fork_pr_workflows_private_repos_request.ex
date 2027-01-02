@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ActionsForkPrWorkflowsPrivateReposRequest do
   @moduledoc """
-  The actions fork pr workflows private repos request object of the API.
-
   ## Fields
 
     * `:run_workflows_from_fork_pull_requests` - Whether workflows triggered by pull requests from forks are allowed to

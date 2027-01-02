@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.SecretScanningUpdateOrgPatternConfigsRequest.ProviderPatternSettingsItem do
   @moduledoc """
-  The provider pattern settings item object of the API.
-
   ## Fields
 
     * `:token_type` - The ID of the pattern to configure.

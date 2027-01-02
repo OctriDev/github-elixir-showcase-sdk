@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookCodeScanningAlertFixed.Alert.MostRecentInstance.Location do
-  @moduledoc """
-  The location object of the API.
-
-  ## Fields
-
-    * `:end_column`
-    * `:end_line`
-    * `:path`
-    * `:start_column`
-    * `:start_line`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

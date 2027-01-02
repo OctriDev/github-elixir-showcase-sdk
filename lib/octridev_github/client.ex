@@ -11,7 +11,7 @@ defmodule OctridevGithub.Client do
 
   ## Options
 
-    * `:bearer` - the bearer token, or a function that returns the current one
+    * `:bearer_auth` - the bearer token, or a function that returns the current one
     * `:base_url` - the server to call, `https://api.github.com` by default
     * `:timeout` - how long one attempt may take, in milliseconds, or `:infinity`; 30_000
       by default
@@ -36,7 +36,7 @@ defmodule OctridevGithub.Client do
     max_attempts: 3,
     statuses: [408, 425, 429, 500, 502, 503, 504],
     backoff: 500,
-    max_backoff: 8000
+    max_backoff: 60_000
   ]
   @default_idempotency [
     enabled: true,
@@ -53,7 +53,7 @@ defmodule OctridevGithub.Client do
     tags: %{},
     filter_pii: true
   ]
-  @credentials [:bearer]
+  @credentials [:bearer_auth]
 
   @typedoc "When and how often a failed attempt is repeated."
   @type retry :: %{
@@ -94,7 +94,7 @@ defmodule OctridevGithub.Client do
   @type call_options :: [request_options: request_options()]
 
   @type option ::
-          {:bearer, secret(String.t())}
+          {:bearer_auth, secret(String.t())}
           | {:base_url, String.t()}
           | {:timeout, timeout()}
           | {:retry, false | keyword()}
@@ -137,25 +137,26 @@ defmodule OctridevGithub.Client do
   @doc false
   @spec new([option()]) :: t()
   def new(options) do
-    {credentials, options} = Keyword.split(options, @credentials)
+    known = [
+      :on_response,
+      base_url: nil,
+      headers: [],
+      timeout: 30_000,
+      retry: [],
+      idempotency: [],
+      logging: [],
+      middleware: [],
+      http_client: OctridevGithub.HTTP.Req
+    ]
 
-    options =
-      validate!(options, [
-        :on_response,
-        base_url: nil,
-        headers: [],
-        timeout: 30_000,
-        retry: [],
-        idempotency: [],
-        logging: [],
-        middleware: [],
-        http_client: OctridevGithub.HTTP.Req
-      ])
+    options = validate!(options, @credentials ++ known)
+    given = for {name, value} <- Keyword.take(options, @credentials), value != nil, into: %{}, do: {name, value}
+    headers = headers(options[:headers])
 
     %__MODULE__{
       base_url: base_url(options[:base_url]),
-      credentials: for({name, value} <- credentials, value != nil, into: %{}, do: {name, value}),
-      headers: headers(options[:headers]),
+      credentials: credentials(given, headers),
+      headers: headers,
       timeout: options[:timeout],
       retry: retry(options[:retry]),
       idempotency: options[:idempotency] |> validate!(@default_idempotency) |> Map.new(),
@@ -164,6 +165,26 @@ defmodule OctridevGithub.Client do
       on_response: options[:on_response],
       http_client: http_client(options[:http_client])
     }
+  end
+
+  # A caller that gives no credential at all gets the ones in the environment
+  # variables this API names.
+  defp credentials(given, headers) when given == %{} do
+    if Enum.any?(headers, fn {name, _value} -> name in ["authorization", "proxy-authorization"] end),
+      do: given,
+      else: Map.reject(environment(), fn {_name, value} -> value == nil end)
+  end
+
+  defp credentials(given, _headers), do: given
+
+  defp environment do
+    %{
+      bearer_auth: variable("GITHUB_TOKEN")
+    }
+  end
+
+  defp variable(name) do
+    with "" <- System.get_env(name), do: nil
   end
 
   @doc false

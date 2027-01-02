@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsRuleRestrictActionEvents do
-  @moduledoc """
-  Choose specific GitHub events that will trigger Actions workflows.
-
-  ## Fields
-
-    * `:type`
-    * `:parameters`
-  """
+  @moduledoc "Choose specific GitHub events that will trigger Actions workflows."
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsRuleRestrictActionEvents.Parameters

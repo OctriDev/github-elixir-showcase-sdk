@@ -2,22 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.DeployKey do
-  @moduledoc """
-  An SSH key granting access to a single repository.
-
-  ## Fields
-
-    * `:id`
-    * `:key`
-    * `:url`
-    * `:title`
-    * `:verified`
-    * `:created_at`
-    * `:read_only`
-    * `:added_by`
-    * `:last_used`
-    * `:enabled`
-  """
+  @moduledoc "An SSH key granting access to a single repository."
 
   alias OctridevGithub.Internal.Codec
 

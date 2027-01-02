@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.BillingUsageReportUser do
-  @moduledoc """
-  The billing usage report user object of the API.
-
-  ## Fields
-
-    * `:usage_items`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.BillingUsageReportUser.UsageItemsItem
 

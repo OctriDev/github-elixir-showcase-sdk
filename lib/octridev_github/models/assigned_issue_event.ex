@@ -2,24 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.AssignedIssueEvent do
-  @moduledoc """
-  Assigned Issue Event
-
-  ## Fields
-
-    * `:id`
-    * `:node_id`
-    * `:url`
-    * `:actor`
-    * `:event`
-    * `:commit_id`
-    * `:commit_url`
-    * `:created_at`
-    * `:performed_via_github_app`
-    * `:assignee`
-    * `:assigner`
-    * `:intent`
-  """
+  @moduledoc "Assigned Issue Event"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Integration, NullableIssueEventIntent, SimpleUser}

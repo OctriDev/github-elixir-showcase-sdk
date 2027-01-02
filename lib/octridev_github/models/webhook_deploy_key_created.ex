@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookDeployKeyCreated do
-  @moduledoc """
-  deploy_key created event
-
-  ## Fields
-
-    * `:action`
-    * `:enterprise`
-    * `:installation`
-    * `:key`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "deploy_key created event"
 
   alias OctridevGithub.Internal.Codec
 

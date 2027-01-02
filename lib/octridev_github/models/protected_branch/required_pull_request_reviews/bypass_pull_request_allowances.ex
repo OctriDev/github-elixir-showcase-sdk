@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ProtectedBranch.RequiredPullRequestReviews.BypassPullRequestAllowances do
-  @moduledoc """
-  The bypass pull request allowances object of the API.
-
-  ## Fields
-
-    * `:users`
-    * `:teams`
-    * `:apps`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Integration, SimpleUser, Team}
 

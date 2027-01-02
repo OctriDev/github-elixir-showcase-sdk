@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListArtifactsForRepoResponse do
-  @moduledoc """
-  The actions list artifacts for repo response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:artifacts`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.Artifact
 

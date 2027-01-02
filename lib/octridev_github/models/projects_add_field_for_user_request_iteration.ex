@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsAddFieldForUserRequestIteration do
   @moduledoc """
-  The projects add field for user request iteration object of the API.
-
   ## Fields
 
     * `:name` - The name of the field.

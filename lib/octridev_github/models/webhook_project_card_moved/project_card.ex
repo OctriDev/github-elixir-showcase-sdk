@@ -2,26 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookProjectCardMoved.ProjectCard do
-  @moduledoc """
-  The project card object of the API.
-
-  ## Fields
-
-    * `:after_id`
-    * `:archived`
-    * `:column_id`
-    * `:column_url`
-    * `:content_url`
-    * `:created_at`
-    * `:creator`
-    * `:id`
-    * `:node_id`
-    * `:note`
-    * `:project_url`
-    * `:updated_at`
-    * `:url`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.WebhookProjectCardMoved.ProjectCard.Creator
 

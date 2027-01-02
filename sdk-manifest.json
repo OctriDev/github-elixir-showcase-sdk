@@ -33780,7 +33780,7 @@
               "name": "reasoning_effort",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -34483,7 +34483,7 @@
               "name": "reasoning_effort",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -47580,7 +47580,7 @@
               "name": "insecure_ssl",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -47781,7 +47781,7 @@
               "name": "budget_type",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -51031,7 +51031,7 @@
               "name": "expires_at",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -70255,7 +70255,7 @@
               "name": "selected_repository_ids",
               "required": false,
               "repeated": true,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -88346,7 +88346,7 @@
               "name": "selected_repository_ids",
               "required": false,
               "repeated": true,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -94307,7 +94307,7 @@
               "name": "public",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -105006,7 +105006,7 @@
               "name": "title",
               "required": true,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -105027,7 +105027,7 @@
               "name": "milestone",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -115905,7 +115905,7 @@
               "name": "title",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -115947,7 +115947,7 @@
               "name": "milestone",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             },
             {
@@ -141065,7 +141065,7 @@
               "name": "insecure_ssl",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]
@@ -202161,7 +202161,7 @@
               "name": "insecure_ssl",
               "required": false,
               "repeated": false,
-              "partKind": "json",
+              "partKind": "scalar",
               "contentType": null
             }
           ]

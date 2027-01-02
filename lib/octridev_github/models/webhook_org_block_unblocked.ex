@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.WebhookOrgBlockUnblocked do
-  @moduledoc """
-  org_block unblocked event
-
-  ## Fields
-
-    * `:action`
-    * `:blocked_user`
-    * `:enterprise`
-    * `:installation`
-    * `:organization`
-    * `:repository`
-    * `:sender`
-  """
+  @moduledoc "org_block unblocked event"
 
   alias OctridevGithub.Internal.Codec
 

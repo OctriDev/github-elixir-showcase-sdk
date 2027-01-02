@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ProjectsCreateDraftItemForAuthenticatedUserRequest do
   @moduledoc """
-  The projects create draft item for authenticated user request object of the API.
-
   ## Fields
 
     * `:title` - The title of the draft issue item to create in the project.

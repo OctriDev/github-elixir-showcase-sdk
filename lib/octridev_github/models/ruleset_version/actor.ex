@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.RulesetVersion.Actor do
-  @moduledoc """
-  The actor who updated the ruleset
-
-  ## Fields
-
-    * `:id`
-    * `:type`
-  """
+  @moduledoc "The actor who updated the ruleset"
 
   alias OctridevGithub.Internal.Codec
 

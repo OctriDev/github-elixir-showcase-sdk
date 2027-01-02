@@ -2,18 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.IssuesEvent do
-  @moduledoc """
-  IssuesEvent
-
-  ## Fields
-
-    * `:action`
-    * `:issue`
-    * `:assignee`
-    * `:assignees`
-    * `:label`
-    * `:labels`
-  """
+  @moduledoc "IssuesEvent"
 
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.{Issue, Label, SimpleUser}

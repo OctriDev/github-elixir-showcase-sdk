@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CommitSearchResultItem.Commit.Author do
-  @moduledoc """
-  The author object of the API.
-
-  ## Fields
-
-    * `:name`
-    * `:email`
-    * `:date`
-  """
-
   alias OctridevGithub.Internal.Codec
 
   @type t :: %__MODULE__{

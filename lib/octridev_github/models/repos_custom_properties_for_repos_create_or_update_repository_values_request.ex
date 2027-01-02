@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequest do
   @moduledoc """
-  The repos custom properties for repos create or update repository values request object of the API.
-
   ## Fields
 
     * `:properties` - A list of custom property names and associated values to apply to the

@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.OrgsListOrgRolesResponse do
   @moduledoc """
-  The orgs list org roles response object of the API.
-
   ## Fields
 
     * `:total_count` - The total number of organization roles available to the organization.

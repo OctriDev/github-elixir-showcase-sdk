@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.ReposCreateDeploymentProtectionRuleRequest do
   @moduledoc """
-  The repos create deployment protection rule request object of the API.
-
   ## Fields
 
     * `:integration_id` - The ID of the custom app that will be enabled on the environment.

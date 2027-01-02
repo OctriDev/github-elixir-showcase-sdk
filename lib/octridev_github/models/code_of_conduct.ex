@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.CodeOfConduct do
-  @moduledoc """
-  Code Of Conduct
-
-  ## Fields
-
-    * `:key`
-    * `:name`
-    * `:url`
-    * `:body`
-    * `:html_url`
-  """
+  @moduledoc "Code Of Conduct"
 
   alias OctridevGithub.Internal.Codec
 

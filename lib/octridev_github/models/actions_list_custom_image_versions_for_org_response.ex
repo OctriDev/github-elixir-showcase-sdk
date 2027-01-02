@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevGithub.Models.ActionsListCustomImageVersionsForOrgResponse do
-  @moduledoc """
-  The actions list custom image versions for org response object of the API.
-
-  ## Fields
-
-    * `:total_count`
-    * `:image_versions`
-  """
-
   alias OctridevGithub.Internal.Codec
   alias OctridevGithub.Models.ActionsHostedRunnerCustomImageVersion
 

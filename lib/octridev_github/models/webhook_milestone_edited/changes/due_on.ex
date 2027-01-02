@@ -3,8 +3,6 @@
 
 defmodule OctridevGithub.Models.WebhookMilestoneEdited.Changes.DueOn do
   @moduledoc """
-  The due on object of the API.
-
   ## Fields
 
     * `:from` - The previous version of the due date if the action was `edited`.
