@@ -78,7 +78,9 @@ defmodule OctridevGithub.PageStream do
     more? = settings[:has_more] == nil or dig(page, settings[:has_more]) != false
 
     # An API that repeats the cursor, or keeps sending one after its last item, would otherwise be read forever.
-    if more? and items(stream, page) != [] and cursor not in [nil, "", options[param]] and not short?(stream, page, options, settings), do: put(options, param, cursor)
+    if more? and items(stream, page) != [] and cursor not in [nil, "", options[param]] and
+         not short?(stream, page, options, settings),
+       do: put(options, param, cursor)
   end
 
   defp following(%{next: {:offset, param, settings}} = stream, page, options) do
@@ -86,14 +88,16 @@ defmodule OctridevGithub.PageStream do
     offset = (options[param] || 0) + count
     total = settings[:total] && dig(page, settings[:total])
 
-    if count > 0 and (total == nil or offset < total) and not short?(stream, page, options, settings), do: put(options, param, offset)
+    if count > 0 and (total == nil or offset < total) and not short?(stream, page, options, settings),
+      do: put(options, param, offset)
   end
 
   defp following(%{next: {:page, param, settings}} = stream, page, options) do
     current = options[param] || Keyword.get(settings, :first, 1)
     total = settings[:total_pages] && dig(page, settings[:total_pages])
 
-    if items(stream, page) != [] and (total == nil or current < total) and not short?(stream, page, options, settings), do: put(options, param, current + 1)
+    if items(stream, page) != [] and (total == nil or current < total) and not short?(stream, page, options, settings),
+      do: put(options, param, current + 1)
   end
 
   defp following(%{next: {:url, param, settings}}, page, options) do
